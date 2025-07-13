@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 16: Các câu trúc điều khiển</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/codemirror.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8ff;
+            display: flex;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+        }
+
+        .left-section, .right-section {
+            padding: 10px;
+        }
+
+        .left-section {
+            background-color: #f7f7f7;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .lesson-content {
+            margin-bottom: 20px;
+        }
+
+        .lesson-content h2, .lesson-content h3 {
+            color: red; /* Làm nổi bật tiêu đề bằng màu đỏ */
+        }
+
+        .question-box {
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+        }
+
+        .right-section {
+            background-color: #f0f0f0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .editor-container {
+            margin-bottom: 20px;
+        }
+
+        .CodeMirror {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            height: 200px; /* Giảm chiều cao cho thiết bị di động */
+        }
+
+        button {
+            padding: 10px;
+            font-size: 16px;
+            color: #fff;
+            background-color: #007bff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin: 5px 0; /* Căn lề trên và dưới cho nút */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 100%; /* Đặt chiều rộng nút là 100% */
+        }
+
+        button:hover {
+            background-color: #0056b3;
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            background-color: #004085;
+            transform: translateY(2px);
+        }
+
+        .input-output-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .input-container, .output-container, .expected-output-container {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            background-color: #fff;
+            min-height: 100px;
+            white-space: pre-wrap;
+        }
+
+        select, textarea {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        #result-message {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .left-section, .right-section {
+                width: 100%;
+            }
+
+            .CodeMirror {
+                height: 150px; /* Giảm chiều cao cho thiết bị nhỏ hơn */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div style="text-align: left; margin-top: 20px;">
+    <a href="https://itsecondary.vercel.app/tin6.html" class="btn" style="background-color: #2ecc71;">Quay về khóa học</a>
+</div>
+    <div class="container">
+        <div class="left-section">
+            <div class="lesson-content">
+                <h2>Bài 16: Các cấu trúc điều khiển</h2>
+                <h3>1. Cấu trúc tuần tự, cấu trúc rẽ nhánh</h3>
+                <p>
+                    Cấu trúc tuần tự thực hiện lần lượt các lệnh theo trình tự từ bắt đầu đến kết thúc. <br>
+                    Cấu trúc rẽ nhánh dạng thiếu: Nếu điều kiện đúng thì thực hiện lệnh. <br>
+                    Cấu trúc rẽ nhánh dạng đủ: Nếu điều kiện đúng thì thực hiện lệnh 1, ngược lại thì thực hiện lệnh 2.
+                </p>
+                <h3>2. Cấu trúc lặp</h3>
+                <p>
+                    Cấu trúc lặp dùng để mô tả các bước của thuật toán được thực hiện lặp lại nhiều lần. <br>
+                    Trong cấu trúc lặp, bao giờ cũng có bước kiểm tra điều kiện kết thúc quá trình lập. <br>
+                    Ba cấu trúc tuần tự, rẽ nhánh và lập đủ để mô tả mọi thuật toán.
+                </p>
+            </div>
+        </div>
+    </div>
+    <button><a href="https://it-secondary.vercel.app/b1-17%20tin%206/b16.html">Làm bài tập ở đây</a></button>
+<style>
+    a {
+        appearance: none;   
+        color : rgb(255, 255, 255);
+        font-size: 20px;
+    }
+</style>
+    </body>
+</html>

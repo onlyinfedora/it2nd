@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Secondary | Thực Hành Gõ Phím 10 Ngón</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+        import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js"; 
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
+            authDomain: "it2nd-17d4b.firebaseapp.com",
+            databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com",
+            projectId: "it2nd-17d4b",
+            storageBucket: "it2nd-17d4b.appspot.com",
+            messagingSenderId: "846663701463",
+            appId: "1:846663701463:web:89e03045c949650b80f192"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        window.firebaseModules = { db, ref, get, update };
+        </script>
+    <style>
+        body {
+            background: linear-gradient(-45deg, #74ebd5, #42a5f5, #87CEFA, #1e88e5);
+            background-size: 400% 400%;
+            animation: gradientShift 5s ease infinite;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #2d3748;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .glass {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            color: #2d3748;
+        }
+
+        .nav-link:hover {
+            transform: scale(1.1);
+            transition: transform 0.3s ease-in-out;
+            color: #FFD700;
+        }
+
+        .logo-spin:hover {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(2deg); }
+            50% { transform: rotate(-2deg); }
+            75% { transform: rotate(2deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .typing-area {
+            min-height: 100px;
+            padding: 15px;
+            border: 1px solid #4a5568;
+            border-radius: 4px;
+            margin-top: 10px;
+            position: relative;
+            font-size: 3em;
+            user-select: none;
+            outline: none;
+            cursor: text;
+            background-color: rgba(255, 255, 255, 0.6);
+            color: #2d3748;
+        }
+        .cursor {
+            border-left: 2px solid #68d391;
+            animation: blink 0.7s infinite;
+            display: inline-block;
+            height: 1.2em;
+            vertical-align: middle;
+            margin-left: 2px;
+        }
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+        .correct { color: #28a745; }
+        .incorrect { color: #dc3545; }
+        .current-char {
+            background-color: rgba(104, 211, 145, 0.4);
+            border-radius: 2px;
+            padding: 0 1px;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.6);
+            border-radius: 4px;
+            color: #2d3748;
+        }
+        .keyboard-guide {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .key {
+            display: inline-block;
+            padding: 5px 10px;
+            margin: 2px;
+            background-color: rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+            color: #2d3748;
+        }
+        .score-board {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 1.1em;
+            color: #2d3748;
+        }
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+                background: none;
+                border: none;
+                font-size: 24px;
+                color: white;
+                cursor: pointer;
+            }
+            nav {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: #2d3748;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                display: none;
+                z-index: 1001;
+                padding: 10px 0;
+            }
+            nav a {
+                padding: 10px 0;
+                border-top: 1px solid #4a5568;
+                color: #e2e8f0;
+            }
+            nav a:last-child {
+                border-bottom: 1px solid #4a5568;
+            }
+            nav.show {
+                display: flex;
+            }
+        }
+
+        #mobile-block-modal {
+            display: none;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+        #mobile-block-modal p {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        #mobile-block-modal small {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+    body {
+      background: linear-gradient(-45deg, #74ebd5, #42a5f5, #87CEFA, #1e88e5);
+      background-size: 400% 400%;
+      animation: gradientShift 5s ease infinite;
+      font-family: 'Inter', sans-serif;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .nav-link:hover {
+      transform: scale(1.1);
+      transition: transform 0.3s ease-in-out;
+      color: #FFD700;
+    }
+
+    .card {
+      transition: all 0.4s ease;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      background: linear-gradient(to bottom right, #e0f7fa, #f9fafb);
+    }
+
+    .logo-spin:hover {
+      animation: shake 0.5s;
+    }
+
+    @keyframes shake {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(2deg); }
+      50% { transform: rotate(-2deg); }
+      75% { transform: rotate(2deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .glass {
+      backdrop-filter: blur(10px);
+      background-color: rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .button:active::after {
+      content: "";
+      position: absolute;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      transform: scale(0);
+      animation: ripple 0.6s linear;
+      pointer-events: none;
+    }
+
+    @keyframes ripple {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    .course-card {
+      transition: all 0.4s ease;
+      cursor: pointer;
+      min-height: 20px;
+      overflow: hidden;
+    }
+
+    .course-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    </style>
+</head>
+<body>
+    <div id="mobile-block-modal">
+        <i class="fas fa-exclamation-triangle text-6xl mb-4"></i>
+        <p>Tính năng này chỉ khả dụng trên máy tính để bàn (PC).</p>
+        <small>Vui lòng truy cập bằng máy tính để có trải nghiệm tốt nhất!</small>
+        <button onclick="window.location.href='home.html'" class="bg-blue-500 text-white px-4 py-2 rounded mt-4">Đóng</button>
+    </div>
+
+    <header class="bg-blue-700 text-white px-6 py-4 flex justify-between items-center shadow-lg">
+        <div class="flex items-center space-x-4">
+        <a href="home.html" id="logo">
+            <img src="ITS.png" alt="Logo" class="w-12 h-auto logo-spin">
+        </a>
+        <h1 class="text-3xl font-bold">IT - Secondary</h1>
+        </div>
+  </header>
+
+    <div class="flex flex-col md:flex-row p-4">
+        <main class="w-full md:w-3/4 p-4 space-y-6" style="margin: 40px auto;">
+            <div class="glass p-6 rounded-xl shadow-xl text-center" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">Thực Hành Gõ Phím 10 Ngón</h2>
+                <p class="mb-4">Gõ các ký tự hiển thị. Đúng sẽ màu xanh, sai sẽ màu đỏ. Hoàn thành 10 ký tự để tiếp tục!</p>
+                
+                <div class="typing-area" id="typingText">
+                    <span id="textContent"></span><span id="cursor" class="cursor"></span>
+                </div>
+                <div class="result" id="result">Hãy bắt đầu gõ...</div>
+                <div class="score-board">
+                    <span id="totalScoreDisplay">Tổng điểm: 0</span> | <span id="roundScoreDisplay">Điểm vòng: 0</span>
+                </div>
+                <button onclick="location.href='ranking.html'" class="text-blue-700 hover:underline text-sm font-medium"><i class="fas fa-trophy"></i> Bảng xếp hạng</button>
+                <br>
+                <button onclick="location.href='home.html'" class="text-blue-700 hover:underline text-sm font-medium"><i class="fa-solid fa-house"></i> Home</button>
+            </div>
+
+            <div class="glass p-6 rounded-xl shadow-xl text-center" data-aos="fade-up">
+                <h3 class="text-xl font-semibold mb-2">Hướng dẫn vị trí ngón tay:</h3>
+                <p>Tay trái: <span class="key">A</span> (út), <span class="key">S</span> (nhẫn), <span class="key">D</span> (giữa), <span class="key">F</span> (chỉ số)</p>
+                <p>Tay phải: <span class="key">J</span> (chỉ số), <span class="key">K</span> (giữa), <span class="key">L</span> (nhẫn), <span class="key">;</span> (út)</p>
+                <p>Đặt ngón tay cái trên phím Space. Gõ chậm và đúng vị trí!</p>
+                <div id="keyboardGuideLevel" class="mt-4"></div>
+            </div>
+        </main>
+    </div>
+
+    <div class="relative w-full overflow-hidden h-20 mt-10" style="position: fixed; bottom: 0; left: 0; z-index: 50;">
+    <svg viewBox="0 0 500 150" preserveAspectRatio="none" class="w-full h-full">
+      <path d="M0.00,49.98 C150.00,150.00 350.00,-50.00 500.00,49.98 L500.00,150.00 L0.00,150.00 Z" style="stroke: none; fill: rgba(255,255,255,0.4);"></path>
+    </svg>
+  </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.7.2/dist/vanilla-tilt.min.js"></script>
+    <script>
+        function checkMobileDevice() {
+            const isMobile = /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || (window.innerWidth <= 768);
+            
+            const mobileBlockModal = document.getElementById('mobile-block-modal');
+            const header = document.querySelector('header');
+            const mainContent = document.querySelector('main');
+            const footerWave = document.querySelector('.relative.w-full.overflow-hidden');
+
+            if (isMobile) {
+                mobileBlockModal.style.display = 'flex';
+                if (header) header.style.display = 'none';
+                if (mainContent) mainContent.style.display = 'none';
+                if (footerWave) footerWave.style.display = 'none';
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileBlockModal.style.display = 'none';
+                if (header) header.style.display = 'flex';
+                if (mainContent) mainContent.style.display = 'block';
+                if (footerWave) footerWave.style.display = 'block';
+                document.body.style.overflow = '';
+            }
+        }
+
+        window.addEventListener('load', checkMobileDevice);
+        window.addEventListener('resize', checkMobileDevice);
+
+        function toggleMenu() {
+            const menu = document.getElementById('menu');
+            menu.classList.toggle('show');
+        }
+
+        const baseKeys = ['a', 's', 'd', 'f', 'j', 'k', 'l', ';', ' '];
+        const topRowKeys = ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p', '[', ']', ' '];
+        const bottomRowKeys = ['z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.', '/', ' '];
+        const numbersKeys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+
+        let currentTextContainer = document.getElementById('textContent');
+        let cursor = document.getElementById('cursor');
+        let result = document.getElementById('result');
+        let totalScoreDisplay = document.getElementById('totalScoreDisplay');
+        let roundScoreDisplay = document.getElementById('roundScoreDisplay');
+        let keyboardGuideLevel = document.getElementById('keyboardGuideLevel');
+        
+        let totalScore = 0;
+        let roundScore = 0;
+        let currentLevelThreshold = 0;
+
+        let currentExercise = [];
+        let currentIndex = 0;
+
+        const LOCAL_STORAGE_KEY = 'typingGameTotalScore';
+
+        function loadTotalScore() {
+            const savedScore = localStorage.getItem(LOCAL_STORAGE_KEY);
+            if (savedScore !== null && !isNaN(savedScore)) {
+                totalScore = parseInt(savedScore, 10);
+                if (totalScore >= 500) {
+                    currentLevelThreshold = 500;
+                } else if (totalScore >= 250) {
+                    currentLevelThreshold = 250;
+                } else {
+                    currentLevelThreshold = 0;
+                }
+            }
+        }
+
+        function saveTotalScore() {
+            localStorage.setItem(LOCAL_STORAGE_KEY, totalScore.toString());
+
+            if (window.firebaseModules) {
+                const { db, ref, get, update } = window.firebaseModules;
+                let playerName = localStorage.getItem('playerName');
+                if (!playerName) {
+                    playerName = prompt('Nhập tên bạn để lưu điểm:');
+                    if (!playerName) playerName = 'Người chơi ẩn danh';
+                    localStorage.setItem('playerName', playerName);
+                }
+                const userScoreRef = ref(db, `typingScores/${playerName}`);
+
+                get(userScoreRef).then(snapshot => {
+                    let currentScore = 0;
+                    if (snapshot.exists()) {
+                        currentScore = snapshot.val().score || 0;
+                    }
+                    update(userScoreRef, {
+                        name: playerName,
+                        score: totalScore,
+                        timestamp: Date.now()
+                    });
+                }).catch(error => {
+                    console.error("Lỗi khi lưu điểm:", error);
+                });
+            }
+        }
+
+
+        function updateKeyboardGuide() {
+            let guideText = '';
+            if (totalScore < 250) {
+                guideText = `<p>Bạn đang thực hành với các phím cơ bản: <span class="key">A</span>, <span class="key">S</span>, <span class="key">D</span>, <span class="key">F</span>, <span class="key">J</span>, <span class="key">K</span>, <span class="key">L</span>, <span class="key">;</span> và phím cách.</p>`;
+            } else if (totalScore < 500) {
+                guideText = `<p>Bạn đang thực hành với các phím cơ bản và hàng trên: <span class="key">Q</span>, <span class="key">W</span>, <span class="key">E</span>, <span class="key">R</span>, <span class="key">T</span>, <span class="key">Y</span>, <span class="key">U</span>, <span class="key">I</span>, <span class="key">O</span>, <span class="key">P</span>, <span class="key">[</span>, <span class="key">]</span>.</p>`;
+            } else {
+                guideText = `<p>Bạn đang thực hành với tất cả các phím chữ cái và số!</p>`;
+            }
+            keyboardGuideLevel.innerHTML = guideText;
+        }
+
+        function generateExercise() {
+            let availableKeys = [...baseKeys];
+
+            if (totalScore >= 250) {
+                availableKeys = availableKeys.concat(topRowKeys);
+            }
+            if (totalScore >= 500) {
+                availableKeys = availableKeys.concat(bottomRowKeys, numbersKeys);
+            }
+
+            currentExercise = Array(10).fill().map(() => availableKeys[Math.floor(Math.random() * availableKeys.length)]);
+            
+            currentTextContainer.innerHTML = '';
+            currentExercise.forEach((char, index) => {
+                const span = document.createElement('span');
+                span.textContent = char === ' ' ? '\u00A0' : char;
+                span.id = `char-${index}`;
+                currentTextContainer.appendChild(span);
+            });
+            
+            currentIndex = 0;
+            roundScore = 0;
+            updateCursorPosition();
+            highlightCurrentChar();
+            result.innerHTML = "Hãy bắt đầu gõ...";
+            result.style.color = '#2d3748';
+            updateScoreBoard();
+            updateKeyboardGuide();
+        }
+
+        function updateScoreBoard() {
+            totalScoreDisplay.innerHTML = `Tổng điểm: ${totalScore}`;
+            roundScoreDisplay.innerHTML = `Điểm vòng: ${roundScore}`;
+        }
+
+        function updateCursorPosition() {
+            const currentCharSpan = document.getElementById(`char-${currentIndex}`);
+            if (currentCharSpan) {
+                currentCharSpan.insertAdjacentElement('afterend', cursor);
+            } else {
+                currentTextContainer.appendChild(cursor);
+            }
+        }
+
+        function highlightCurrentChar() {
+            const previousCharSpan = document.querySelector('.current-char');
+            if (previousCharSpan) {
+                previousCharSpan.classList.remove('current-char');
+            }
+
+            const currentCharSpan = document.getElementById(`char-${currentIndex}`);
+            if (currentCharSpan) {
+                currentCharSpan.classList.add('current-char');
+            }
+        }
+
+        document.addEventListener('keydown', (event) => {
+            const mobileBlockModal = document.getElementById('mobile-block-modal');
+            if (mobileBlockModal.style.display === 'flex') {
+                event.preventDefault();
+                return;
+            }
+
+            let allAvailableKeys = [...baseKeys];
+            if (totalScore >= 250) {
+                allAvailableKeys = allAvailableKeys.concat(topRowKeys);
+            }
+            if (totalScore >= 500) {
+                allAvailableKeys = allAvailableKeys.concat(bottomRowKeys, numbersKeys);
+            }
+
+            if (event.key === 'Backspace') {
+                event.preventDefault();
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    const charSpan = document.getElementById(`char-${currentIndex}`);
+                    charSpan.classList.remove('correct', 'incorrect'); 
+                    updateCursorPosition();
+                    highlightCurrentChar();
+                }
+                return;
+            }
+            
+            if (!allAvailableKeys.includes(event.key.toLowerCase())) {
+                return;
+            }
+
+
+            if (currentIndex >= currentExercise.length) {
+                return;
+            }
+
+            const expectedChar = currentExercise[currentIndex];
+            const typedChar = event.key.toLowerCase();
+
+            const charSpan = document.getElementById(`char-${currentIndex}`);
+
+            if (typedChar === expectedChar) {
+                charSpan.classList.add('correct');
+                charSpan.classList.remove('incorrect');
+                totalScore += 1;
+                roundScore += 1;
+            } else {
+                charSpan.classList.add('incorrect');
+                charSpan.classList.remove('correct');
+                totalScore = Math.max(0, totalScore - 5);
+                roundScore = Math.max(0, roundScore - 5);
+            }
+
+            currentIndex++;
+            updateScoreBoard();
+            updateCursorPosition();
+            updateKeyboardGuide();
+            saveTotalScore();
+
+            if (currentIndex === currentExercise.length) {
+                result.innerHTML = `Hoàn thành vòng này! Điểm vòng: ${roundScore}. Tổng điểm: ${totalScore}.`;
+                result.style.color = '#28a745';
+                
+                if (totalScore >= 500 && currentLevelThreshold < 500) {
+                    currentLevelThreshold = 500;
+                    setTimeout(() => {
+                        result.innerHTML = `Chúc mừng! Bạn đã mở khóa HÀNG DƯỚI và SỐ! Tiếp tục thực hành để nâng cao kỹ năng!`;
+                        setTimeout(generateExercise, 3000);
+                    }, 1000);
+                } else if (totalScore >= 250 && currentLevelThreshold < 250) {
+                    currentLevelThreshold = 250;
+                    setTimeout(() => {
+                        result.innerHTML = `Chúc mừng! Bạn đã mở khóa HÀNG TRÊN! Cố gắng lên 500 điểm để mở khóa toàn bộ!`;
+                        setTimeout(generateExercise, 3000);
+                    }, 1000);
+                } else {
+                    setTimeout(() => {
+                        result.innerHTML = `Bài tập tiếp theo!`;
+                        setTimeout(generateExercise, 1500);
+                    }, 1000);
+                }
+            } else {
+                highlightCurrentChar();
+            }
+        });
+
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        loadTotalScore(); 
+        generateExercise();
+        updateScoreBoard();
+        updateKeyboardGuide();
+    </script>
+</body>
+</html>
+

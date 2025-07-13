@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Secondary | Thực hành Hóa học</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(-45deg, #74ebd5, #42a5f5, #87CEFA, #1e88e5);
+      background-size: 400% 400%;
+      animation: gradientShift 5s ease infinite;
+      font-family: 'Inter', sans-serif;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-link:hover {
+      transform: scale(1.1);
+      transition: transform 0.3s ease-in-out;
+      color: #FFD700;
+    }
+
+    .card {
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      background: linear-gradient(to bottom right, #e0f7fa, #f9fafb);
+    }
+
+    .logo-spin:hover {
+      animation: shake 0.5s;
+    }
+
+    @keyframes shake {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(2deg); }
+      50% { transform: rotate(-2deg); }
+      75% { transform: rotate(2deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .glass {
+      backdrop-filter: blur(10px);
+      background-color: rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .button:active::after {
+      content: "";
+      position: absolute;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      transform: scale(0);
+      animation: ripple 0.6s linear;
+      pointer-events: none;
+    }
+
+    @keyframes ripple {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    .course-card {
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+
+    .course-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body class="relative text-gray-800">
+  <header class="bg-blue-700 text-white px-6 py-4 flex justify-between items-center shadow-lg">
+    <div class="flex items-center space-x-4">
+      <a href="home.html" id="logo">
+        <img src="ITS.png" alt="Logo" class="w-12 h-auto logo-spin">
+      </a>
+      <h1 class="text-3xl font-bold">IT - Secondary</h1>
+    </div>
+    <button id="menu-toggle" class="block md:hidden text-white focus:outline-none">
+      <i class="fas fa-bars"></i>
+    </button>
+    <nav id="navMenu" class="hidden md:flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-6 text-lg w-full md:w-auto mt-4 md:mt-0">
+      <a href="home.html" class="nav-link">Trang chủ</a>
+      <a href="khoahoc.html" class="nav-link">Khóa học</a>
+      <a href="AI.html" class="nav-link">AI</a>
+      <a href="diendan.html" class="nav-link">Diễn đàn</a>
+      <a href="phanhoi.html" class="nav-link">Phản hồi</a>
+      <a href="lienhe.html" class="nav-link">Liên hệ</a>
+    </nav>
+  </header>
+
+  <div class="flex flex-col md:flex-row p-4">
+    <main class="w-full md:w-3/4 p-4 space-y-6" style="margin: 40px auto;">
+      <section class="glass p-6 rounded-xl shadow-xl" data-aos="fade-up">
+        <h2 class="text-4xl font-bold text-blue-800 text-center mb-6">Thực hành Hóa học</h2>
+        <div class="container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="course-card card bg-white/90 rounded-xl shadow-lg glass text-center p-4" data-aos="fade-up" data-aos-delay="100">
+            <i class="fas fa-table text-4xl text-blue-600 mb-4"></i>
+            <h3 class="text-xl font-bold text-blue-800 mb-4">Bảng tuần hoàn hóa học</h3>
+            <a href="periodic.html" class="btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg inline-block transition-all duration-300">Xem ngay</a>
+          </div>
+          <div class="course-card card bg-white/90 rounded-xl shadow-lg glass text-center p-4" data-aos="fade-up" data-aos-delay="200">
+            <i class="fas fa-sync-alt text-4xl text-blue-600 mb-4"></i>
+            <h3 class="text-xl font-bold text-blue-800 mb-4">Biến đổi VL HH</h3>
+            <a href="biendoi.html" class="btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg inline-block transition-all duration-300">Xem ngay</a>
+          </div>
+          <div class="course-card card bg-white/90 rounded-xl shadow-lg glass text-center p-4" data-aos="fade-up" data-aos-delay="300">
+            <i class="fas fa-equals text-4xl text-blue-600 mb-4"></i>
+            <h3 class="text-xl font-bold text-blue-800 mb-4">Phương trình HH</h3>
+            <a href="pthh.html" class="btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg inline-block transition-all duration-300">Xem ngay</a>
+          </div>
+          <div class="course-card card bg-white/90 rounded-xl shadow-lg glass text-center p-4" data-aos="fade-up" data-aos-delay="400">
+            <i class="fas fa-weight text-4xl text-blue-600 mb-4"></i>
+            <h3 class="text-xl font-bold text-blue-800 mb-4">Tính số Mol</h3>
+            <a href="mol.html" class="btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg inline-block transition-all duration-300">Xem ngay</a>
+          </div>
+          <div class="course-card card bg-white/90 rounded-xl shadow-lg glass text-center p-4" data-aos="fade-up" data-aos-delay="500">
+            <i class="fas fa-vial text-4xl text-blue-600 mb-4"></i>
+            <h3 class="text-xl font-bold text-blue-800 mb-4">Thí nghiệm Acid</h3>
+            <a href="acid.html" class="btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg inline-block transition-all duration-300">Xem ngay</a>
+          </div>
+          <div class="course-card card bg-white/90 rounded-xl shadow-lg glass text-center p-4" data-aos="fade-up" data-aos-delay="600">
+            <i class="fas fa-eyedropper text-4xl text-blue-600 mb-4"></i>
+            <h3 class="text-xl font-bold text-blue-800 mb-4">Thí nghiệm quỳ tím</h3>
+            <a href="quytim.html" class="btn bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg inline-block transition-all duration-300">Xem ngay</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="relative w-full overflow-hidden h-20 mt-10">
+    <svg viewBox="0 0 500 150" preserveAspectRatio="none" class="w-full h-full">
+      <path d="M0.00,49.98 C150.00,150.00 350.00,-50.00 500.00,49.98 L500.00,150.00 L0.00,150.00 Z" style="stroke: none; fill: rgba(255,255,255,0.4);"></path>
+    </svg>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    document.getElementById('menu-toggle').addEventListener('click', function () {
+      const nav = document.getElementById('navMenu');
+      nav.classList.toggle('hidden');
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll('#navMenu a').forEach(link => {
+        link.addEventListener('click', () => {
+          document.getElementById('navMenu').classList.add('hidden');
+        });
+      });
+    });
+
+    AOS.init({
+      duration: 800,
+      once: true
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.7.2/dist/vanilla-tilt.min.js"></script>
+  <script>
+    VanillaTilt.init(document.querySelectorAll(".card"), {
+      max: 15,
+      speed: 400,
+      glare: true,
+      "max-glare": 0.2
+    });
+  </script>
+</body>
+</html>

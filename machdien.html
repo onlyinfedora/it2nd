@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thí nghiệm vẽ mạch điện</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px;
+        }
+        .box {
+            padding: 10px;
+            border: 1px solid black;
+            width: 200px;
+        }
+        canvas {
+            border: 1px solid black;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Chọn thành phần mạch điện</h2>
+    <a href="index.html" style="
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  transition: background-color 0.3s;
+" onmouseover="this.style.backgroundColor='#45a049'" onmouseout="this.style.backgroundColor='#4CAF50'">
+  Quay về trang chủ
+</a>
+
+    <div class="container">
+        <div class="box">
+            <h3>Nguồn điện</h3>
+            <select id="nguonDien">
+                <option value="1">1 Pin</option>
+                <option value="2">2 Pin</option>
+            </select>
+        </div>
+
+        <div class="box">
+            <h3>Công tắc</h3>
+            <select id="congTac">
+                <option value="mo">Mở</option>
+                <option value="dong">Đóng</option>
+            </select>
+        </div>
+
+        <div class="box">
+            <h3>Thiết bị hỗ trợ</h3>
+            <select id="thietBiHoTro">
+                <option value="none">Không có</option>
+                <option value="resistor">Điện trở</option>
+                <option value="fuse">Cầu chì</option>
+                <option value="diode">Điốt</option>
+            </select>
+        </div>
+
+        <div class="box">
+            <h3>Thiết bị chính</h3>
+            <select id="thietBiChinh">
+                <option value="den">Đèn sợi đốt</option>
+                <option value="chuong">Chuông điện</option>
+                <option value="moto">Mô tơ</option>
+            </select>
+        </div>
+    </div>
+
+    <button onclick="veMach()">Vẽ mạch</button>
+
+    <canvas id="machCanvas" width="500" height="300"></canvas>
+
+    <script>
+        function veMach() {
+            let canvas = document.getElementById("machCanvas");
+            let ctx = canvas.getContext("2d");
+
+            // Xóa canvas cũ
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            let nguon = document.getElementById("nguonDien").value;
+            let congTac = document.getElementById("congTac").value;
+            let hoTro = document.getElementById("thietBiHoTro").value;
+            let chinh = document.getElementById("thietBiChinh").value;
+
+            // Vẽ dây dẫn
+            ctx.beginPath();
+            ctx.moveTo(50, 150);
+            ctx.lineTo(450, 150);
+            ctx.stroke();
+
+            // Vẽ nguồn điện
+            ctx.beginPath();
+            ctx.moveTo(70, 130);
+            ctx.lineTo(70, 170);
+            ctx.moveTo(90, 130);
+            ctx.lineTo(90, 170);
+            ctx.stroke();
+            ctx.fillText(nguon + " Pin", 50, 120);
+
+            // Vẽ công tắc
+            ctx.beginPath();
+            ctx.moveTo(120, 150);
+            if (congTac === "mo") {
+                ctx.lineTo(140, 130);
+            } else {
+                ctx.lineTo(140, 150);
+            }
+            ctx.stroke();
+            ctx.fillText("K", 125, 160);
+
+            // Vẽ thiết bị hỗ trợ nếu có
+            if (hoTro !== "none") {
+                ctx.beginPath();
+                ctx.rect(200, 140, 30, 20);
+                ctx.stroke();
+                ctx.fillText(hoTro, 190, 180);
+            }
+
+            // Vẽ thiết bị chính
+            ctx.beginPath();
+            ctx.arc(350, 150, 20, 0, 2 * Math.PI);
+            ctx.stroke();
+            ctx.fillText(chinh, 320, 180);
+
+            // Hiển thị trạng thái dòng điện
+            if (congTac === "mo") {
+                ctx.fillText("Mạch hở (không có dòng điện)", 180, 250);
+            } else {
+                ctx.fillText("Mạch kín (có dòng điện)", 180, 250);
+            }
+        }
+    </script>
+
+</body>
+</html>

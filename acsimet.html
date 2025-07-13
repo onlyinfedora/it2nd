@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thí nghiệm lực đẩy Acsimet</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 400px;
+            position: relative;
+        }
+        .tank {
+            width: 200px;
+            height: 300px;
+            border: 2px solid blue;
+            position: relative;
+            overflow: hidden;
+            background-color: lightblue;
+        }
+        .object {
+            width: 50px;
+            height: 50px;
+            background-color: gray;
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: bottom 1s ease-in-out, left 1s ease-in-out;
+        }
+        .water-level {
+            width: 100%;
+            height: 70%;
+            background-color: blue;
+            position: absolute;
+            bottom: 0;
+            transition: height 1s ease-in-out;
+            animation: wave 1s infinite alternate ease-in-out;
+        }
+        @keyframes wave {
+            0% { transform: translateY(2px); }
+            100% { transform: translateY(-2px); }
+        }
+        .button-container {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        .info {
+            margin-top: 10px;
+            font-weight: bold;
+            color: darkred;
+        }
+    </style>
+</head>
+<body>
+    <h1>Thí nghiệm lực đẩy Acsimet</h1>
+    <a href="home.html" style="
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  transition: background-color 0.3s;
+" onmouseover="this.style.backgroundColor='#45a049'" onmouseout="this.style.backgroundColor='#4CAF50'">
+  Quay về trang chủ
+</a>
+
+    <div class="container">
+        <div class="tank">
+            <div class="water-level" id="water"></div>
+            <div class="object" id="object"></div>
+        </div>
+    </div>
+    <div class="button-container">
+        <button onclick="immerseObject()">Nhúng vật</button>
+        <button onclick="ejectObject()">Đưa vật ra</button>
+    </div>
+    <p class="info" id="info"></p>
+
+    <audio id="waterSound" src="https://www.fesliyanstudios.com/play-mp3/6295"></audio>
+    <audio id="liftSound" src="https://www.fesliyanstudios.com/play-mp3/4382"></audio>
+
+    <script>
+        function immerseObject() {
+            document.getElementById("object").style.bottom = "150px";
+            document.getElementById("object").style.left = "50%";
+            document.getElementById("water").style.height = "80%";
+            document.getElementById("info").innerText = "Vật đang được nhúng vào nước, lực đẩy Acsimet xuất hiện!";
+            document.getElementById("waterSound").play();
+        }
+
+        function ejectObject() {
+            document.getElementById("object").style.bottom = "200px";
+            setTimeout(() => {
+                document.getElementById("object").style.left = "250px";
+                document.getElementById("object").style.bottom = "50px";
+            }, 1000);
+            document.getElementById("water").style.height = "70%";
+            document.getElementById("info").innerText = "Vật đã bật ra khỏi nước và nằm kế bên lọ đựng nước!";
+            document.getElementById("liftSound").play();
+        }
+    </script>
+</body>
+</html>

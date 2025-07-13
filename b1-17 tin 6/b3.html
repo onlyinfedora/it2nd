@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập trắc nghiệm 3</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        .question p {
+            font-size: 18px;
+            color: #444;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        button {
+            padding: 10px;
+            font-size: 16px;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        #submit-btn {
+            background-color: #007bff;
+            width: 100%;
+            font-size: 20px;
+            padding: 15px;
+        }
+
+        #submit-btn:hover {
+            background-color: #0056b3;
+        }
+
+        #restart-btn {
+            background-color: #28a745;
+            width: 48%;
+            font-size: 16px;
+        }
+
+        #restart-btn:hover {
+            background-color: #218838;
+        }
+
+        #exit-btn {
+            background-color: #dc3545;
+            width: 48%;
+            font-size: 16px;
+        }
+
+        #exit-btn:hover {
+            background-color: #c82333;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .correct {
+            color: green;
+        }
+
+        .incorrect {
+            color: red;
+        }
+
+        #timer {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bài tập trắc nghiệm 3</h1>
+    <div style="text-align:center">
+        <h4>Thời gian làm bài</h4>
+    </div>
+        <div id="timer">10:00</div>
+        <form id="quiz-form">
+            <!-- Câu hỏi trắc nghiệm -->
+            <div class="question">
+                <p>Câu 1: Thông tin trong máy tính được tổ chức dưới dạng</p>
+                <label><input type="radio" name="q1" value="A">Các tệp</label>
+                <label><input type="radio" name="q1" value="B">Dãy bit</label>
+                <label><input type="radio" name="q1" value="C">Thẻ nhớ</label>
+                <label><input type="radio" name="q1" value="D">Đĩa cứng</label>
+            </div>
+            <div class="question">
+                <p>Câu 2: Máy tính thông dụng hiện nay làm việc với những kí hiệu nào</p>
+                <label><input type="radio" name="q2" value="A">Kí hiệu 0 và 1</label>
+                <label><input type="radio" name="q2" value="B">Kí hiệu 1 và 2</label>
+                <label><input type="radio" name="q2" value="C">Chữ cái và chữ số</label>
+                <label><input type="radio" name="q2" value="D">Chữ cái, chữ số và các kí hiệu</label>
+            </div>
+            <div class="question">
+                <p>Câu 3: Số 15 sau khi được mãc hóa sẽ thành dãy bit nào?</p>
+                <label><input type="radio" name="q3" value="A">1110</label>
+                <label><input type="radio" name="q3" value="B">1100</label>
+                <label><input type="radio" name="q3" value="C">1111</label>
+                <label><input type="radio" name="q3" value="D">1001</label>
+            </div>
+            <div class="question">
+                <p>Câu 4: Số 10 sau khi được mã hóa sẽ thành dãy bit nào?</p>
+                <label><input type="radio" name="q4" value="A">1110</label>
+                <label><input type="radio" name="q4" value="B">1010</label>
+                <label><input type="radio" name="q4" value="C">1111</label>
+                <label><input type="radio" name="q4" value="D">1001</label>
+            </div>
+            <div class="question">
+                <p>Câu 5: Lựa chọn phát biểu đúng:</p>
+                <label><input type="radio" name="q5" value="A">Thông tin chỉ được biểu diễn bằng văn bản nhờ các chữ cái</label>
+                <label><input type="radio" name="q5" value="B">Thông tin có thể được biểu diễn chỉ bằng hai kí hiệu 0 và 1</label>
+                <label><input type="radio" name="q5" value="C">Thông tin không thể được biểu diễn bằng các con số</label>
+                <label><input type="radio" name="q5" value="D">Thông tin luôn được biểu diễn bằng hai kí hiệu 1 và 2</label>
+            </div>
+            <div class="question">
+                <p>Câu 6: Đơn vị nhỏ nhất dùng để đo dung lượng thông tin là:</p>
+                <label><input type="radio" name="q6" value="A">Unit</label>
+                <label><input type="radio" name="q6" value="B">Byte</label>
+                <label><input type="radio" name="q6" value="C">Bit</label>
+                <label><input type="radio" name="q6" value="D">1</label>
+            </div>
+            <div class="question">
+                <p>Câu 7: 1 MB tương đương với khoảng:</p>
+                <label><input type="radio" name="q7" value="A">Một nghìn byte</label>
+                <label><input type="radio" name="q7" value="B">Một triệu byte</label>
+                <label><input type="radio" name="q7" value="C">Tám triệu byte</label>
+                <label><input type="radio" name="q7" value="D">Một tỉ byte</label>
+            </div>
+            <div class="question">
+                <p>Câu 8: 1 TB xấp xỉ bao nhiêu byte</p>
+                <label><input type="radio" name="q8" value="A">Một ngìn byte</label>
+                <label><input type="radio" name="q8" value="B">Một triệu byte</label>
+                <label><input type="radio" name="q8" value="C">Tám triệu byte</label>
+                <label><input type="radio" name="q8" value="D">Một nghìn tỉ byte</label>
+            </div>
+            <div class="question">
+                <p>Câu 9: Nếu một bức ảnh được chụp bằng điện thoại di động có dung lượng khoảng 2 MB thì với dung lượng còn trônsg 4 GB, điện thoại có thể chứa thêm tối đa bao nhiêu bức ảnh như vậy?</p>
+                <label><input type="radio" name="q9" value="A">200</label>
+                <label><input type="radio" name="q9" value="B">500</label>
+                <label><input type="radio" name="q9" value="C">2048</label>
+                <label><input type="radio" name="q9" value="D">2000000</label>
+            </div>
+            <div class="question">
+                <p>Câu 10: Máy tính sử dụng dãy bit để làm gì?</p>
+                <label><input type="radio" name="q10" value="A">Biểu diễn số</label>
+                <label><input type="radio" name="q10" value="B">Biểu diễn âm thanh</label>
+                <label><input type="radio" name="q10" value="C">Biểu diễn hình ảnh, văn bản</label>
+                <label><input type="radio" name="q10" value="D">Biểu diễn số, âm thanh, hình ảnh, văn bản</label>
+            </div>
+            <div class="question">
+                <p>Câu 11: Trong máy tính các tệp được lưu trữ trên đâu?</p>
+                <label><input type="radio" name="q11" value="A">Đĩa cứng, thẻ nhớ</label>
+                <label><input type="radio" name="q11" value="B">Bàn phím, chuột</label>
+                <label><input type="radio" name="q11" value="C">Máy in</label>
+                <label><input type="radio" name="q11" value="D">Trên các hình ảnh</label>
+            </div>
+            <div class="question">
+                <p>Câu 12: 2 MB bằng:</p>
+                <label><input type="radio" name="q12" value="A">1024KB</label>
+                <label><input type="radio" name="q12" value="B">2048KB</label>
+                <label><input type="radio" name="q12" value="C">1024B</label>
+                <label><input type="radio" name="q12" value="D">2048B</label>
+            </div>
+        </form>
+        <div class="buttons">
+            <button id="restart-btn" type="button" onclick="restartQuiz()">Làm lại</button>
+            <button id="exit-btn"><a href="b4.html">Làm tiếp bài mới tại đây</a></button>
+        </div>
+        <div style="text-align: center;">
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Nộp bài tập</button>
+        </div>
+        <div id="result"></div>
+    </div>
+    <style>
+        a {
+            color : white;
+            font-size: 15px;
+        }
+    </style>
+    <script>
+        const answers = {
+                q1: "B",
+                q2: "A",
+                q3: "C",
+                q4: "B",
+                q5: "B",
+                q6: "C",
+                q7: "B",
+                q8: "D",
+                q9: "C",
+                q10:"D",
+                q11:"A",
+                q12:"B"
+        };
+
+        let timer;
+        let timeLeft = 10 * 60; // 1 minute in seconds
+
+        function startTimer() {
+            timer = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    alert("Hết thời gian!");
+                    submitQuiz(); // Automatically submit quiz when time is up
+                } else {
+                    timeLeft--;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function submitQuiz() {
+            clearInterval(timer);
+            const form = document.getElementById('quiz-form');
+            const formData = new FormData(form);
+
+            for (const [question, answer] of Object.entries(answers)) {
+                const questionElement = document.querySelector(`[name="${question}"]`).closest('.question');
+                const selectedAnswer = formData.get(question);
+
+                if (selectedAnswer === answer) {
+                    questionElement.style.color = 'green';
+                } else if (selectedAnswer) {
+                    questionElement.style.color = 'red';
+                    const correctLabel = questionElement.querySelector(`input[value="${answer}"]`).closest('label');
+                    correctLabel.style.color = 'green';
+                }
+            }
+
+            document.getElementById('result').textContent = 'Bài tập đã nộp. Xem kết quả bên dưới.';
+            document.querySelector('.buttons').style.display = 'flex';
+        }
+
+        function restartQuiz() {
+            location.reload();
+        }
+
+        startTimer();
+    </script>
+</body>
+</html>

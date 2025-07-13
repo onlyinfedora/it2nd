@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 11: Định dạng văn bản</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/codemirror.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8ff;
+            display: flex;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+        }
+
+        .left-section, .right-section {
+            padding: 10px;
+        }
+
+        .left-section {
+            background-color: #f7f7f7;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .lesson-content {
+            margin-bottom: 20px;
+        }
+
+        .lesson-content h2, .lesson-content h3 {
+            color: red; /* Làm nổi bật tiêu đề bằng màu đỏ */
+        }
+
+        .question-box {
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+        }
+
+        .right-section {
+            background-color: #f0f0f0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .editor-container {
+            margin-bottom: 20px;
+        }
+
+        .CodeMirror {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            height: 200px; /* Giảm chiều cao cho thiết bị di động */
+        }
+
+        button {
+            padding: 10px;
+            font-size: 16px;
+            color: #fff;
+            background-color: #007bff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin: 5px 0; /* Căn lề trên và dưới cho nút */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 100%; /* Đặt chiều rộng nút là 100% */
+        }
+
+        button:hover {
+            background-color: #0056b3;
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            background-color: #004085;
+            transform: translateY(2px);
+        }
+
+        .input-output-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .input-container, .output-container, .expected-output-container {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            background-color: #fff;
+            min-height: 100px;
+            white-space: pre-wrap;
+        }
+
+        select, textarea {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        #result-message {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .left-section, .right-section {
+                width: 100%;
+            }
+
+            .CodeMirror {
+                height: 150px; /* Giảm chiều cao cho thiết bị nhỏ hơn */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div style="text-align: left; margin-top: 20px;">
+    <a href="https://itsecondary.vercel.app/tin6.html" class="btn" style="background-color: #2ecc71;">Quay về khóa học</a>
+</div> 
+    <div class="container">
+        <div class="left-section">
+            <div class="lesson-content">
+                <h2>Bài 11: Định dạng văn bản</h2>
+                <h3>1. Phần mềm soạn thảo văn bản</h3>
+                <p>
+                    Phần mềm soạn thảo văn bản có thể cài đặt trên máy tính hoặc chạy trực tuyến trên Internet,... Có nhiều loại phần mềm soạn thảo văn bản khác nhau, chúng đều có các chức năng cơ bản sau: <br>
+                    - Tạo và định dạng văn bản. <br>
+                    - Biên tập, chỉnh sửa nội dung. <br>
+                    - Lưu trữ và quản lý tài liệu. <br>
+                    - In ấn tài liệu. <br>
+                    Ngoài ra, phần mềm soạn thảo văn bản còn cung cấp các tính năng hỗ trợ như kiểm tra chính tả, đánh số trang, tạo bảng biểu, vẽ sơ đồ, chèn hình ảnh, chèn video, chèn âm thanh,... <br>
+                </p>
+                <h3>2. Định dạng văn bản và in</h3>
+                <h4>a. Định dạng đoạn văn bản</h4>
+                <p>
+                    Để định dạng văn bản, bạn có thể sử dụng các công cụ trong phần mềm soạn thảo văn bản như: <br>
+                    - Chọn kiểu chữ, kích thước chữ, màu chữ. <br>
+                    - Đặt in đậm, in nghiêng, gạch chân, gạch ngang chữ. <br>
+                    - Định dạng đoạn văn bản: canh lề, khoảng cách giữa các dòng, định dạng đoạn,... <br>
+                    - Tạo danh sách đánh số hoặc không đánh số. <br>
+                    - Tạo bảng biểu, vẽ sơ đồ, chèn hình ảnh, chèn video, chèn âm thanh,... <br>
+                </p>
+                <h4>b. Định dạng trang văn bản</h4>
+                <p>
+                    Để định dạng trang văn bản, bạn có thể sử dụng các công cụ trong phần mềm soạn thảo văn bản như: <br>
+                    - Đặt kích thước giấy, cỡ giấy, hướng giấy. <br>
+                    - Đặt lề trang, lề trái, lề phải, lề trên, lề dưới. <br>
+                    - Đặt cỡ chữ, kiểu chữ, màu chữ cho tiêu đề trang. <br>
+                    - Đánh số trang, chèn ngày tháng, chèn số trang,... <br>
+                </p>
+                <h4>c. In văn bản</h4>
+                <p>
+                    Để in văn bản, bạn cần chọn máy in, chọn cài đặt in ấn, chọn phần vùng cần in, chọn số bản in, chọn cỡ giấy, chọn hướng giấy,... Sau đó, bạn nhấn nút in để máy in thực hiện in ấn văn bản. <br>
+                </p>
+            </div>
+        </div>
+    </div>
+    <button><a href="https://itsecondary.vercel.app/b1-17%20tin%206/b11.html">Làm bài tập ở đây</a></button>
+<style>
+    a {
+        appearance: none;   
+        color : rgb(255, 255, 255);
+        font-size: 20px;
+    }
+</style>
+    </body>
+</html>

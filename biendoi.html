@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biến đổi Hóa học và Vật Lý</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+        .container {
+            width: 80%;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+        .experiment {
+            margin: 20px;
+            display: inline-block;
+            width: 45%;
+            vertical-align: top;
+        }
+        
+        button {
+            padding: 10px 10px;
+            font-size: 16px;
+            margin: 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+        .btn-physics {
+            background-color: #007bff;
+            color: white;
+        }
+        .btn-chemistry {
+            background-color: #dc3545;
+            color: white;
+        }
+        .btn-reset {
+            background-color: #28a745;
+            color: white;
+        }
+        img {
+            width: 180px;
+            height: auto;
+            margin-top: 20px;
+            transition: transform 1s, filter 1s;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<a href="home.html" style="
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  transition: background-color 0.3s;
+" onmouseover="this.style.backgroundColor='#45a049'" onmouseout="this.style.backgroundColor='#4CAF50'">
+  Quay về trang chủ
+</a>
+    <div class="container">
+        <h1>Biến đổi Hóa Học và Vật Lý</h1>
+
+
+        <!-- Thí nghiệm bóp lon -->
+        <div class="experiment">
+            <h3>Thí Nghiệm Nén Lon</h3>
+            <img id="canBefore" src="https://cdn.tgdd.vn/Products/Images/2443/87880/bhx/thung-24-lon-nuoc-ngot-coca-cola-320ml-202304131109287672.jpg" alt="Lon nước ngọt nguyên vẹn">
+            <img id="canAfter" src="https://aimacademy.vn/wp-content/uploads/45497-549-Post-y-tuong-recycle-me-.jpg" alt="Lon bị bóp méo" style="display: none;">
+            <br>
+            <button class="btn-physics" onclick="nenLon()">Thực hiện thí nghiệm</button>
+            <button class="btn-reset" onclick="resetLon()">Thực hiện lại</button>
+            <p class="result" id="resultCan"></p>
+        </div>
+
+        <!-- Thí nghiệm bánh mì cháy -->
+        <div class="experiment">
+            <h3>Thí Nghiệm Bánh Mì Cháy</h3>
+            <img id="breadBefore" src="https://thammyvienngocdung.com/wp-content/uploads/2024/02/1-lat-banh-mi-sandwich-trang-bao-nhieu-calo.jpg" alt="Bánh mì chưa nướng">
+            <img id="breadAfter" src="https://png.pngtree.com/png-clipart/20231116/original/pngtree-dark-burned-sandwich-bread-isolated-white-background-white-background-photo-png-image_13594993.png" alt="Bánh mì cháy" style="display: none;">
+            <br>
+            <button class="btn-chemistry" onclick="banhMiChay()">Thực hiện thí nghiệm</button>
+            <button class="btn-reset" onclick="resetBanhMi()">Thực hiện lại</button>
+            <p class="result" id="resultBread"></p>
+        </div>
+
+    </div>
+
+    <script>
+        function nenLon() {
+            document.getElementById("canBefore").style.display = "none";
+            document.getElementById("canAfter").style.display = "inline";
+            document.getElementById("resultCan").innerHTML = 
+                "🔥 Lon bị bóp méo do áp suất thay đổi! Đây là <b>biến đổi vật lý</b> vì không tạo ra chất mới.";
+        }
+
+        function resetLon() {
+            document.getElementById("canBefore").style.display = "inline";
+            document.getElementById("canAfter").style.display = "none";
+            document.getElementById("resultCan").innerHTML = "";
+        }
+
+        function banhMiChay() {
+            document.getElementById("breadBefore").style.display = "none";
+            document.getElementById("breadAfter").style.display = "inline";
+            document.getElementById("resultBread").innerHTML = 
+                "🔥 Bánh mì bị cháy đen, có khói! Đây là <b>biến đổi hóa học</b> vì tạo ra chất mới (than và khí CO2).";
+        }
+
+        function resetBanhMi() {
+            document.getElementById("breadBefore").style.display = "inline";
+            document.getElementById("breadAfter").style.display = "none";
+            document.getElementById("resultBread").innerHTML = "";
+        }
+    </script>
+
+</body>
+</html> 

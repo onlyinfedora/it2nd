@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài Tập Trắc Nghiệm Vật Lý 25</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .quiz-container {
+      background: #fff;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .question h3 {
+      margin-bottom: 10px;
+    }
+    .answers label {
+      display: block;
+      margin-bottom: 5px;
+      cursor: pointer;
+    }
+    button {
+      padding: 12px 24px;
+      background-color: #007BFF;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 10px 0;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .result {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    .correct {
+      background-color: #d4edda;
+      color: #155724;
+    }
+    .wrong {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Truyền năng lượng nhiệt</h1>
+<div class="quiz-container" id="quiz"></div>
+<button onclick="checkAnswers()">Nộp Bài</button>
+
+<script>
+  const quizData = [
+    {
+      question: "Câu 1. Dẫn nhiệt là hình thức truyền nhiệt chủ yếu của",
+      answers: [
+        "Chất rắn",
+        "Chất lỏng",
+        "Chất khí",
+        "Chất lỏng và chất khí"
+      ],
+      correct: 0
+    },
+    {
+      question: "Câu 2. Sự dẫn nhiệt chỉ có thể xảy ra giữa hai vật rắn khi",
+      answers: [
+        "Hai vật có nhiệt năng khác nhau",
+        "Hai vật có nhiệt độ khác nhau, tiếp xúc nhau",
+        "Hai vật có nhiệt độ khác nhau",
+        "Hai vật có nhiệt năng khác nhau, tiếp xúc nhau"
+      ],
+      correct: 1
+    },
+    {
+      question: "Câu 3. Chọn câu sai",
+      answers: [
+        "Tính dẫn nhiệt của chất rắn có nhiều ứng dụng trong khoa học và đời sống.",
+        "Sự dẫn nhiệt của 1 vật là sự truyền động năng từ phân tử này đến phân tử khác trong vật đó khi chúng va chạm nhau.",
+        "Chất dẫn nhiệt kém không có ý nghĩa trong khoa học và đời sống, ta chỉ chất dẫn nhiệt tốt.",
+        "Hiểu biết về tính dẫn nhiệt có thể dùng để giải thích những hiện tượng trong tự nhiên."
+      ],
+      correct: 2
+    },
+    {
+      question: "Câu 4. Cách sắp xếp vật liệu dẫn nhiệt từ tốt hơn đến kém hơn nào dưới đây đúng?",
+      answers: [
+        "Nhôm , không khí nước.",
+        "Nhôm, nước, không khí.",
+        "Không khí, nhôm, nước.",
+        "Không khí, nước nhôm."
+      ],
+      correct: 1
+    },
+    {
+      question: "Câu 5. Đối lưu là",
+      answers: [
+        "Sự truyền nhiệt bằng các dòng chất lỏng hoặc chất khí.",
+        "Sự truyền nhiệt bằng các dòng chất rắn.",
+        "Sự truyền nhiệt bằng các chất lỏng.",
+        "Sự truyền nhiệt bằng các chất khí."
+      ],
+      correct: 0
+    },
+    {
+      question: "Câu 6. Tại sao trong chất rắn không xảy ra đối lưu?",
+      answers: [
+        "Vì khối lượng của chất rắn thường rất lớn.",
+        "Vì các phân tử của chất rắn liên kết với nhau rất chặt, chúng không thể di chuyển thành dòng được.",
+        "Vì nhiệt độ chất rắn thường không lớn lắm.",
+        "Vì các phân tử trong chất rắn không chuyển động."
+      ],
+      correct: 1
+    },
+    {
+      question: "Câu 7. Bức xạ nhiệt là",
+      answers: [
+        "Sự tuyền nhiệt bằng các tia nhiệt đi thẳng.",
+        "Sự truyền nhiệt qua không khí.",
+        "Sự truyền nhiệt bằng các tia nhiệt đi theo đường gấp khúc.",
+        "Sự truyền nhiệt qua chất rắn"
+      ],
+      correct: 0
+    },
+    {
+      question: "Câu 8. Năng lượng Mặt Trời xuống Trái Đất bằng cách nào?",
+      answers: [
+        "Bằng sự dẫn nhiệt qua không khí",
+        "Bằng sự đối lưu",
+        "Bằng bức xạ nhiệt",
+        "Bằng 1 hình thức khác"
+      ],
+      correct: 2
+    },
+    {
+      question: "Câu 9. Hình thức truyền nhiệt nào dưới đây không phải là bức xạ nhiệt?",
+      answers: [
+        "Sự truyền nhiệt từ đầu bị nung nóng sang đầu không bị nung nóng của 1 thanh đồng",
+        "Sự truyền nhiệt từ bếp lò đến người đứng gần bếp lò",
+        "Sự truyền nhiệt từ Mặt Trời đến Trái Đất",
+        "Sự truyền nhiệt từ dây tóc bóng đèn đang sáng ra khoảng không gian bên trong bóng đèn"
+      ],
+      correct: 0
+    },
+    {
+      question: "Câu 10. Đứng gần 1 bếp lửa, ta cảm thấy nóng. Nhiệt lượng truyền từ ngọn lửa đến người bằng cách nào?",
+      answers: [
+        "Đối lưu",
+        "Dẫn nhiệt của không khí",
+        "Sự bức xạ",
+        "Chủ yếu là bức xạ nhiệt, 1 phần do dẫn nhiệt"
+      ],
+      correct: 2
+    },
+    {
+      question: "Câu 11. Một ống nghiệm đựng đầy nước, đốt nóng ống ở vị trí nào của ống thì tất cả nước trong ống sôi nhanh hơn?",
+      answers: [
+        "Đốt ở giữa ống",
+        "Đốt ở miệng ống",
+        "Đốt ở đáy ống",
+        "Đốt ở vị trí nào cũng được"
+      ],
+      correct: 2
+    },
+    {
+      question: "Câu 12. Chọn phát biểu sai",
+      answers: [
+        "Trong hiện tượng đối lưu có hiện tượng cơ học: lớp nước nóng nổi lên, lớp nước lạnh chìm xuống",
+        "Trong hiện tượng đối lưu có sự truyền nhiệt từ vật có nhiệt độ cao hơn sang vật có nhiệt độ thấp hơn",
+        "Trong hiện tượng đối lưu có hiện tượng nở vì nhiệt",
+        "Sự đối lưu xảy ra khi 2 vật rắn có nhiệt độ khác nhau tiếp xúc nhau."
+      ],
+      correct: 3
+    },
+    {
+      question: "Câu 13. Chọn câu sai",
+      answers: [
+        "Chất lỏng dẫn nhiệt kém",
+        "Chất rắn dẫn nhiệt tốt",
+        "Chân không dẫn nhiệt tốt nhất",
+        "Chất khí dẫn nhiệt còn kém hơn chất lỏng"
+      ],
+      correct: 2
+    },
+    {
+      question: "Câu 14. Sự dẫn nhiệt không thể xảy ra khi giữa các vật là",
+      answers: [
+        "Môi trường rắn",
+        "Môi trường lỏng",
+        "Môi trường khí",
+        "Chân không"
+      ],
+      correct: 3
+    },
+    {
+      question: "Câu 15. Trong những ngày rét sờ vào kim loại ta cảm thấy lạnh. Hình thức truyền nhiệt đã xảy ra là",
+      answers: [
+        "Đối lưu",
+        "Bức xạ nhiệt",
+        "Dẫn nhiệt",
+        "Tất cả"
+      ],
+      correct: 2
+    },
+    {
+      question: "Câu 16. Khi mặt trời chiếu tia nhiệt qua kính vào nhà, các vật và không khí trong nhà kính nhận năng lượng và nóng lên. Năng lượng do các tia nhiệt từ ngoài truyền vào bên trong nhà kính …… năng lượng do các tia nhiệt từ bên trong nhà kính truyền ra ngoài.",
+      answers: [
+        "Nhỏ hơn",
+        "Lớn hơn",
+        "Bằng",
+        "Lúc nhỏ lúc lớn"
+      ],
+      correct: 1
+    },
+    {
+      question: "Câu 17. Các vật dẫn nhiệt kém thường được làm bằng",
+      answers: [
+        "Sắt",
+        "Nhôm",
+        "Thủy tinh",
+        "Thép"
+      ],
+      correct: 2
+    },
+    {
+      question: "Câu 18. Các vật dẫn nhiệt tốt có ứng dụng trong",
+      answers: [
+        "May quần áo mùa đông",
+        "Cách nhiệt đường ống nước, ống dẫn ga, điều hòa,…",
+        "Cách nhiệt ở mái tôn của các ngôi nhà",
+        "Làm các bộ tản nhiệt cho động cơ"
+      ],
+      correct: 3
+    },
+    {
+      question: "Câu 19. Một đầu của thìa gỗ được nhúng vào cháo nóng. Đầu thìa gỗ không bị nhúng trong chảo",
+      answers: [
+        "Sẽ nóng lên do quá trình dẫn nhiệt",
+        "Sẽ nóng lên do quá trình đối lưu",
+        "Sẽ nóng lên do quá trình bức xạ",
+        "Sẽ nóng lên do rất ít quá trình dẫn nhiệt, bức xạ nhiệt"
+      ],
+      correct: 3
+    },
+    {
+      question: "Câu 20. Tại sao khi đun nước bằng ấm nhôm và bằng ấm đất trên cùng 1 bếp lửa thì nước trong ấm nhôm sôi nhanh hơn?",
+      answers: [
+        "Vì nhôm mỏng hơn",
+        "Vì nhôm có tính dẫn nhiệt tốt",
+        "Vì nhôm khối lượng nhỏ hơn",
+        "Vì nhôm có khối lượng riêng nhỏ hơn"
+      ],
+      correct: 1
+    }
+  ];
+
+  const quizContainer = document.getElementById("quiz");
+
+  quizData.forEach((q, index) => {
+    const questionDiv = document.createElement("div");
+    questionDiv.classList.add("question");
+
+    const questionTitle = document.createElement("h3");
+    questionTitle.textContent = q.question;
+    questionDiv.appendChild(questionTitle);
+
+    const answersDiv = document.createElement("div");
+    answersDiv.classList.add("answers");
+
+    q.answers.forEach((ans, i) => {
+      const label = document.createElement("label");
+      label.innerHTML = `
+        <input type="radio" name="question${index}" value="${i}"> ${ans}
+      `;
+      answersDiv.appendChild(label);
+    });
+
+    questionDiv.appendChild(answersDiv);
+    quizContainer.appendChild(questionDiv);
+  });
+
+  function checkAnswers() {
+    const results = document.querySelectorAll(".result");
+    results.forEach(r => r.remove());
+
+    quizData.forEach((q, index) => {
+      const selected = document.querySelector(`input[name="question${index}"]:checked`);
+      const questionDiv = quizContainer.children[index];
+      let resultDiv = document.createElement("div");
+      resultDiv.classList.add("result");
+
+      if (selected) {
+        const answerIndex = parseInt(selected.value);
+        if (answerIndex === q.correct) {
+          resultDiv.textContent = "Đúng!";
+          resultDiv.classList.add("correct");
+        } else {
+          resultDiv.textContent = `Sai! Đáp án đúng là: ${q.answers[q.correct]}`;
+          resultDiv.classList.add("wrong");
+        }
+      } else {
+        resultDiv.textContent = `Bạn chưa chọn đáp án! Đáp án đúng là: ${q.answers[q.correct]}`;
+        resultDiv.classList.add("wrong");
+      }
+
+      questionDiv.appendChild(resultDiv);
+    });
+  }
+</script>
+
+</body>
+</html>

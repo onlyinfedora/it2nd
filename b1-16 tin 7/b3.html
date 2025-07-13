@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập trắc nghiệm 3</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        .question p {
+            font-size: 18px;
+            color: #444;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        button {
+            padding: 10px;
+            font-size: 16px;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        #submit-btn {
+            background-color: #007bff;
+            width: 100%;
+            font-size: 20px;
+            padding: 15px;
+        }
+
+        #submit-btn:hover {
+            background-color: #0056b3;
+        }
+
+        #restart-btn {
+            background-color: #28a745;
+            width: 48%;
+            font-size: 16px;
+        }
+
+        #restart-btn:hover {
+            background-color: #218838;
+        }
+
+        #exit-btn {
+            background-color: #dc3545;
+            width: 48%;
+            font-size: 16px;
+        }
+
+        #exit-btn:hover {
+            background-color: #c82333;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .correct {
+            color: green;
+        }
+
+        .incorrect {
+            color: red;
+        }
+
+        #timer {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bài tập trắc nghiệm 3</h1>
+    <div style="text-align:center">
+        <h4>Thời gian làm bài</h4>
+    </div>
+        <div id="timer">10:00</div>
+        <form id="quiz-form">
+            <!-- Câu hỏi trắc nghiệm -->
+            <div class="question">
+                <p>Câu 1: Để việc tìm kiếm dữ liệu trong máy tính được dễ dàng và nhanh chóng, khi đặt tên thư mục và tệp em nên:</p>
+                <label><input type="radio" name="q1" value="A">Đặt tên theo ý thích như tên người thân hay tên thú cưng.</label>
+                <label><input type="radio" name="q1" value="B">Đặt tên sao cho dễ nhớ và để biết trong đó chứa gì.</label>
+                <label><input type="radio" name="q1" value="C">Đặt tên giống như trong ví dụ của sách giáo khoa.</label>
+                <label><input type="radio" name="q1" value="D">Đặt tên tuỳ ý, không cần theo quy tắc gì.</label>
+            </div>
+            <div class="question">
+                <p>Câu 2: Tệp có phần mở rộng .exe thuộc loại tệp gì?</p>
+                <label><input type="radio" name="q2" value="A">Không có loại tệp này.</label>
+                <label><input type="radio" name="q2" value="B">Tệp chương trình máy tính.</label>
+                <label><input type="radio" name="q2" value="C">Tệp dữ liệu của phần mềm Microsoft Word.</label>
+                <label><input type="radio" name="q2" value="D">Tệp dữ liệu video.</label>
+            </div>
+            <div class="question">
+                <p>Câu 3: Mật khẩu nào sau đây là mạnh nhất?</p>
+                <label><input type="radio" name="q3" value="A">12345678</label>
+                <label><input type="radio" name="q3" value="B">AnMinh Khoa</label>
+                <label><input type="radio" name="q3" value="C">matkhau</label>
+                <label><input type="radio" name="q3" value="D">2n#M1nhKhoa</label>
+            </div>
+            <div class="question">
+                <p>Câu 4: Hãy chọn những phát biểu sai?</p>
+                <label><input type="radio" name="q4" value="A">Lưu trữ bằng công nghệ đám mây tránh được rơi, mất, hỏng dữ liệu.</label>
+                <label><input type="radio" name="q4" value="B">Lưu trữ bằng đĩa CD cần phải có đầu ghi đĩa nhưng dung lượng rất lớn.</label>
+                <label><input type="radio" name="q4" value="C">Lưu trữ bằng đĩa cứng ngoài vừa nhỏ gọn vừa có dung lượng lớn.</label>
+                <label><input type="radio" name="q4" value="D">Cả đáp án B và C đều là câu trả lời đúng.</label>
+            </div>
+            <div class="question">
+                <p>Câu 5: Đâu là chương trình máy tính giúp em quản lí tệp và thư mục?</p>
+                <label><input type="radio" name="q5" value="A">Internet Explorer.</label>
+                <label><input type="radio" name="q5" value="B">Help.</label>
+                <label><input type="radio" name="q5" value="C">Microsoft Word</label>
+                <label><input type="radio" name="q5" value="D">File Explorer</label>
+            </div>
+            <div class="question">
+                <p>Câu 6: Đâu là phần mềm bảo vệ máy tính tránh được virus máy tính?</p>
+                <label><input type="radio" name="q6" value="A">Windows Defender.</label>
+                <label><input type="radio" name="q6" value="B">Mozilla Firefox.</label>
+                <label><input type="radio" name="q6" value="C">Microsoft Windows</label>
+                <label><input type="radio" name="q6" value="D">Microsoft Word</label>
+            </div>
+            <div class="question">
+                <p>Câu 7: Em hãy lựa chọn một thiết bị lưu trữ để sao lưu thư mục “DuLich".</p>
+                <label><input type="radio" name="q7" value="A">USB; đĩa cứng di động</label>
+                <label><input type="radio" name="q7" value="B">Kênh Youtube</label>
+                <label><input type="radio" name="q7" value="C">Facebook</label>
+                <label><input type="radio" name="q7" value="D">Zalo</label>
+            </div>
+            <div class="question">
+                <p>Câu 8: Em hãy chọn cách nào sau đây để sao lưu, bảo vệ dữ liệu:</p>
+                <label><input type="radio" name="q8" value="A">Lưu trữ trên đám mây (Google Drive)</label>
+                <label><input type="radio" name="q8" value="B">Lưu trữ đĩa cứng di động</label>
+                <label><input type="radio" name="q8" value="C">Cài phần mềm và định kì chạy phần mềm diệt virus</label>
+                <label><input type="radio" name="q8" value="D">Cả A, B, C đều đúng.</label>
+            </div>
+            <div class="question">
+                <p>Câu 9: Phần mở rộng nào sau đây là tệp chương trình?</p>
+                <label><input type="radio" name="q9" value="A">.xlsx; .bat; .com; .msi</label>
+                <label><input type="radio" name="q9" value="B">.exe; .docx; .com; .msi</label>
+                <label><input type="radio" name="q9" value="C">.exe; .bat; .com; .msi</label>
+                <label><input type="radio" name="q9" value="D">.exe; .bat; .doc; .msi</label>
+            </div>
+            <div class="question">
+                <p>Câu 10: Dung lượng nhỏ là nhược điểm của thiết bị lưu trữ nào dưới đây?</p>
+                <label><input type="radio" name="q10" value="A">USB</label>
+                <label><input type="radio" name="q10" value="B">Đĩa cứng di động</label>
+                <label><input type="radio" name="q10" value="C">Đĩa CD (đĩa quang)</label>
+                <label><input type="radio" name="q10" value="D">Công nghệ đám mây</label>
+            </div>
+            <div class="question">
+                <p>Câu 11: Cần kết nối mạng toàn cầu là nhược điểm của thiết bị lưu trữ nào sau đây:</p>
+                <label><input type="radio" name="q11" value="A">USB</label>
+                <label><input type="radio" name="q11" value="B">Đĩa cứng di động</label>
+                <label><input type="radio" name="q11" value="C">Đĩa cứng CD (đĩa quang)</label>
+                <label><input type="radio" name="q11" value="D">Công nghệ đám mây</label>
+            </div>
+            <div class="question">
+                <p>Câu 12: Dễ lây lan virus là nhược điểm của thiết bị lưu trữ nào sau đây?</p>
+                <label><input type="radio" name="q12" value="A">USB</label>
+                <label><input type="radio" name="q12" value="B">Đĩa cứng di động</label>
+                <label><input type="radio" name="q12" value="C">Đĩa cứng CD (đĩa quang)</label>
+                <label><input type="radio" name="q12" value="D">Công nghệ đám mây</label>
+            </div>
+            <div class="question">
+                <p>Câu 13: Đâu là một trong đặc điểm của một mật khẩu mạnh?</p>
+                <label><input type="radio" name="q13" value="A">Dài dưới 8 kí tự</label>
+                <label><input type="radio" name="q13" value="B">Không có chữ</label>
+                <label><input type="radio" name="q13" value="C">Bao gồm: chữ số, chữ in, chữ hoa, kí tự đặc biệt</label>
+                <label><input type="radio" name="q13" value="D">Tên mình hoặc tên người thân</label>
+            </div>
+            <div class="question">
+                <p>Câu 14: Đâu là một trong đặc điểm của 1 mật khẩu mạnh</p>
+                <label><input type="radio" name="q14" value="A">Dãy kí tự đặc biệt như: 12345678</label>
+                <label><input type="radio" name="q14" value="B">Không có chữ</label>
+                <label><input type="radio" name="q14" value="C">Dài ít nhất 8 kí tự</label>
+                <label><input type="radio" name="q14" value="D">Tên mình hoặc tên người thân</label>
+            </div>
+            <div class="question">
+                <p>Câu 15: Đâu là nhóm các phần mềm diệt virus?</p>
+                <label><input type="radio" name="q15" value="A">Kaspersky, Unikey; Zalo: Word</label>
+                <label><input type="radio" name="q15" value="B">Kaspersky, AVG, Bkav, Avira; avast</label>
+                <label><input type="radio" name="q15" value="C">Kaspersky, zalo, Bkav, Avira, avast</label>
+                <label><input type="radio" name="q15" value="D">Kaspersky, AVG, Bkav, Avira; Snipping Tool</label>
+            </div>
+        </form>
+        <div class="buttons">
+            <button id="restart-btn" type="button" onclick="restartQuiz()">Làm lại</button>
+            <button id="exit-btn"><a href="b3.html">Làm tiếp bài mới tại đây</a></button>
+        </div>
+        <div style="text-align: center;">
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Nộp bài tập</button>
+        </div>
+        <div id="result"></div>
+    </div>
+    <style>
+        a {
+            color : white;
+            font-size: 15px;
+        }
+    </style>
+    <script>
+        const answers = {
+                q1: "B",
+                q2: "B",
+                q3: "D",
+                q4: "D",
+                q5: "D",
+                q6: "A",
+                q7: "A",
+                q8: "D",
+                q9: "C",
+                q10:"C",
+                q11:"D",
+                q12:"A",
+                q13:"C",
+                q14:"C",
+                q15:"B"
+        };
+
+        let timer;
+        let timeLeft = 10 * 60; // 1 minute in seconds
+
+        function startTimer() {
+            timer = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    alert("Hết thời gian!");
+                    submitQuiz(); // Automatically submit quiz when time is up
+                } else {
+                    timeLeft--;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function submitQuiz() {
+            clearInterval(timer);
+            const form = document.getElementById('quiz-form');
+            const formData = new FormData(form);
+
+            for (const [question, answer] of Object.entries(answers)) {
+                const questionElement = document.querySelector(`[name="${question}"]`).closest('.question');
+                const selectedAnswer = formData.get(question);
+
+                if (selectedAnswer === answer) {
+                    questionElement.style.color = 'green';
+                } else if (selectedAnswer) {
+                    questionElement.style.color = 'red';
+                    const correctLabel = questionElement.querySelector(`input[value="${answer}"]`).closest('label');
+                    correctLabel.style.color = 'green';
+                }
+            }
+
+            document.getElementById('result').textContent = 'Bài tập đã nộp. Xem kết quả bên dưới.';
+            document.querySelector('.buttons').style.display = 'flex';
+        }
+
+        function restartQuiz() {
+            location.reload();
+        }
+
+        startTimer();
+    </script>
+</body>
+</html>

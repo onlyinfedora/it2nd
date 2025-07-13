@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 1</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/codemirror.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f8ff;
+            text-align: center; 
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        h2, h3 {
+            color: #d9534f;
+            text-align: center;
+        }
+
+        .lesson-section {
+            margin-bottom: 20px;
+        }
+
+        .lesson-section ol {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .lesson-section p {
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 5px;
+            line-height: 1.6;
+        }
+
+        .back-button {
+            display: block;
+            width: fit-content;
+            margin: 20px auto;
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .back-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Bài 1: Đơn thức và đa thức nhiều biến</h2>
+
+        <div class="lesson-section">
+            <h3>1. Đơn thức và đa thức</h3>
+                <p>Đơn thức là biểu thức đại số chỉ gồm 1 số, hoặc 1 biến, hoặc 1 tích giữa các số và các biến. <br>
+                   Đa thức là tổng của những đơn thức. Mỗi đơn thức trong tổng gọi là 1 hạng tử của đa thức đó. <br>
+                </p>
+            <b>Chú ý:</b> <br>
+            <p>
+                Mỗi đơn thức cũng được coi là 1 đa thức (chỉ chứa 1 hạng tử). <br>
+                Số 0 được gọi là đơn thức không, cũng được gọi là đa thức không. <br>
+            </p>
+            <b>Áp dụng: Cho các biểu thức sau:</b> <br>
+            <p>ab - pi r^2; 4pi r^3/3; p/2pi; 0; 1/2; x^2 - x + 1</p> <br>
+            <p>Trong các biểu thức trên, hãy chỉ ra các đơn thức; các đa thức và số hạng tử của chúng</p>
+        </div>
+        
+        <div class="lesson-section">
+            <h3>2. Đơn thức thu gọn</h3>
+            <p>
+               Đơn thức thu gọn là đơn thức chỉ gồm tích của 1 số với các biến mà mỗi biến chỉ xuất hiện 1 lần dưới dạng nâng lên lũy thừa với số mũ nguyên dương. <br>
+               Thừa số là 1 số nói trên được gọi là hệ số, tích của các thừa số còn lại gọi là phần biến của đơn thức thu gọn. <br>
+            </p>
+            <b>Chú ý: </b> <br>
+            <p>
+                Tổng số mũ của tất cả các biến có trong đơn thức (có hệ số khác 0) gọi là bậc của đơn thức đó. <br>
+                Ta coi 1 số khác 0 là đơn thức thu gọn, có hệ số bằng chính số đó và có bậc bằng 0. <br>
+                Đơn thức không không có bậc. <br>
+                Khi Viết đơn thức thu gọn ta thường viết hệ số trước, phần biến sau và các biến được viết theo thứ tự bảng chữ cái. <br> 
+            </p>
+            <b>Áp dụng: Thu gọn các đơn thức sau đây. CHỉ ra hệ số và bậc của chúng.</b> <br>
+            <p>12xy^2x; -y(2z)y; x^3yx; 5x^2y^3z^4y</p> <br>
+
+
+            <h3>3. Cộng trừ đơn thức đồng dạng</h3>
+            <p>
+                Hai đon thức đồng dạng là hai đơn thức có hệ số khác 0 và có cùng phần biến. <br>
+                Để cộng, trừ hai đơn thức đồng dạng, ta cộng, trừ hệ số của chúng và giữ nguyên phần biến. <br>
+            </p>
+            <b>Áp dụng: Mỗi cặp đơn thức sau có đồng dạng không? Nếu có, hãy tìm tổng hiệu của chúng.</b> <br>
+            <p>xy và -6xy; 2xy và xy^2; -4yzx^2 và 4x^2yz</p> <br>
+
+            <h3>4. Đa thức thu gọn</h3>
+            <p>Đa thức thu gọn là đa thức không chứa 2 hạng tử nào đồng dạng.</p> <br>
+            <b>Chú ý: </b>
+            <p>Biến đổi 1 đa thức thành đa thức thu gọn là thu gọn là đa thức đó. <br>
+               Để thu gọn 1 đa thức, ta nhóm các hạng tử đồng dạng với nhau và cộng các hạng tử đồng dạng với nhau. <br>
+               Bậc của hạng tử có bậc cao nhất trong dạng thu gọn của đa thức gọi là bậc của đa thức đó. <br> 
+            </p>
+            <b>Thực hành: Thu gọn và tìm bậc 2 đa thức sau:</b> <br>
+            <p>A = x - 2y + xy - 3x + y^2; B = xyz - x^2y + xz - 1/2xyz + 1/2xz</p>
+        </div>
+        <a href="https://itsecondary.vercel.app/toan8.html" class="back-button">Quay về khóa học</a>
+    </div>
+</body>
+</html>
+

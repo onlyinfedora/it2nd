@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập trắc nghiệm 8</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        .question p {
+            font-size: 18px;
+            color: #444;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        button {
+            padding: 10px;
+            font-size: 16px;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        #submit-btn {
+            background-color: #007bff;
+            width: 100%;
+            font-size: 20px;
+            padding: 15px;
+        }
+
+        #submit-btn:hover {
+            background-color: #0056b3;
+        }
+
+        #restart-btn {
+            background-color: #28a745;
+            width: 48%;
+            font-size: 16px;
+        }
+
+        #restart-btn:hover {
+            background-color: #218838;
+        }
+
+        #exit-btn {
+            background-color: #dc3545;
+            width: 48%;
+            font-size: 16px;
+        }
+
+        #exit-btn:hover {
+            background-color: #c82333;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .correct {
+            color: green;
+        }
+
+        .incorrect {
+            color: red;
+        }
+
+        #timer {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bài tập trắc nghiệm 8</h1>
+    <div style="text-align:center">
+        <h4>Thời gian làm bài</h4>
+    </div>
+        <div id="timer">10:00</div>
+        <form id="quiz-form">
+            <!-- Câu hỏi trắc nghiệm -->
+            <div class="question">
+                <p>Câu 1. Vùng A1:A3 lần lượt chưa các số: 1,12,33, kết quả công thức =max(A1:A3) là:</p>
+                <label><input type="radio" name="q1" value="a">12</label>
+                <label><input type="radio" name="q1" value="b">1</label>
+                <label><input type="radio" name="q1" value="c">33</label>
+                <label><input type="radio" name="q1" value="d">46</label>
+            </div>
+            <div class="question">
+                <p>Câu 2. Vùng A1:A3 lần lượt chứ các số: 1,2,3 , kết quả công thức =average(A1:D3) là:</p>
+                <label><input type="radio" name="q2" value="a">3</label>
+                <label><input type="radio" name="q2" value="b">6</label>
+                <label><input type="radio" name="q2" value="c">1</label>
+                <label><input type="radio" name="q2" value="d">2</label>
+            </div>
+            <div class="question">
+                <p>Câu 3. Cho biết kết quả của hàm =average(25,15,20,0)?</p>
+                <label><input type="radio" name="q3" value="a">13,4</label>
+                <label><input type="radio" name="q3" value="b">15</label>
+                <label><input type="radio" name="q3" value="c">10</label>
+                <label><input type="radio" name="q3" value="d">40</label>
+            </div>
+            <div class="question">
+                <p>Câu 4. Để tính giá trị trung bình cộng của các ô B5,C5,D5 cách tính nào sau đây là đúng?</p>
+                <label><input type="radio" name="q4" value="a">=Sum(B5+C5+D5)</label>
+                <label><input type="radio" name="q4" value="b">=Max(B5,C5,D5)</label>
+                <label><input type="radio" name="q4" value="c">=average(B5,C5,D5)</label>
+                <label><input type="radio" name="q4" value="d">=MIN(B5,CD,D5)</label>
+            </div>
+            <div class="question">
+                <p>Câu 5. Giả sử trong ô A1,B1,C1,D1 lần lượt chứa các số 14,0,15,-100, kết quả của công thức: =max(A1,B1,C1,D1) là:</p>
+                <label><input type="radio" name="q5" value="a">15</label>
+                <label><input type="radio" name="q5" value="b">3</label>
+                <label><input type="radio" name="q5" value="c">0</label>
+                <label><input type="radio" name="q5" value="d">-100</label>
+            </div>
+            <div class="question">
+                <p>Câu 6. Mỗi hàm có 1 tên riêng và tên hàm là</p>
+                <label><input type="radio" name="q6" value="a">chữ hoa</label>
+                <label><input type="radio" name="q6" value="b">chữ thường</label>
+                <label><input type="radio" name="q6" value="c">không phân biệt chữ hoa, chữ thường</label>
+                <label><input type="radio" name="q6" value="d">kí tự đặc biệt</label>
+            </div>
+            <div class="question">
+                <p>Câu 7. Để nhập hàm, ta chọn ô cần nhập hàm rồi đến:</p>
+                <label><input type="radio" name="q7" value="a">Nhấn Enter</label>
+                <label><input type="radio" name="q7" value="b">Gõ dấu =</label>
+                <label><input type="radio" name="q7" value="c">Nhập hàm</label>
+                <label><input type="radio" name="q7" value="d">Chọn 1 ô khác bất kì</label>
+            </div>
+            <div class="question">
+                <p>Câu 8. Trong excel có:</p>
+                <label><input type="radio" name="q8" value="a">1 hàm</label>
+                <label><input type="radio" name="q8" value="b">nhiều hàm</label>
+                <label><input type="radio" name="q8" value="c">2 hàm</label>
+                <label><input type="radio" name="q8" value="d">4 hàm</label>
+            </div>
+            <div class="question">
+                <p>Câu 9. Để tính giá trị trung bình cộng của các ô B3,C2,D2, cách tính nào sau đây là đúng</p>
+                <label><input type="radio" name="q9" value="a">=average(B2:D2)</label>
+                <label><input type="radio" name="q9" value="b">=Max(B2,C2,D2)</label>
+                <label><input type="radio" name="q9" value="c">=average(B2,25)</label>
+                <label><input type="radio" name="q9" value="d">=SUM(B2,C2,D2)</label>
+            </div>
+            <div class="question">
+                <p>Câu 10. Để tính tổng của các ô B5,C5,D5, cách tính nào sau đây là đúng</p>
+                <label><input type="radio" name="q10" value="a">=sum(B5:D5)</label>
+                <label><input type="radio" name="q10" value="b">=Max(B5,C5,D5)</label>
+                <label><input type="radio" name="q10" value="c">=average(B5,C5,D5)</label>
+                <label><input type="radio" name="q10" value="d">=sum(B5,D5)</label>
+            </div>
+            <div class="question">
+                <p>Câu 11. Để tìm giá trị lớn nhất của các ô B6,C6,D6 cách tính nào sau đây là đúng?</p>
+                <label><input type="radio" name="q11" value="a">=Sum(B6+C6+D6)</label>
+                <label><input type="radio" name="q11" value="b">=Max(B6,C6,D6)</label>
+                <label><input type="radio" name="q11" value="c">=average(B6,C6,D6)</label>
+                <label><input type="radio" name="q11" value="d">=max(B6,C6)</label>
+            </div>
+            <div class="question">
+                <p>Câu 12. Để tìm giá trị là số trong các ô B5,C5,D5, cách viết nào sau đây là đúng:</p>
+                <label><input type="radio" name="q12" value="a">=Sum(B5,C5,D5)</label>
+                <label><input type="radio" name="q12" value="b">=Max(B5,C5,D5)</label>
+                <label><input type="radio" name="q12" value="c">=average(B5,C5,D5)</label>
+                <label><input type="radio" name="q12" value="d">=min(B5,C5,D5)</label>
+            </div>
+            <div class="question">
+                <p>Câu 13. Để đém có bao nhiêu giá trị là số trong các ô B5,C5,D5, cách viết nào sau đây là đúng</p>
+                <label><input type="radio" name="q13" value="a">=Sum(B5+C5+D5)</label>
+                <label><input type="radio" name="q13" value="b">=Count(B5,C5,D5)</label>
+                <label><input type="radio" name="q13" value="c">=average(B5,C5,D5)</label>
+                <label><input type="radio" name="q13" value="d">=min(B5,C5,D5)</label>
+            </div>
+            <div class="question">
+                <p>Câu 14. Vùng A1:A3 lần lượt chưa các giá trị: 1,a,7, kết quả công thức =Count(A1:A3)</p>
+                <label><input type="radio" name="q14" value="a">3</label>
+                <label><input type="radio" name="q14" value="b">6</label>
+                <label><input type="radio" name="q14" value="c">1</label>
+                <label><input type="radio" name="q14" value="d">2</label>
+            </div>
+            <div class="question">
+                <p>Câu 15. Các tham số của hàm có thể là dãy số bao gồm các số, địa chỉ ô, đỉa chỉ vùng dữ liệu được biết cách nhau bởi dấu:</p>
+                <label><input type="radio" name="q15" value="a">dấu "+" hoặc dấu "-"</label>
+                <label><input type="radio" name="q15" value="b">dấu ":" hoặc dấu ";"</label>
+                <label><input type="radio" name="q15" value="c">dấu "," hoặc dấu ";"</label>
+                <label><input type="radio" name="q15" value="d">dấu "{" hoặc dấu "}"</label>
+            </div>
+        </form>
+        <div class="buttons">
+            <button id="restart-btn" type="button" onclick="restartQuiz()">Làm lại</button>
+            <button id="exit-btn"><a href="b9.html">Làm tiếp bài mới tại đây</a></button>
+        </div>
+        <div style="text-align: center;">
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Nộp bài tập</button>
+        </div>
+        <div id="result"></div>
+    </div>
+    <style>
+        a {
+            color : white;
+            font-size: 15px;
+        }
+    </style>
+    <script>
+const answers = {
+    q1: 'c',
+    q2: 'd',
+    q3: 'b',
+    q4: 'c',
+    q5: 'a',
+    q6: 'c',
+    q7: 'b',
+    q8: 'b',
+    q9: 'a',
+    q10:'a',
+    q11:'b',
+    q12:'d',
+    q13:'b',
+    q14:'d',
+    q15:'c'
+};
+        let timer;
+        let timeLeft = 10 * 60; // 1 minute in seconds
+
+        function startTimer() {
+            timer = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    alert("Hết thời gian!");
+                    submitQuiz(); // Automatically submit quiz when time is up
+                } else {
+                    timeLeft--;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function submitQuiz() {
+            clearInterval(timer);
+            const form = document.getElementById('quiz-form');
+            const formData = new FormData(form);
+
+            for (const [question, answer] of Object.entries(answers)) {
+                const questionElement = document.querySelector(`[name="${question}"]`).closest('.question');
+                const selectedAnswer = formData.get(question);
+
+                if (selectedAnswer === answer) {
+                    questionElement.style.color = 'green';
+                } else if (selectedAnswer) {
+                    questionElement.style.color = 'red';
+                    const correctLabel = questionElement.querySelector(`input[value="${answer}"]`).closest('label');
+                    correctLabel.style.color = 'green';
+                }
+            }
+
+            document.getElementById('result').textContent = 'Bài tập đã nộp. Xem kết quả bên dưới.';
+            document.querySelector('.buttons').style.display = 'flex';
+        }
+
+        function restartQuiz() {
+            location.reload();
+        }
+
+        startTimer();
+    </script>
+</body>
+</html>

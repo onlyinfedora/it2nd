@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT - Secondary</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        body {
+            background: linear-gradient(-45deg, #74ebd5, #42a5f5, #87CEFA, #1e88e5);
+            background-size: 400% 400%;
+            animation: gradientShift 5s ease infinite;
+            font-family: 'Inter', sans-serif;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-link:hover {
+            transform: scale(1.1);
+            transition: transform 0.3s ease-in-out;
+            color: #FFD700;
+        }
+
+        .card {
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            background: linear-gradient(to bottom right, #e0f7fa, #f9fafb);
+        }
+
+        .logo-spin:hover {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(2deg); }
+            50% { transform: rotate(-2deg); }
+            75% { transform: rotate(2deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .glass {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .button:active::after {
+            content: "";
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .chat-container {
+            transition: transform 0.3s ease;
+        }
+
+        .chat-container:hover {
+            transform: scale(1.02);
+        }
+
+        .chat-history {
+            overflow-y: auto;
+            max-height: 300px;
+        }
+    </style>
+</head>
+<body class="relative text-gray-800">
+    <header class="bg-blue-700 text-white px-6 py-4 flex justify-between items-center shadow-lg">
+        <div class="flex items-center space-x-4">
+            <a href="#" id="logo">
+                <img src="ITS.png" alt="logo" class="w-12 h-auto logo-spin">
+            </a>
+            <h1 class="text-3xl font-bold">IT - Secondary</h1>
+        </div>
+        <button id="mobile-menu-toggle" class="md:hidden text-white text-2xl focus:outline-none">
+    <i class="fas fa-bars"></i>
+</button>
+        <nav class="hidden md:flex space-x-6 text-lg">
+            <a href="home.html" class="nav-link">Trang chủ</a>
+            <a href="khoahoc8.html" class="nav-link">Khóa học</a>
+            <a href="AI.html" class="nav-link">AI</a>
+            <a href="diendan.html" class="nav-link">Diễn đàn</a>
+            <a href="phanhoi.html" class="nav-link">Phản hồi</a>
+            <a href="lienhe.html" class="nav-link">Liên hệ</a>
+        </nav>
+    </header>
+<script>
+    document.getElementById("mobile-menu-toggle").addEventListener("click", function () {
+        const nav = document.querySelector("header nav");
+        nav.classList.toggle("hidden");
+    });
+</script>
+
+    <div class="flex flex-col md:flex-row p-4">
+        <main class="w-full md:w-3/4 p-4 space-y-6" style="margin: 40px auto;">
+            <section class="glass p-6 rounded-xl shadow-xl" data-aos="fade-up">
+                <h1 class="text-4xl font-bold text-blue-800" style="text-align: center;">Diễn Đàn</h1>
+                <div class="new-post mt-4">
+                    <h2 class="text-2xl font-bold mb-2 text-blue-800">Đăng Bài Mới</h2>
+                    <form id="new-post-form">
+                        <input id="post-asker" placeholder="Họ và tên người hỏi" required class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white/80 mb-4"/>
+                        <select id="post-class" required class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white/80 mb-4">
+                            <option value="" disabled selected>Chọn khối lớp</option>
+                            <option value="6">Khối 6</option>
+                            <option value="7">Khối 7</option>
+                            <option value="8">Khối 8</option>
+                            <option value="9">Khối 9</option>
+                            <option value="10">Khối 10</option>
+                            <option value="11">Khối 11</option>
+                            <option value="12">Khối 12</option>
+                        </select>
+                        <input id="post-title" placeholder="Tiêu đề bài viết" required class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white/80 mb-4"/>
+                        <textarea id="post-content" rows="4" placeholder="Nội dung bài viết" required class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white/80 mb-4"></textarea>
+                        <button type="submit" class="btn bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded shadow-lg transition">Đăng</button>
+                    </form>
+                </div>
+                <div class="posts mt-6">
+                    <h2 class="text-2xl font-bold mb-2 text-blue-800">Các Bài Viết</h2>
+                    <div id="post-list" class="space-y-4"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="relative w-full overflow-hidden h-20 mt-10">
+        <svg viewBox="0 0 500 150" preserveAspectRatio="none" class="w-full h-full">
+            <path d="M0.00,49.98 C150.00,150.00 350.00,-50.00 500.00,49.98 L500.00,150.00 L0.00,150.00 Z" style="stroke: none; fill: rgba(255,255,255,0.4);"></path>
+        </svg>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getDatabase, ref, onValue, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+        const firebaseConfig = {
+            databaseURL: "https://itsy-66bed-default-rtdb.firebaseio.com/",
+        };
+
+        try {
+            const app = initializeApp(firebaseConfig);
+            const db = getDatabase(app);
+            const postList = document.getElementById("post-list");
+
+            // Load bài viết từ Firebase
+            onValue(ref(db, "forum/post"), (snap) => {
+                postList.innerHTML = "";
+                const posts = snap.val();
+                if (posts) {
+                    Object.entries(posts).forEach(([id, post]) => {
+                        const postElement = createPostElement(id, post);
+                        postList.appendChild(postElement);
+                    });
+                } else {
+                    postList.innerHTML = "<p class='text-gray-600'>Chưa có bài viết nào.</p>";
+                }
+            }, (error) => {
+                console.error("Lỗi khi tải bài viết:", error);
+                postList.innerHTML = "<p class='text-red-600'>Đã có lỗi xảy ra khi tải bài viết. Vui lòng thử lại sau.</p>";
+            });
+
+            function createPostElement(id, post) {
+                const div = document.createElement("div");
+                div.className = "post glass p-4 rounded-xl shadow-xl";
+                div.setAttribute("data-aos", "fade-up");
+                div.innerHTML = `
+                    <div class="post-title text-lg font-semibold text-blue-800">${post.title}</div>
+                    <p class="post-content text-gray-600">${post.content}</p>
+                    <p class="post-asker text-sm text-gray-500">Người hỏi: ${post.asker}</p>
+                    <p class="post-class text-sm text-gray-500">Lớp: ${post.class}</p>
+                    <div class="post-actions mt-2">
+                        <button class="btn bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded shadow-lg transition" onclick="toggleReplies('${id}')">Xem trả lời</button>
+                    </div>
+                    <div class="reply-input hidden mt-4" id="reply-input-${id}">
+                        <input type="text" id="reply-title-${id}" placeholder="Tiêu đề trả lời" required class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white/80 mb-4"/>
+                        <textarea id="reply-content-${id}" placeholder="Nội dung trả lời" required class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white/80 mb-4"></textarea>
+                        <button class="btn bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded shadow-lg transition" onclick="addReply('${id}')">Gửi trả lời</button>
+                    </div>
+                    <div class="replies hidden mt-4" id="reply-list-${id}"></div>
+                `;
+
+                const repliesRef = ref(db, `forum/post/${id}/replies`);
+                onValue(repliesRef, (snap) => {
+                    const replyList = div.querySelector(`#reply-list-${id}`);
+                    replyList.innerHTML = "";
+                    const replies = snap.val();
+                    if (replies) {
+                        Object.values(replies).forEach((reply) => {
+                            const replyDiv = document.createElement("div");
+                            replyDiv.className = "reply glass p-3 rounded-xl shadow mt-2";
+                            replyDiv.innerHTML = `
+                                <div class="reply-title text-md font-semibold text-blue-800">${reply.title}</div>
+                                <div class="reply-content text-gray-600">${reply.content}</div>
+                            `;
+                            replyList.appendChild(replyDiv);
+                        });
+                    }
+                }, (error) => {
+                    console.error("Lỗi khi tải trả lời:", error);
+                });
+
+                return div;
+            }
+
+            document.getElementById("new-post-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const asker = document.getElementById("post-asker").value.trim();
+                const classLevel = document.getElementById("post-class").value;
+                const title = document.getElementById("post-title").value.trim();
+                const content = document.getElementById("post-content").value.trim();
+
+                if (!asker || !classLevel || !title || !content) {
+                    alert("Vui lòng nhập đầy đủ thông tin!");
+                    return;
+                }
+
+                const postsRef = ref(db, "forum/post");
+                push(postsRef, {
+                    asker,
+                    class: classLevel,
+                    title,
+                    content,
+                    timestamp: Date.now()
+                }).then(() => {
+                    document.getElementById("new-post-form").reset();
+                    alert("Đăng bài thành công!");
+                }).catch((error) => {
+                    console.error("Lỗi khi đăng bài:", error);
+                    alert("Đã có lỗi xảy ra khi đăng bài. Vui lòng thử lại.");
+                });
+            });
+
+            window.toggleReplies = function (postId) {
+                const replyInput = document.getElementById(`reply-input-${postId}`);
+                const replyList = document.getElementById(`reply-list-${postId}`);
+                const isHidden = replyInput.classList.contains("hidden");
+                replyInput.classList.toggle("hidden", !isHidden);
+                replyList.classList.toggle("hidden", !isHidden);
+            };
+
+            window.addReply = function (postId) {
+                const titleInput = document.getElementById(`reply-title-${postId}`);
+                const contentInput = document.getElementById(`reply-content-${postId}`);
+                const title = titleInput.value.trim();
+                const content = contentInput.value.trim();
+
+                if (!title || !content) {
+                    alert("Vui lòng nhập đầy đủ tiêu đề và nội dung trả lời!");
+                    return;
+                }
+
+                const repliesRef = ref(db, `forum/post/${postId}/replies`);
+                push(repliesRef, {
+                    title,
+                    content,
+                    timestamp: Date.now()
+                }).then(() => {
+                    titleInput.value = "";
+                    contentInput.value = "";
+                    alert("Gửi trả lời thành công!");
+                }).catch((error) => {
+                    console.error("Lỗi khi gửi trả lời:", error);
+                    alert("Đã có lỗi xảy ra khi gửi trả lời. Vui lòng thử lại.");
+                });
+            };
+
+            AOS.init();
+        } catch (error) {
+            console.error("Lỗi khi khởi tạo Firebase:", error);
+            alert("Không thể kết nối với cơ sở dữ liệu. Vui lòng kiểm tra kết nối mạng hoặc cấu hình Firebase.");
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.7.2/dist/vanilla-tilt.min.js"></script>
+    <script>
+        VanillaTilt.init(document.querySelectorAll(".card"), {
+            max: 15,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.2
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+  import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
+    authDomain: "it2nd-17d4b.firebaseapp.com",
+    databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com",
+    projectId: "it2nd-17d4b",
+    storageBucket: "it2nd-17d4b.appspot.com",
+    messagingSenderId: "846663701463",
+    appId: "1:846663701463:web:89e03045c949650b80f192"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  window.firebaseModules = { db, ref, get, update };
+</script>
+  <meta charset="UTF-8" />
+  <title>Biểu thức Toán học nâng cao</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: linear-gradient(135deg, #a8edea, #fed6e3);
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    #container {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      user-select: none;
+    }
+
+    h2 {
+      margin-bottom: 25px;
+      font-weight: 600;
+      color: #222;
+    }
+
+    #info {
+      font-size: 14px;
+      margin-bottom: 25px;
+      display: flex;
+      justify-content: space-around;
+      color: #555;
+    }
+
+    #info span {
+      user-select: none;
+    }
+
+    select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1.5px solid #ddd;
+      font-size: 14px;
+      cursor: pointer;
+      transition: border-color 0.3s ease;
+    }
+    select:focus {
+      outline: none;
+      border-color: #ff4081;
+      box-shadow: 0 0 5px rgba(255,64,129,0.5);
+    }
+
+    #question {
+      font-size: 26px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      min-height: 50px;
+      color: #222;
+    }
+
+    input#answer {
+      font-size: 20px;
+      padding: 12px 15px;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      width: 140px;
+      text-align: center;
+      transition: border-color 0.3s ease;
+      box-sizing: border-box;
+    }
+    input#answer:focus {
+      outline: none;
+      border-color: #4caf50;
+      box-shadow: 0 0 8px rgba(76,175,80,0.4);
+    }
+
+    #timer {
+      font-weight: 600;
+      font-size: 18px;
+      margin-top: 18px;
+      color: #e91e63;
+      user-select: none;
+      letter-spacing: 1.2px;
+      transition: color 0.3s ease;
+    }
+    #timer.low-time {
+      color: #d32f2f;
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% {opacity: 1;}
+      100% {opacity: 0.6;}
+    }
+
+    #status {
+      margin-top: 20px;
+      font-size: 20px;
+      min-height: 28px;
+      font-weight: 600;
+      color: #444;
+      user-select: none;
+      transition: color 0.3s ease;
+    }
+
+    #status.success {
+      color: #4caf50;
+    }
+
+    #status.error {
+      color: #e53935;
+    }
+
+    .home-btn {
+      margin-top: 30px;
+      background-color: #e91e63;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-size: 16px;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 4px 10px rgba(233,30,99,0.4);
+      user-select: none;
+    }
+    .home-btn:hover {
+      background-color: #c2185b;
+      box-shadow: 0 6px 15px rgba(194,24,91,0.6);
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <h2>🔢 Trò chơi Biểu thức Toán học</h2>
+    <div id="info">
+      <span>Điểm: <b id="score">0</b></span>
+      <span>Câu: <b id="current">0</b>/<b id="total">10</b></span>
+      <span>
+        Cấp độ: 
+        <select id="level">
+          <option value="easy">Dễ</option>
+          <option value="medium" selected>Trung bình</option>
+          <option value="hard">Khó</option>
+        </select>
+      </span>
+    </div>
+    <div id="question">Loading...</div>
+    <input type="number" id="answer" placeholder="Nhập kết quả" autocomplete="off" />
+    <div id="timer">Thời gian: <span id="time">10</span>s</div>
+    <div id="status"></div>
+    <button class="home-btn" onclick="location.href='game.html'">Trang game</button>
+  </div>
+
+  <script>
+    const totalQuestions = 10;
+    let currentQ = 0, score = 0, timeLeft = 10, timerId;
+    let currentExpression = '';
+
+    const scoreEl = document.getElementById('score');
+    const currentEl = document.getElementById('current');
+    const totalEl = document.getElementById('total');
+    const questionEl = document.getElementById('question');
+    const answerEl = document.getElementById('answer');
+    const statusEl = document.getElementById('status');
+    const timerEl = document.getElementById('time');
+    const levelEl = document.getElementById('level');
+
+    totalEl.innerText = totalQuestions;
+
+    function getRandomInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function generateExpression() {
+      clearInterval(timerId);
+      timeLeft = 10;
+      timerEl.innerText = timeLeft;
+      timerEl.classList.remove('low-time');
+      statusEl.innerText = '';
+      statusEl.className = '';
+      answerEl.value = '';
+      currentQ++;
+      currentEl.innerText = currentQ;
+
+      let maxNum;
+      if (levelEl.value === 'easy') maxNum = 10;
+      else if (levelEl.value === 'medium') maxNum = 20;
+      else maxNum = 50;
+
+      const ops = ['+', '-', '*', '/'];
+      const op = ops[Math.floor(Math.random() * ops.length)];
+      let a, b;
+      if (op === '/') {
+        b = getRandomInt(1, maxNum);
+        a = b * getRandomInt(1, maxNum);
+      } else {
+        a = getRandomInt(1, maxNum);
+        b = getRandomInt(1, maxNum);
+      }
+      currentExpression = `${a} ${op} ${b}`;
+      questionEl.innerText = `Câu ${currentQ}: ${a} ${op} ${b} = ?`;
+
+      answerEl.focus();
+      timerId = setInterval(countdown, 1000);
+    }
+
+    function countdown() {
+      timeLeft--;
+      timerEl.innerText = timeLeft;
+      if (timeLeft <= 3) {
+        timerEl.classList.add('low-time');
+      }
+      if (timeLeft <= 0) {
+        clearInterval(timerId);
+        checkAnswer();
+      }
+    }
+
+    function checkAnswer() {
+  clearInterval(timerId);
+  let userAns = parseFloat(answerEl.value);
+  let correctAns = eval(currentExpression);
+  correctAns = Math.round(correctAns);
+  
+  if (userAns === correctAns) {
+    score++;
+    statusEl.innerText = '✅ Chính xác!';
+    statusEl.className = 'success';
+  } else {
+    statusEl.innerText = `❌ Sai! Đúng: ${correctAns}`;
+    statusEl.className = 'error';
+  }
+
+  scoreEl.innerText = score;
+
+  if (currentQ < totalQuestions) {
+    setTimeout(generateExpression, 1200);
+  } else {
+    setTimeout(async () => {
+      statusEl.innerText += ` Kết thúc! Tổng điểm: ${score}/${totalQuestions}`;
+      
+      // ✅ Lưu điểm sau khi hoàn thành trò chơi
+      let playerName = localStorage.getItem('playerName');
+      if (!playerName) {
+        playerName = prompt('Nhập tên bạn để lưu điểm:');
+        if (!playerName) playerName = 'Người chơi ẩn danh';
+        localStorage.setItem('playerName', playerName);
+      }
+      await saveScoreToFirebase(playerName, score);
+    }, 1200);
+  }
+}
+
+
+    function startGame() {
+      currentQ = 0;
+      score = 0;
+      scoreEl.innerText = score;
+      generateExpression();
+    }
+    startGame();
+    async function saveScoreToFirebase(playerName, newScore) {
+  const { db, ref, get, update } = window.firebaseModules;
+  const userScoreRef = ref(db, `scores/${playerName}`);
+
+  try {
+    const snapshot = await get(userScoreRef);
+    let currentScore = 0;
+    if (snapshot.exists()) {
+      currentScore = snapshot.val().score || 0;
+    }
+    const totalScore = currentScore + newScore;
+
+    await update(userScoreRef, {
+      name: playerName,
+      score: totalScore,
+      timestamp: Date.now()
+    });
+    console.log(`Đã lưu điểm ${totalScore} cho ${playerName}`);
+  } catch (error) {
+    console.error("Lỗi khi lưu điểm:", error);
+  }
+}
+checkBtn.addEventListener('click', async () => {
+  const userAnswer = Number(answerInput.value);
+  if (answerInput.value.trim() === '') {
+    resultEl.textContent = 'Vui lòng nhập kết quả!';
+    resultEl.style.color = 'red';
+    return;
+  }
+  disableInput();
+  clearInterval(timerId);
+
+  if (userAnswer === currentAnswer) {
+    resultEl.textContent = 'Chính xác! 🎉';
+    resultEl.style.color = 'green';
+    score++;
+  } else {
+    resultEl.textContent = `Sai rồi! Đáp án đúng là ${currentAnswer}`;
+    resultEl.style.color = 'red';
+    score = Math.max(0, score - 1);
+  }
+  updateScore();
+
+  // Lưu điểm lên Firebase (giả sử có 1 prompt nhập tên)
+  let playerName = localStorage.getItem('playerName');
+  if (!playerName) {
+    playerName = prompt('Nhập tên bạn để lưu điểm:');
+    if (!playerName) playerName = 'Người chơi ẩn danh';
+    localStorage.setItem('playerName', playerName);
+  }
+  await saveScoreToFirebase(playerName, score);
+
+  setTimeout(generateQuestion, 1000);
+});
+
+  </script>
+</body>
+</html>

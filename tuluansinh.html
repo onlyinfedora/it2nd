@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tự Luận Sinh Học</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: #fff;
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .question {
+            margin-bottom: 30px;
+        }
+        .answer {
+            background: #e8f0fe;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 15px auto;
+            border: 1px solid #ccc;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #d9f2d9;
+        }
+        @media print {
+            a, button {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Bài Tự Luận Sinh Học</h1>
+
+    <div class="question">
+        <h2>Câu 1. Loài cá chép có giới hạn nhiệt độ từ 5,6°C đến 42°C. Quan sát hình cho biết:</h2>
+        <img src="imgtuluansinh.png" alt="Hình giới hạn nhiệt độ cá rô phi">
+
+        <ul>
+            <li><b>a.</b> Điểm cực thuận là bao nhiêu?</li>
+            <li><b>b.</b> Khoảng chịu đựng là bao nhiêu?</li>
+            <li><b>c.</b> Giới hạn trên, giới hạn dưới hay điểm gây chết là bao nhiêu?</li>
+        </ul>
+
+        <div class="answer" id="answer-cau1">
+            <p><b>Đáp án:</b></p>
+            <p><b>a.</b> Điểm cực thuận là 30°C.</p>
+            <p><b>b.</b> Khoảng chịu đựng là từ 5,6°C đến 42°C.</p>
+            <p><b>c.</b> Giới hạn dưới là 5,6°C; giới hạn trên là 42°C; các điểm gây chết là ở 5,6°C và 42°C.</p>
+        </div>
+    </div>
+
+    <div class="question">
+        <h2>Câu 2. Từ bảng số lượng cá thể của ba loài sau, hãy vẽ hình tháp tuổi của từng loài và nhận xét hình tháp đó thuộc dạng hình tháp gì.?</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Loài sinh vật</th>
+                    <th>Tuổi trước sinh sản</th>
+                    <th>Tuổi sinh sản</th>
+                    <th>Tuổi sau sinh sản</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Chuột đồng</td>
+                    <td>50 con/ha</td>
+                    <td>48 con/ha</td>
+                    <td>10 con/ha</td>
+                </tr>
+                <tr>
+                    <td>Chim trĩ</td>
+                    <td>75 con/ha</td>
+                    <td>25 con/ha</td>
+                    <td>5 con/ha</td>
+                </tr>
+                <tr>
+                    <td>Nai</td>
+                    <td>15 con/ha</td>
+                    <td>50 con/ha</td>
+                    <td>5 con/ha</td>
+                </tr>
+            </tbody>
+        </table>
+    <img src="imgtlsinh.png" alt="tháp tuổi">
+</div>
+<div class="answer" id="answer-cau1">
+    <p><b>Nhận xét:</b></p>
+    <p>Chuột đồng là dạng tháp ổn định</p>
+    <p>Chim trĩ là dạng tháp phát triển</p>
+    <p>Nai là dạng tháp giảm sút</p>
+</div>
+</div>
+
+<!-- Nút in và quay về -->
+<div style="text-align: center; margin-top: 20px;">
+    <button onclick="window.print()" style="
+        background-color: #007bff;
+        color: white;
+        padding: 12px 24px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-right: 10px;
+    ">
+        In bài
+    </button>
+
+    <a href="home.html" style="
+        display: inline-block;
+        background-color: #091edd;
+        color: white;
+        padding: 12px 24px;
+        font-size: 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: background-color 0.3s;
+    " onmouseover="this.style.backgroundColor='#218838'" onmouseout="this.style.backgroundColor='#28a745'">
+         Quay về trang chủ
+    </a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập trắc nghiệm 4</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        .question p {
+            font-size: 18px;
+            color: #444;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        button {
+            padding: 10px;
+            font-size: 16px;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        #submit-btn {
+            background-color: #007bff;
+            width: 100%;
+            font-size: 20px;
+            padding: 15px;
+        }
+
+        #submit-btn:hover {
+            background-color: #0056b3;
+        }
+
+        #restart-btn {
+            background-color: #28a745;
+            width: 48%;
+            font-size: 16px;
+        }
+
+        #restart-btn:hover {
+            background-color: #218838;
+        }
+
+        #exit-btn {
+            background-color: #dc3545;
+            width: 48%;
+            font-size: 16px;
+        }
+
+        #exit-btn:hover {
+            background-color: #c82333;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .correct {
+            color: green;
+        }
+
+        .incorrect {
+            color: red;
+        }
+
+        #timer {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bài tập trắc nghiệm 4</h1>
+    <div style="text-align:center">
+        <h4>Thời gian làm bài</h4>
+    </div>
+        <div id="timer">10:00</div>
+        <form id="quiz-form">
+            <!-- Câu hỏi trắc nghiệm -->
+            <div class="question">
+                <p>Câu 1: Mạng ống nước vận chuyển?</p>
+                <label><input type="radio" name="q1" value="a">Nước</label>
+                <label><input type="radio" name="q1" value="b">Điện</label>
+                <label><input type="radio" name="q1" value="c">Xe cộ</label>
+                <label><input type="radio" name="q1" value="d">Tàu, thuyền</label>
+            </div>
+            <div class="question">
+                <p>Câu 2: Mạng máy tính chia sẻ những gì?</p>
+                <label><input type="radio" name="q2" value="a">Thông tin</label>
+                <label><input type="radio" name="q2" value="b">Dữ liệu</label>
+                <label><input type="radio" name="q2" value="c">Hình ảnh</label>
+                <label><input type="radio" name="q2" value="d">Thông tin và dữ liệu</label>
+            </div>
+            <div class="question">
+                <p>Câu 3: Lợi ích của mạng máy tính là:</p>
+                <label><input type="radio" name="q3" value="a">Liên lạc</label>
+                <label><input type="radio" name="q3" value="b">Trao đổi thông tin</label>
+                <label><input type="radio" name="q3" value="c">Chia sẻ dữ liệu</label>
+                <label><input type="radio" name="q3" value="d">Liên lạc, trao đổi thông tin, chia sẻ dữ liệu và dùng chung các thiết bị trên mạng</label>
+            </div>
+            <div class="question">
+                <p>Câu 4: Trong mạng máy tính, thiết bị đầu cuối gồm:</p>
+                <label><input type="radio" name="q4" value="a">Dây cáp, sóng vô tuyến</label>
+                <label><input type="radio" name="q4" value="b">Máy in, máy tính, tivi, điện thoại thông minh</label>
+                <label><input type="radio" name="q4" value="c">Đường truyền, bộ chia, bộ chuyển mạch, bộ định tuyến</label>
+                <label><input type="radio" name="q4" value="d">Các phần mềm điều khiển quá trình truyền dữ liệu</label>
+            </div>
+            <div class="question">
+                <p>Câu 5: Trong mạng máy tính, một số thiết bị gồm:</p>
+                <label><input type="radio" name="q5" value="a">Dây cáp, sóng vô tuyến</label>
+                <label><input type="radio" name="q5" value="b">Máy in, máy tính, tivi, điện thoại thông minh</label>
+                <label><input type="radio" name="q5" value="c">Đường truyền, bộ chia, bộ chuyển mạch, bộ định tuyến</label>
+                <label><input type="radio" name="q5" value="d">Các phần mềm điều khiển quá trình truyền dữ liệu</label>
+            </div>
+            <div class="question">
+                <p>Câu 6: Mạng có dây, mạng không có dây là phân loại mạng máy tính theo:</p>
+                <label><input type="radio" name="q6" value="a">Mô hình hình học</label>
+                <label><input type="radio" name="q6" value="b">Đường truyền dữ liệu</label>
+                <label><input type="radio" name="q6" value="c">Bộ định tuyến không dây</label>
+                <label><input type="radio" name="q6" value="d">Phạm vi vị trí địa lí</label>
+            </div>
+            <div class="question">
+                <p>Câu 7: Trong mạng máy tính, máy in là:</p>
+                <label><input type="radio" name="q7" value="a">Thiết bị đầu cuối</label>
+                <label><input type="radio" name="q7" value="b">Đường truyền dữ liệu</label>
+                <label><input type="radio" name="q7" value="c">Mạng Internet</label>
+                <label><input type="radio" name="q7" value="d">Phần mềm mạng</label>
+            </div>
+            <div class="question">
+                <p>Câu 8: Trong mạng máy tính, sóng vô tuyến là:</p>
+                <label><input type="radio" name="q8" value="b">Thiết bị đầu cuối</label>
+                <label><input type="radio" name="q8" value="a">Đường truyền dữ liệu</label>
+                <label><input type="radio" name="q8" value="c">Mạng Internet</label>
+                <label><input type="radio" name="q8" value="d">Phần mềm mạng</label>
+            </div>
+            <div class="question">
+                <p>Câu 9: Kết nối không dầy là</p>
+                <label><input type="radio" name="q9" value="a">Cáp mạng</label>
+                <label><input type="radio" name="q9" value="b">Wifi</label>
+                <label><input type="radio" name="q9" value="c">Điện thoại</label>
+                <label><input type="radio" name="q9" value="d">Máy chủ</label>
+            </div>
+            <div class="question">
+                <p>Câu 10: Máy tính kết nối với nhau để</p>
+                <label><input type="radio" name="q10" value="a">Chia sẻ các thiết bị</label>
+                <label><input type="radio" name="q10" value="b">Tiết kiệm diện</label>
+                <label><input type="radio" name="q10" value="c">Chia sẻ các thiết bị, trao đổi dữ liệu</label>
+                <label><input type="radio" name="q10" value="d">Thuận lợi cho việc sửa chữa</label>
+            </div>
+        </form>
+        <div class="buttons">
+            <button id="restart-btn" type="button" onclick="restartQuiz()">Làm lại</button>
+            <button id="exit-btn"><a href="b5.html">Làm tiếp bài mới tại đây</a></button>
+        </div>
+        <div style="text-align: center;">
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Nộp bài tập</button>
+        </div>
+        <div id="result"></div>
+    </div>
+    <style>
+        a {
+            color : white;
+            font-size: 15px;
+        }
+    </style>
+    <script>
+        const answers = {
+            q1: 'a',
+            q2: 'd',
+            q3: 'd',
+            q4: 'b',
+            q5: 'c',
+            q6: 'b',
+            q7: 'a',
+            q8: 'b',
+            q9: 'b',
+            q10:'c'
+        };
+
+        let timer;
+        let timeLeft = 10 * 60; // 1 minute in seconds
+
+        function startTimer() {
+            timer = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    alert("Hết thời gian!");
+                    submitQuiz(); // Automatically submit quiz when time is up
+                } else {
+                    timeLeft--;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function submitQuiz() {
+            clearInterval(timer);
+            const form = document.getElementById('quiz-form');
+            const formData = new FormData(form);
+
+            for (const [question, answer] of Object.entries(answers)) {
+                const questionElement = document.querySelector(`[name="${question}"]`).closest('.question');
+                const selectedAnswer = formData.get(question);
+
+                if (selectedAnswer === answer) {
+                    questionElement.style.color = 'green';
+                } else if (selectedAnswer) {
+                    questionElement.style.color = 'red';
+                    const correctLabel = questionElement.querySelector(`input[value="${answer}"]`).closest('label');
+                    correctLabel.style.color = 'green';
+                }
+            }
+
+            document.getElementById('result').textContent = 'Bài tập đã nộp. Xem kết quả bên dưới.';
+            document.querySelector('.buttons').style.display = 'flex';
+        }
+
+        function restartQuiz() {
+            location.reload();
+        }
+
+        startTimer();
+    </script>
+</body>
+</html>

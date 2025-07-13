@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Secondary | Python</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/codemirror.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/theme/material-darker.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/mode/python/python.min.js"></script>
+  <style>
+    .section {
+  display: none;
+}
+.section.active {
+  display: block;
+}
+
+    body {
+      background: linear-gradient(-45deg, #74ebd5, #42a5f5, #87CEFA, #1e88e5);
+      background-size: 400% 400%;
+      animation: gradientShift 5s ease infinite;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .nav-link:hover {
+      transform: scale(1.1);
+      transition: transform 0.3s ease-in-out;
+      color: #FFD700;
+    }
+
+    .content-wrapper {
+      max-width: 1300px;
+      margin: 20px auto;
+      padding: 0 15px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .code-box {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 10px;
+      border-radius: 6px;
+      font-family: 'Courier New', Courier, monospace;
+      white-space: pre-wrap;
+    }
+
+    @media (max-width: 767px) {
+      .content-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .CodeMirror {
+      height: 400px;
+      background-color: #1e1e1e;
+      color: #fff;
+    }
+  </style>
+</head>
+<body class="text-gray-800">
+  <header class="bg-blue-700 text-white px-6 py-4 flex justify-between items-center shadow-lg">
+    <div class="flex items-center space-x-4">
+      <a href="home.html">
+        <img src="ITS.png" alt="Logo" class="w-12 h-auto">
+      </a>
+      <h1 class="text-3xl font-bold">IT - Secondary</h1>
+    </div>
+    <nav class="hidden md:flex space-x-6 text-lg">
+      <a href="home.html" class="nav-link">Trang chủ</a>
+      <a href="khoahoc.html" class="nav-link">Khóa học</a>
+      <a href="AI.html" class="nav-link">AI</a>
+      <a href="diendan.html" class="nav-link">Diễn đàn</a>
+      <a href="phanhoi.html" class="nav-link">Phản hồi</a>
+      <a href="lienhe.html" class="nav-link">Liên hệ</a>
+    </nav>
+  </header>
+
+  <div class="content-wrapper">
+    <!-- Lý thuyết và bài tập -->
+    <div class="theory">
+    <div class="bg-white rounded-xl shadow-md p-6 space-y-6">
+  <div class="section active" id="section1">
+    <h2 class="text-3xl font-bold text-blue-800 text-center mb-6">Python là gì?</h2>
+    <p>Python là một ngôn ngữ lập trình thông dịch, bậc cao, dễ học và dễ đọc. Python được dùng phổ biến trong phát triển web, trí tuệ nhân tạo, phân tích dữ liệu, tự động hóa và nhiều lĩnh vực khác.</p>
+    <p>Python có cú pháp đơn giản, rõ ràng, hỗ trợ lập trình hướng đối tượng, hàm và mô-đun. Một số IDE phổ biến để học Python là: VS Code, Thonny, PyCharm, Replit.</p>
+    <button class="bg-blue-600 text-white px-4 py-2 rounded mt-4" onclick="nextSection()">Tiếp tục</button>
+  </div>
+
+  <div class="section" id="section2">
+    <h2 class="text-2xl font-bold text-blue-800 mt-6 mb-4">Câu lệnh in</h2>
+    <p>Sử dụng hàm <code>print()</code> để hiển thị kết quả ra màn hình:</p>
+    <pre class="code-box"><code>print("Chào bạn đến với Python!")</code></pre>
+    <p>Có thể in nhiều giá trị:</p>
+    <pre class="code-box"><code>name = "Triết"
+print("Xin chào", name)</code></pre>
+    <button class="bg-blue-600 text-white px-4 py-2 rounded mt-4" onclick="prevSection()">Quay lại</button>
+    <button class="bg-blue-600 text-white px-4 py-2 rounded mt-4" onclick="nextSection()">Tiếp tục</button>
+  </div>
+
+  <div class="section" id="section3">
+    <h2 class="text-2xl font-bold text-blue-800 mt-6 mb-4">Biến và kiểu dữ liệu</h2>
+    <p>Các kiểu dữ liệu cơ bản trong Python:</p>
+    <pre class="code-box"><code>age = 15         # int
+pi = 3.14        # float
+name = "Triết"   # str
+is_student = True # bool</code></pre>
+    <p>Nhập dữ liệu từ bàn phím:</p>
+    <pre class="code-box"><code>name = input("Nhập tên của bạn: ")
+print("Xin chào", name)</code></pre>
+    <button class="bg-blue-600 text-white px-4 py-2 rounded mt-4" onclick="prevSection()">Quay lại</button>
+    <button class="bg-blue-600 text-white px-4 py-2 rounded mt-4" onclick="nextSection()">Tiếp tục</button>
+  </div>
+
+  <div class="section" id="section4">
+    <h2 class="text-2xl font-bold text-blue-800 mt-6 mb-4">Câu lệnh điều kiện</h2>
+    <p>Sử dụng <code>if</code>, <code>elif</code>, <code>else</code> để kiểm tra điều kiện:</p>
+    <pre class="code-box"><code>x = int(input("Nhập số: "))
+if x > 0:
+    print("Số dương")
+elif x < 0:
+    print("Số âm")
+else:
+    print("Số 0")</code></pre>
+    <button class="bg-blue-600 text-white px-4 py-2 rounded mt-4" onclick="prevSection()">Quay lại</button>
+    <button class="bg-blue-600 text-white px-4 py-2 rounded mt-4" onclick="nextSection()">Tiếp tục</button>
+  </div>
+
+  <div class="section" id="section5">
+    <h2 class="text-2xl font-bold text-blue-800 mt-6 mb-4">Vòng lặp</h2>
+    <p>Python hỗ trợ vòng lặp <code>for</code> và <code>while</code>:</p>
+    <pre class="code-box"><code>for i in range(1, 6):
+    print(i)</code></pre>
+    <pre class="code-box"><code>n = 1
+while n <= 5:
+    print(n)
+    n += 1</code></pre>
+    <button class="bg-blue-600 text-white px-4 py-2 rounded mt-4" onclick="prevSection()">Quay lại</button>
+    <button class="bg-blue-600 text-white px-4 py-2 rounded mt-4" onclick="nextSection()">Tiếp tục</button>
+  </div>
+
+  <div class="section" id="section6">
+    <h2 class="text-2xl font-bold text-blue-800 mt-6 mb-4">Hàm trong Python</h2>
+    <p>Hàm giúp tái sử dụng mã nhiều lần:</p>
+    <pre class="code-box"><code>def chao(name):
+    print("Xin chào", name)
+
+chao("Triết")</code></pre>
+    <p>Hàm có giá trị trả về:</p>
+    <pre class="code-box"><code>def tong(a, b):
+    return a + b
+
+print(tong(3, 4))</code></pre>
+    <button class="bg-blue-600 text-white px-4 py-2 rounded mt-4" onclick="prevSection()">Quay lại</button>
+    <button class="bg-blue-600 text-white px-4 py-2 rounded mt-4" onclick="nextSection()">Tiếp tục</button>
+  </div>
+
+  <div class="section" id="section7">
+    <h2 class="text-2xl font-bold text-blue-800 mt-6 mb-4">Danh sách (List)</h2>
+    <p>List là kiểu dữ liệu chứa nhiều phần tử:</p>
+    <pre class="code-box"><code>ds = [1, 2, 3, 4, 5]
+for x in ds:
+    print(x)</code></pre>
+    <p>Thêm phần tử vào danh sách:</p>
+    <pre class="code-box"><code>ds.append(6)</code></pre>
+    <button class="bg-blue-600 text-white px-4 py-2 rounded mt-4" onclick="prevSection()">Quay lại</button>
+    <button class="bg-blue-600 text-white px-4 py-2 rounded mt-4" onclick="nextSection()">Tiếp tục</button>
+  </div>
+
+  <div class="section" id="section8">
+    <h2 class="text-2xl font-bold text-blue-800 mt-6 mb-4">Thư viện phổ biến</h2>
+    <ul class="list-disc ml-6">
+      <li><code>math</code>: các hàm toán học</li>
+      <li><code>random</code>: tạo số ngẫu nhiên</li>
+      <li><code>datetime</code>: làm việc với ngày giờ</li>
+    </ul>
+    <pre class="code-box"><code>import math
+print(math.sqrt(16))  # Kết quả: 4.0</code></pre>
+    <button class="bg-blue-600 text-white px-4 py-2 rounded mt-4" onclick="prevSection()">Quay lại</button>
+    <button class="bg-blue-600 text-white px-4 py-2 rounded mt-4" onclick="nextSection()">Tiếp tục</button>
+  </div>
+
+  <div class="section" id="section9">
+    <h2 class="text-2xl font-bold text-blue-800 mt-6 mb-4">Kết luận</h2>
+    <p>Python là ngôn ngữ dễ học, mạnh mẽ và rất linh hoạt. Bạn có thể bắt đầu từ những kiến thức cơ bản và luyện tập thật nhiều để nâng cao kỹ năng.</p>
+    <p>Một số nền tảng luyện tập như: W3Schools, HackerRank, Codecademy.</p>
+    <button class="bg-blue-600 text-white px-4 py-2 rounded mt-4" onclick="prevSection()">Quay lại</button>
+  </div>
+</div>
+<br>
+<h2> </h2>
+      <div class="bg-white rounded-xl shadow-md p-6">
+        <h3 class="text-xl font-bold text-blue-800 mb-4">Bài tập Python</h3>
+        <ol class="list-decimal ml-6 space-y-2 text-gray-800">
+          <li>In ra dòng chữ "Hello, Python!".</li>
+          <li>Nhập tên người dùng và in ra lời chào.</li>
+          <li>Tính tổng hai số nhập từ bàn phím.</li>
+          <li>Kiểm tra số chẵn hay lẻ.</li>
+          <li>Tính diện tích hình tròn với bán kính nhập vào.</li>
+          <li>In các số từ 1 đến 100.</li>
+          <li>Tính tổng các số chia hết cho 3 từ 1 đến n.</li>
+          <li>Tìm số lớn nhất trong ba số.</li>
+          <li>Kiểm tra một năm có phải năm nhuận không.</li>
+          <li>In tất cả phần tử của một danh sách gồm 5 số nguyên.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Thực hành -->
+    <div>
+      <header class="bg-blue-700 rounded-xl py-4 text-center shadow-lg mb-6">
+        <h1 class="text-3xl font-bold text-white">Phần thực hành</h1>
+      </header>
+
+      <div class="bg-white/30 backdrop-blur-md p-6 rounded-xl shadow-xl space-y-6">
+        <div class="flex flex-col md:flex-row md:space-x-4 space-y-2 md:space-y-0">
+          <select id="language" class="p-2 rounded-lg text-black">
+            <option value="python3">Python</option>
+          </select>
+
+          <select id="theme-selector" class="p-2 rounded-lg text-black">
+            <option value="default">Default</option>
+            <option value="dracula">Dracula</option>
+            <option value="material-darker" selected>Material Darker</option>
+            <option value="eclipse">Eclipse</option>
+            <option value="monokai">Monokai</option>
+            <option value="ayu-dark">Ayu Dark</option>
+          </select>
+
+          <input type="file" id="fileInput" accept=".py" class="text-sm text-white bg-gray-800 border border-gray-600 rounded-xl px-4 py-2"/>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:space-x-4 space-y-2 md:space-y-0">
+          <button onclick="loadFile()" class="bg-indigo-600 text-white px-4 py-2 rounded-xl hover:bg-indigo-700">Tải file</button>
+          <button onclick="runCode()" class="bg-green-600 text-white px-4 py-2 rounded-xl hover:bg-green-700">Chạy Code</button>
+          <button onclick="saveCode()" class="bg-yellow-500 text-white px-4 py-2 rounded-xl hover:bg-yellow-600">Lưu mã</button>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold text-white mb-2">Code:</h3>
+          <textarea id="code"></textarea>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold text-white mb-2">Input:</h3>
+          <textarea id="input" placeholder="Nhập input ở đây..." class="w-full p-3 rounded-xl text-black bg-white"></textarea>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold text-white mb-2">Kết quả mong muốn:</h3>
+          <textarea id="expected-output" placeholder="Nhập kết quả mong muốn ở đây..." class="w-full p-3 rounded-xl text-black bg-white"></textarea>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-semibold text-white mb-2">Output:</h3>
+          <div id="output" class="bg-black text-green-400 p-4 rounded-xl min-h-[100px] whitespace-pre-wrap font-mono"></div>
+        </div>
+
+        <div id="result-message" class="text-lg font-bold text-center mt-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const editor = CodeMirror.fromTextArea(document.getElementById('code'), {
+      mode: 'python',
+      lineNumbers: true,
+      matchBrackets: true,
+      theme: 'material-darker',
+      autoCloseBrackets: true,
+      highlightSelectionMatches: { showToken: /\w/ },
+      styleActiveLine: true,
+      tabSize: 4,
+      indentWithTabs: true
+    });
+
+    const sampleCode = {
+      python3: 'print("Hello, Python!")'
+    };
+
+    function loadFile() {
+      const fileInput = document.getElementById('fileInput');
+      const file = fileInput.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          editor.setValue(e.target.result);
+        };
+        reader.readAsText(file);
+      }
+    }
+
+    async function runCode() {
+      const code = editor.getValue();
+      const input = document.getElementById("input").value;
+
+      const payload = {
+        language_id: 71,
+        source_code: code,
+        stdin: input
+      };
+
+      try {
+        const response = await fetch("https://judge0-ce.p.rapidapi.com/submissions?base64_encoded=false&wait=true", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-rapidapi-host": "judge0-ce.p.rapidapi.com",
+            "x-rapidapi-key": "d12aee906dmsh352fb4acbd94ccfp150c84jsndcb7deda59e2"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+        const output = result.stdout || result.stderr || result.compile_output || "Không có kết quả.";
+        document.getElementById("output").innerText = output;
+
+        const expectedOutput = document.getElementById("expected-output").value;
+        const resultMessage = document.getElementById("result-message");
+        if (output.trim() === expectedOutput.trim()) {
+          resultMessage.innerText = "✅ Kết quả đúng!";
+          resultMessage.style.color = "lime";
+        } else {
+          resultMessage.innerText = "❌ Kết quả sai!";
+          resultMessage.style.color = "red";
+        }
+
+      } catch (error) {
+        document.getElementById("output").innerText = "Có lỗi xảy ra khi thực thi mã.";
+      }
+    }
+
+    function saveCode() {
+      const code = editor.getValue();
+      const blob = new Blob([code], { type: 'text/plain' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'code.py';
+      link.click();
+    }
+
+    document.getElementById('theme-selector').addEventListener('change', function () {
+      editor.setOption('theme', this.value);
+    });
+
+    editor.setValue(sampleCode['python3']);
+    let currentSection = 1;
+
+function showSection(index) {
+  const sections = document.querySelectorAll('.section');
+  sections.forEach((section, i) => {
+    section.classList.remove('active');
+    if (i === index - 1) {
+      section.classList.add('active');
+    }
+  });
+}
+
+function nextSection() {
+  const totalSections = document.querySelectorAll('.section').length;
+  if (currentSection < totalSections) {
+    currentSection++;
+    showSection(currentSection);
+  }
+}
+
+function prevSection() {
+  if (currentSection > 1) {
+    currentSection--;
+    showSection(currentSection);
+  }
+}
+
+// Hiển thị section đầu tiên khi tải trang
+document.addEventListener("DOMContentLoaded", () => {
+  showSection(currentSection);
+});
+
+  </script>
+</body>
+</html>

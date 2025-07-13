@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thí nghiệm về Áp Suất</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+        .container {
+            position: relative;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .wood {
+            width: 200px;
+            height: 20px;
+            background-color: brown;
+            position: absolute;
+            bottom: 30px;
+        }
+        .nail {
+            width: 10px;
+            height: 50px;
+            background: linear-gradient(to bottom, gray, darkgray);
+            position: absolute;
+            bottom: 50px;
+            clip-path: polygon(50% 0%, 100% 30%, 100% 100%, 0% 100%, 0% 30%);
+            transition: bottom 0.2s ease-in-out, transform 0.2s ease-in-out;
+        }
+        .hammer {
+            width: 80px;
+            height: 30px;
+            background: linear-gradient(to right, black, darkgray);
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: top 0.1s ease-in-out;
+            border-radius: 5px;
+        }
+        .handle {
+            width: 15px;
+            height: 60px;
+            background-color: saddlebrown;
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .button-container {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+    <h1>Thí nghiệm về Áp Suất</h1>
+    <a href="home.html" style="
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  transition: background-color 0.3s;
+" onmouseover="this.style.backgroundColor='#45a049'" onmouseout="this.style.backgroundColor='#4CAF50'">
+  Quay về trang chủ
+</a>
+
+    <div class="container">
+        <div class="hammer" id="hammer"></div>
+        <div class="nail" id="nail"></div>
+        <div class="wood"></div>
+    </div>
+    <div class="button-container">
+        <button onclick="hammerNail()">Đóng đinh</button>
+        <button onclick="flipNail()">Lật đinh</button>
+    </div>
+    <p id="info"></p>
+
+    <script>
+        let nailFlipped = false;
+        let nailDepth = 50;
+        let hammer = document.getElementById("hammer");
+        let nail = document.getElementById("nail");
+
+        function hammerNail() {
+            hammer.style.top = "190px"; // Hạ búa xuống chạm đinh
+            setTimeout(() => {
+                hammer.style.top = "20px"; // Đưa búa về vị trí ban đầu
+
+                if (!nailFlipped) {
+                    // Đinh đúng chiều sẽ cắm vào gỗ
+                    if (nailDepth > 30) {
+                        nailDepth -= 10;
+                        nail.style.bottom = nailDepth + "px";
+                        document.getElementById("info").innerText = "Đinh cắm dần vào gỗ do áp suất lớn!";
+                    } else {
+                        document.getElementById("info").innerText = "Đinh đã cắm hoàn toàn vào gỗ!";
+                    }
+                } else {
+                    // Đinh lật ngược, rung và không cắm vào gỗ
+                    nail.style.animation = "shake 0.3s";
+                    setTimeout(() => {
+                        nail.style.animation = "";
+                    }, 300);
+                    document.getElementById("info").innerText = "Đinh không thể xuyên vào gỗ do áp suất nhỏ!";
+                }
+                document.getElementById("hammerSound").play();
+            }, 100);
+        }
+
+        function flipNail() {
+            nailFlipped = !nailFlipped;
+            nail.style.transform = nailFlipped ? "rotate(180deg)" : "rotate(0deg)";
+            document.getElementById("info").innerText = "Đinh đã được lật ngược!";
+        }
+    </script>
+</body>
+</html>

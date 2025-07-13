@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mô phỏng áp suất chất lỏng - Hiệu ứng Pascal</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin-top: 50px;
+        }
+        .container {
+            position: relative;
+            height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .balloon {
+            width: 80px;
+            height: 150px;
+            background: radial-gradient(circle, deepskyblue, blue);
+            border-radius: 50%;
+            transition: all 0.3s ease-in-out;
+            position: relative;
+        }
+        .hand {
+            width: 60px;
+            height: 100px;
+            background: peachpuff;
+            border-radius: 30px;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            display: none; /* Mặc định ẩn */
+        }
+        .button-container {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Mô phỏng Áp Suất Chất Lỏng 🎈</h1>
+    <a href="home.html" style="
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  transition: background-color 0.3s;
+" onmouseover="this.style.backgroundColor='#45a049'" onmouseout="this.style.backgroundColor='#4CAF50'">
+  Quay về trang chủ
+</a>
+
+    <div class="container">
+        <div class="balloon" id="balloon"></div>
+        <div class="hand" id="hand"></div>
+    </div>
+    <div class="button-container">
+        <button onclick="squeezeBalloon()">Bóp bóng</button>
+        <button onclick="releaseBalloon()">Thả bóng</button>
+    </div>
+
+    <script>
+        function squeezeBalloon() {
+            let balloon = document.getElementById("balloon");
+            let hand = document.getElementById("hand");
+
+            balloon.style.width = "100px"; // Hai đầu phình ra
+            balloon.style.height = "120px"; // Chiều dài ngắn lại
+            hand.style.display = "block"; // Hiện bàn tay bóp bóng
+        }
+
+        function releaseBalloon() {
+            let balloon = document.getElementById("balloon");
+            let hand = document.getElementById("hand");
+
+            balloon.style.width = "80px"; // Quay lại kích thước ban đầu
+            balloon.style.height = "150px";
+            hand.style.display = "none"; // Ẩn bàn tay
+        }
+    </script>
+</body>
+</html>

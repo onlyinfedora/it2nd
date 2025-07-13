@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Bài Tập Phản Ứng Hóa Học</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background-color: #f0f8ff;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    input {
+      padding: 10px;
+      width: 80%;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 15px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+    }
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    #scoreDisplay {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Bài Tập Phản Ứng Hóa Học</h2>
+    <div id="scoreDisplay">Điểm: <span id="score">0</span></div>
+    <p id="question">Đang tải...</p>
+    <input type="text" id="answerInput" placeholder="Nhập đáp án...">
+    <br>
+    <button id="checkBtn">Kiểm tra</button>
+    <p class="result" id="resultText"></p>
+  </div>
+
+  <!-- Firebase -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      get,
+      update
+    } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
+
+    // 1) Cấu hình Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
+      authDomain: "it2nd-17d4b.firebaseapp.com",
+      databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com",
+      projectId: "it2nd-17d4b",
+      storageBucket: "it2nd-17d4b.appspot.com",
+      messagingSenderId: "846663701463",
+      appId: "1:846663701463:web:89e03045c949650b80f192"
+    };
+    const app = initializeApp(firebaseConfig);
+    const db  = getDatabase(app);
+
+    // 2) Dữ liệu câu hỏi
+    const ptData = [
+    { full:"Zn+CuSO4→ZnSO4+Cu", question:"Zn + CuSO4 → ? + Cu", answer:"ZnSO4" },
+    { full:"Fe+CuSO4→FeSO4+Cu", question:"Fe + CuSO4 → ? + Cu", answer:"FeSO4" },
+    { full:"NaOH+HCl→NaCl+H2O", question:"NaOH + HCl → ? + H2O", answer:"NaCl" },
+    { full:"CaCO3→CaO+CO2", question:"? → CaO + CO2", answer:"CaCO3" },
+    { full:"2HCl+Zn→ZnCl2+H2", question:"2HCl + Zn → ? + H2", answer:"ZnCl2" },
+    { full:"2H2+O2→2H2O", question:"? + O2 → 2H2O", answer:"2H2" },
+    { full:"Mg+2HCl→MgCl2+H2", question:"Mg + 2HCl → ? + H2", answer:"MgCl2" },
+    { full:"2K+2H2O→2KOH+H2", question:"2K + 2H2O → ? + H2", answer:"2KOH" },
+    { full:"Fe+S→FeS", question:"Fe + ? → FeS", answer:"S" },
+    { full:"2Na+Cl2→2NaCl", question:"? + Cl2 → 2NaCl", answer:"2Na" },
+    { full:"Cu+2AgNO3→Cu(NO3)2+2Ag", question:"Cu + 2AgNO3 → ? + 2Ag", answer:"Cu(NO3)2" },
+    { full:"Ca(OH)2+CO2→CaCO3+H2O", question:"Ca(OH)2 + CO2 → ? + H2O", answer:"CaCO3" },
+    { full:"C+O2→CO2", question:"? + O2 → CO2", answer:"C" },
+    { full:"S+O2→SO2", question:"? + O2 → SO2", answer:"S" },
+    { full:"Fe2O3+6HCl→2FeCl3+3H2O", question:"? + 6HCl → 2FeCl3 + 3H2O", answer:"Fe2O3" },
+    { full:"CO2+H2O→H2CO3", question:"CO2 + ? → H2CO3", answer:"H2O" },
+    { full:"2Mg+O2→2MgO", question:"2Mg + ? → 2MgO", answer:"O2" },
+    { full:"N2+3H2→2NH3", question:"N2 + 3H2 → ?", answer:"2NH3" },
+    { full:"2Al+3Cl2→2AlCl3", question:"2Al + ? → 2AlCl3", answer:"3Cl2" },
+    { full:"BaCl2+Na2SO4→BaSO4+2NaCl", question:"BaCl2 + Na2SO4 → ? + 2NaCl", answer:"BaSO4" },
+    { full: "H2 + Cl2 → 2HCl", question: "H2 + ? → 2HCl", answer: "Cl2" },
+    { full: "2Na + 2HCl → 2NaCl + H2", question: "? + 2HCl → 2NaCl + H2", answer: "2Na" },
+    { full: "CaO + H2O → Ca(OH)2", question: "CaO + ? → Ca(OH)2", answer: "H2O" },
+    { full: "2H2O → 2H2 + O2", question: "? → 2H2 + O2", answer: "2H2O" },
+    { full: "2KClO3 → 2KCl + 3O2", question: "? → 2KCl + 3O2", answer: "2KClO3" },
+    { full: "CuO + H2 → Cu + H2O", question: "? + H2 → Cu + H2O", answer: "CuO" },
+    { full: "2Fe + 3Cl2 → 2FeCl3", question: "2Fe + ? → 2FeCl3", answer: "3Cl2" },
+    { full: "Na2O + H2O → 2NaOH", question: "Na2O + ? → 2NaOH", answer: "H2O" },
+    { full: "H2SO4 + BaCl2 → BaSO4 + 2HCl", question: "? + BaCl2 → BaSO4 + 2HCl", answer: "H2SO4" },
+    { full: "2Al + 3H2SO4 → Al2(SO4)3 + 3H2", question: "2Al + 3H2SO4 → ? + 3H2", answer: "Al2(SO4)3" },
+    { full: "CO + O2 → CO2", question: "CO + ? → CO2", answer: "O2" },
+    { full: "NaOH + H2SO4 → Na2SO4 + H2O", question: "? + H2SO4 → Na2SO4 + H2O", answer: "NaOH" },
+    { full: "Ca + 2H2O → Ca(OH)2 + H2", question: "? + 2H2O → Ca(OH)2 + H2", answer: "Ca" },
+    { full: "2Fe + 3S → Fe2S3", question: "2Fe + ? → Fe2S3", answer: "3S" },
+    { full: "P + 5O2 → P2O5", question: "? + 5O2 → P2O5", answer: "P" },
+    { full: "HCl + NaHCO3 → NaCl + CO2 + H2O", question: "HCl + ? → NaCl + CO2 + H2O", answer: "NaHCO3" },
+    { full: "H2 + Br2 → 2HBr", question: "H2 + ? → 2HBr", answer: "Br2" },
+  { full: "2Al + 3I2 → 2AlI3", question: "2Al + ? → 2AlI3", answer: "3I2" },
+  { full: "Na2O + CO2 → Na2CO3", question: "? + CO2 → Na2CO3", answer: "Na2O" },
+  { full: "SO2 + H2O → H2SO3", question: "? + H2O → H2SO3", answer: "SO2" },
+  { full: "Ca(OH)2 + H2SO4 → CaSO4 + 2H2O", question: "Ca(OH)2 + ? → CaSO4 + 2H2O", answer: "H2SO4" },
+  { full: "ZnO + H2SO4 → ZnSO4 + H2O", question: "? + H2SO4 → ZnSO4 + H2O", answer: "ZnO" },
+  { full: "Al2O3 + 6HCl → 2AlCl3 + 3H2O", question: "? + 6HCl → 2AlCl3 + 3H2O", answer: "Al2O3" },
+  { full: "Mg + Cl2 → MgCl2", question: "Mg + ? → MgCl2", answer: "Cl2" },
+  { full: "2Na + S → Na2S", question: "? + S → Na2S", answer: "2Na" },
+  { full: "2Fe + 3Br2 → 2FeBr3", question: "2Fe + ? → 2FeBr3", answer: "3Br2" },
+  { full: "C + O2 → CO2", question: "? + O2 → CO2", answer: "C" },
+  { full: "CO + 1/2O2 → CO2", question: "? + 1/2O2 → CO2", answer: "CO" },
+  { full: "Na2CO3 + 2HCl → 2NaCl + CO2 + H2O", question: "Na2CO3 + ? → 2NaCl + CO2 + H2O", answer: "2HCl" },
+  { full: "BaO + H2O → Ba(OH)2", question: "? + H2O → Ba(OH)2", answer: "BaO" },
+  { full: "Cl2 + H2 → 2HCl", question: "? + H2 → 2HCl", answer: "Cl2" },
+  { full: "2P + 3Cl2 → 2PCl3", question: "? + 3Cl2 → 2PCl3", answer: "2P" },
+  { full: "4Al + 3O2 → 2Al2O3", question: "? + 3O2 → 2Al2O3", answer: "4Al" },
+  { full: "2K + Br2 → 2KBr", question: "2K + ? → 2KBr", answer: "Br2" },
+  { full: "Fe + Cl2 → FeCl2", question: "? + Cl2 → FeCl2", answer: "Fe" },
+  { full: "Cu + Cl2 → CuCl2", question: "? + Cl2 → CuCl2", answer: "Cu" },
+  { full: "2Na + 2H2O → 2NaOH + H2", question: "2Na + ? → 2NaOH + H2", answer: "2H2O" },
+  { full: "MgO + H2SO4 → MgSO4 + H2O", question: "? + H2SO4 → MgSO4 + H2O", answer: "MgO" },
+  { full: "Fe2O3 + 3H2 → 2Fe + 3H2O", question: "? + 3H2 → 2Fe + 3H2O", answer: "Fe2O3" },
+  { full: "SO3 + H2O → H2SO4", question: "? + H2O → H2SO4", answer: "SO3" },
+  { full: "Ca + Cl2 → CaCl2", question: "Ca + ? → CaCl2", answer: "Cl2" },
+  { full: "2Ag + Cl2 → 2AgCl", question: "? + Cl2 → 2AgCl", answer: "2Ag" },
+  { full: "Zn + S → ZnS", question: "? + S → ZnS", answer: "Zn" },
+  { full: "K2O + H2O → 2KOH", question: "? + H2O → 2KOH", answer: "K2O" },
+  { full: "2NO + O2 → 2NO2", question: "2NO + ? → 2NO2", answer: "O2" },
+  { full: "2H2 + CO → CH3OH", question: "? + CO → CH3OH", answer: "2H2" }
+    ];
+
+    // 3) Biến trạng thái
+    let currentPT = null;
+    let score = 0;
+    const scoreEl = document.getElementById('score');
+    const qEl     = document.getElementById('question');
+    const inEl    = document.getElementById('answerInput');
+    const resEl   = document.getElementById('resultText');
+    const btn     = document.getElementById('checkBtn');
+
+    // Lấy tên người chơi
+    let playerName = localStorage.getItem('playerName');
+    if (!playerName) {
+      playerName = prompt("Nhập tên của bạn:");
+      localStorage.setItem('playerName', playerName);
+    }
+
+    // 4) Load câu hỏi ngẫu nhiên
+    function loadQuestion() {
+      resEl.textContent = "";
+      inEl.value = "";
+      currentPT = ptData[ Math.floor(Math.random()*ptData.length) ];
+      qEl.textContent = currentPT.question;
+      inEl.focus();
+    }
+
+    // 5) Cập nhật điểm lên Firebase
+    async function saveScore(newScore) {
+      const node = ref(db, `scores/${playerName}`);
+      const snap = await get(node);
+      let prev = 0;
+      if (snap.exists()) {
+        prev = snap.val().score||0;
+      }
+      // cập nhật
+      await update(node, { score: prev + newScore });
+    }
+
+    // 6) Kiểm tra đáp án
+    btn.addEventListener('click', () => {
+      const ua = inEl.value.trim().toLowerCase();
+      const ca = currentPT.answer.trim().toLowerCase();
+      btn.disabled = true;
+      if (ua === ca) {
+        score++;
+        scoreEl.textContent = score;
+        resEl.style.color = "green";
+        resEl.textContent = "✅ Chính xác!";
+        // lưu +1
+        saveScore(1);
+      } else {
+        resEl.style.color = "red";
+        resEl.textContent = `❌ Sai! Đúng: ${currentPT.answer}`;
+      }
+      // chờ 1s rồi chuyển câu
+      setTimeout(() => {
+        btn.disabled = false;
+        loadQuestion();
+      }, 1000);
+    });
+
+    // 7) Khởi động
+    window.onload = () => {
+      scoreEl.textContent = score;
+      loadQuestion();
+    };
+  </script>
+  <div style="text-align: center; margin-top: 20px;">
+  <a href="ranking.html" style="
+      display: inline-block;
+      background-color: #dd09c1;
+      color: white;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 0.3s;
+  " onmouseover="this.style.backgroundColor='#dd09c1'" onmouseout="this.style.backgroundColor='#dd09c1'">
+       Chuyển Đến Bảng Xếp Hạng
+  </a>
+</div>
+<div style="text-align: center; margin-top: 20px;">
+  <a href="home.html" style="
+      display: inline-block;
+      background-color: #091edd;
+      color: white;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 0.3s;
+  " onmouseover="this.style.backgroundColor='#218838'" onmouseout="this.style.backgroundColor='#28a745'">
+       Quay Về Trang Chủ
+  </a>
+</div>
+</body>
+</html>

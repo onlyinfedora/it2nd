@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thí Nghiệm Axit + Kim Loại</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+        }
+        .container {
+            position: relative;
+            width: 200px;
+            height: 400px;
+            margin: 20px auto;
+        }
+        .test-tube {
+            width: 80px;
+            height: 200px;
+            background: linear-gradient(to top, #ddd 85%, transparent 100%);
+            border-radius: 10px 10px 40px 40px;
+            border: 2px solid #aaa;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 50px;
+            overflow: hidden;
+        }
+        .acid {
+            width: 100%;
+            height: 0;
+            background: rgba(255, 229, 180, 0.7); /* Màu axit hơi vàng */
+            position: absolute;
+            bottom: 0;
+            transition: height 1s ease-in-out;
+        }
+        .nail {
+            width: 10px;
+            height: 50px;
+            background: gray;
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: none;
+            transition: bottom 1s ease-in-out;
+        }
+        .bubbles {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: none;
+        }
+        .bubble {
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            animation: bubbleUp 2s infinite ease-in-out;
+            opacity: 0;
+        }
+        @keyframes bubbleUp {
+            0% {
+                bottom: 20px;
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                bottom: 180px;
+                opacity: 0;
+            }
+        }
+        .bubble:nth-child(1) {
+            left: -15px;
+            animation-delay: 0s;
+        }
+        .bubble:nth-child(2) {
+            left: 0px;
+            animation-delay: 0.3s;
+        }
+        .bubble:nth-child(3) {
+            left: 15px;
+            animation-delay: 0.6s;
+        }
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+        .btn-add-nail {
+            background-color: steelblue;
+            color: white;
+        }
+        .btn-add-acid {
+            background-color: orange;
+            color: white;
+        }
+        .btn-reset {
+            background-color: red;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Thí Nghiệm Axit Tác Dụng Với Kim Loại</h1>
+    
+    <div class="container">
+        <div class="test-tube">
+            <div class="acid"></div>
+            <div class="nail"></div>
+            <div class="bubbles">
+                <div class="bubble"></div>
+                <div class="bubble"></div>
+                <div class="bubble"></div>
+            </div>
+        </div>
+    </div>
+<a href="home.html" style="
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  transition: background-color 0.3s;
+" onmouseover="this.style.backgroundColor='#45a049'" onmouseout="this.style.backgroundColor='#4CAF50'">
+  Quay về trang chủ
+</a>
+
+    <button class="btn-add-nail" onclick="addNail()">Bỏ đinh vào ống nghiệm</button>
+    <button class="btn-add-acid" onclick="addAcid()" disabled>Thêm axit</button>
+    <button class="btn-reset" onclick="resetExperiment()">Làm lại</button>
+
+    <script>
+        let nailAdded = false;
+        let acidAdded = false;
+
+        function addNail() {
+            if (!nailAdded) {
+                document.querySelector(".nail").style.display = "block";
+                document.querySelector(".nail").style.bottom = "50px";
+                nailAdded = true;
+                document.querySelector(".btn-add-acid").disabled = false;
+            }
+        }
+
+        function addAcid() {
+            if (nailAdded && !acidAdded) {
+                document.querySelector(".acid").style.height = "80%";
+                acidAdded = true;
+                setTimeout(() => {
+                    document.querySelector(".bubbles").style.display = "block";
+                }, 1000);
+            }
+        }
+
+        function resetExperiment() {
+            nailAdded = false;
+            acidAdded = false;
+            document.querySelector(".nail").style.display = "none";
+            document.querySelector(".nail").style.bottom = "10px";
+            document.querySelector(".acid").style.height = "0";
+            document.querySelector(".bubbles").style.display = "none";
+            document.querySelector(".btn-add-acid").disabled = true;
+        }
+    </script>
+
+</body>
+</html>

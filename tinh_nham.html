@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+  import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
+    authDomain: "it2nd-17d4b.firebaseapp.com",
+    databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com",
+    projectId: "it2nd-17d4b",
+    storageBucket: "it2nd-17d4b.appspot.com",
+    messagingSenderId: "846663701463",
+    appId: "1:846663701463:web:89e03045c949650b80f192"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  window.firebaseModules = { db, ref, get, update };
+</script>
+
+<meta charset="UTF-8" />
+<title>Tính Nhẩm Nhanh</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f4f8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100vh;
+    margin: 0; padding: 20px;
+  }
+  .container {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    max-width: 400px;
+    text-align: center;
+  }
+  h1 {
+    color: #1565c0;
+    margin-bottom: 10px;
+  }
+  #level-select {
+    margin-bottom: 20px;
+  }
+  #question {
+    font-size: 2.2rem;
+    margin: 20px 0 10px 0;
+    font-weight: bold;
+    color: #0d47a1;
+  }
+  input[type="number"] {
+    font-size: 1.2rem;
+    padding: 8px 12px;
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 8px;
+    border: 2px solid #1976d2;
+    outline: none;
+  }
+  input[type="number"]:focus {
+    border-color: #0d47a1;
+  }
+  button {
+    margin-top: 15px;
+    background: #1976d2;
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button:hover:not(:disabled) {
+    background: #0d47a1;
+  }
+  button:disabled {
+    background: #90caf9;
+    cursor: not-allowed;
+  }
+  #result {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    min-height: 24px;
+  }
+  #score {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #388e3c;
+  }
+  #timer {
+    margin-top: 10px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #e65100;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Tính Nhẩm Nhanh</h1>
+    <div>
+      <label for="level">Chọn cấp độ: </label>
+      <select id="level-select">
+        <option value="easy">Dễ (15 giây)</option>
+        <option value="medium" selected>Bình Thường (12 giây)</option>
+        <option value="hard">Khó (10 giây)</option>
+      </select>
+    </div>
+    <div id="question">...</div>
+    <input type="number" id="answerInput" placeholder="Nhập kết quả..." autocomplete="off" />
+    <button id="checkBtn">Kiểm tra</button>
+    <div id="result"></div>
+    <div id="timer">Thời gian còn lại: <span id="timeLeft">--</span> giây</div>
+    <div id="score">Điểm: 0</div>
+  </div>
+
+<script>
+  const questionEl = document.getElementById('question');
+  const answerInput = document.getElementById('answerInput');
+  const checkBtn = document.getElementById('checkBtn');
+  const resultEl = document.getElementById('result');
+  const scoreEl = document.getElementById('score');
+  const timerEl = document.getElementById('timeLeft');
+  const levelSelect = document.getElementById('level-select');
+
+  let currentAnswer = 0;
+  let score = 0;
+  let timeLeft = 0;
+  let timerId = null;
+
+  const timeLimits = {
+    easy: 15,
+    medium: 12,
+    hard: 10,
+  };
+
+  function getRandomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function generateQuestion() {
+    const level = levelSelect.value;
+    timeLeft = timeLimits[level];
+    timerEl.textContent = timeLeft;
+
+    const operations = ['+', '-', '×', '÷'];
+    const op = operations[getRandomInt(0, operations.length - 1)];
+    let a, b;
+
+    switch(op) {
+      case '+':
+        a = getRandomInt(1, 99);
+        b = getRandomInt(1, 99);
+        currentAnswer = a + b;
+        break;
+      case '-':
+        a = getRandomInt(1, 99);
+        b = getRandomInt(1, a);
+        currentAnswer = a - b;
+        break;
+      case '×':
+        if (level === 'hard') {
+          a = getRandomInt(10, 20);
+          b = getRandomInt(10, 20);
+        } else {
+          a = getRandomInt(1, 12);
+          b = getRandomInt(1, 12);
+        }
+        currentAnswer = a * b;
+        break;
+      case '÷':
+        if (level === 'hard') {
+          b = getRandomInt(10, 20);
+          currentAnswer = getRandomInt(10, 20);
+        } else {
+          b = getRandomInt(1, 12);
+          currentAnswer = getRandomInt(1, 12);
+        }
+        a = currentAnswer * b;
+        break;
+    }
+    questionEl.textContent = `${a} ${op} ${b} = ?`;
+    answerInput.value = '';
+    answerInput.disabled = false;
+    checkBtn.disabled = false;
+    answerInput.focus();
+    resultEl.textContent = '';
+
+    if (timerId) clearInterval(timerId);
+    timerId = setInterval(() => {
+      timeLeft--;
+      timerEl.textContent = timeLeft;
+      if (timeLeft <= 0) {
+        clearInterval(timerId);
+        handleTimeOut();
+      }
+    }, 1000);
+  }
+
+  function handleTimeOut() {
+    resultEl.textContent = `Hết giờ! Đáp án đúng là ${currentAnswer}`;
+    resultEl.style.color = 'red';
+    score = Math.max(0, score - 1);
+    updateScore();
+    disableInput();
+    setTimeout(generateQuestion, 1500);
+  }
+
+  function disableInput() {
+    answerInput.disabled = true;
+    checkBtn.disabled = true;
+  }
+
+  function updateScore() {
+    scoreEl.textContent = `Điểm: ${score}`;
+  }
+
+  checkBtn.addEventListener('click', () => {
+    const userAnswer = Number(answerInput.value);
+    if (answerInput.value.trim() === '') {
+      resultEl.textContent = 'Vui lòng nhập kết quả!';
+      resultEl.style.color = 'red';
+      return;
+    }
+    disableInput();
+    clearInterval(timerId);
+
+    if (userAnswer === currentAnswer) {
+      resultEl.textContent = 'Chính xác! 🎉';
+      resultEl.style.color = 'green';
+      score++;
+    } else {
+      resultEl.textContent = `Sai rồi! Đáp án đúng là ${currentAnswer}`;
+      resultEl.style.color = 'red';
+      score = Math.max(0, score - 1);
+    }
+    updateScore();
+    setTimeout(generateQuestion, 1000);
+  });
+
+  levelSelect.addEventListener('change', () => {
+    score = 0;
+    updateScore();
+    generateQuestion();
+  });
+async function saveScoreToFirebase(playerName, newScore) {
+  const { db, ref, get, update } = window.firebaseModules;
+  const userScoreRef = ref(db, `scores/${playerName}`);
+
+  try {
+    const snapshot = await get(userScoreRef);
+    let currentScore = 0;
+    if (snapshot.exists()) {
+      currentScore = snapshot.val().score || 0;
+    }
+    const totalScore = currentScore + newScore;
+
+    await update(userScoreRef, {
+      name: playerName,
+      score: totalScore,
+      timestamp: Date.now()
+    });
+    console.log(`Đã lưu điểm ${totalScore} cho ${playerName}`);
+  } catch (error) {
+    console.error("Lỗi khi lưu điểm:", error);
+  }
+}
+checkBtn.addEventListener('click', async () => {
+  const userAnswer = Number(answerInput.value);
+  if (answerInput.value.trim() === '') {
+    resultEl.textContent = 'Vui lòng nhập kết quả!';
+    resultEl.style.color = 'red';
+    return;
+  }
+  disableInput();
+  clearInterval(timerId);
+
+  if (userAnswer === currentAnswer) {
+    resultEl.textContent = 'Chính xác! 🎉';
+    resultEl.style.color = 'green';
+    score++;
+  } else {
+    resultEl.textContent = `Sai rồi! Đáp án đúng là ${currentAnswer}`;
+    resultEl.style.color = 'red';
+    score = Math.max(0, score - 1);
+  }
+  updateScore();
+
+  // Lưu điểm lên Firebase (giả sử có 1 prompt nhập tên)
+  let playerName = localStorage.getItem('playerName');
+  if (!playerName) {
+    playerName = prompt('Nhập tên bạn để lưu điểm:');
+    if (!playerName) playerName = 'Người chơi ẩn danh';
+    localStorage.setItem('playerName', playerName);
+  }
+  await saveScoreToFirebase(playerName, score);
+
+  setTimeout(generateQuestion, 1000);
+});
+
+  // Khởi tạo lần đầu
+  generateQuestion();
+</script>
+<div style="text-align: center; margin-top: 20px;">
+  <a href="ranking.html" style="
+      display: inline-block;
+      background-color: #09dd3e;
+      color: white;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 0.3s;
+  " onmouseover="this.style.backgroundColor='#218838'" onmouseout="this.style.backgroundColor='#28a745'">
+       Đến Bảng Xếp Hạng
+  </a>
+</div>
+<div style="text-align: center; margin-top: 20px;">
+  <a href="game.html" style="
+      display: inline-block;
+      background-color: #091edd;
+      color: white;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 0.3s;
+  " onmouseover="this.style.backgroundColor='#218838'" onmouseout="this.style.backgroundColor='#28a745'">
+       Quay Về trang game
+  </a>
+</div>
+</body>
+</html>

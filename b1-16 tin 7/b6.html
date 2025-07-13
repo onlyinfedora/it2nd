@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập trắc nghiệm 6</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        .question p {
+            font-size: 18px;
+            color: #444;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        button {
+            padding: 10px;
+            font-size: 16px;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        #submit-btn {
+            background-color: #007bff;
+            width: 100%;
+            font-size: 20px;
+            padding: 15px;
+        }
+
+        #submit-btn:hover {
+            background-color: #0056b3;
+        }
+
+        #restart-btn {
+            background-color: #28a745;
+            width: 48%;
+            font-size: 16px;
+        }
+
+        #restart-btn:hover {
+            background-color: #218838;
+        }
+
+        #exit-btn {
+            background-color: #dc3545;
+            width: 48%;
+            font-size: 16px;
+        }
+
+        #exit-btn:hover {
+            background-color: #c82333;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .correct {
+            color: green;
+        }
+
+        .incorrect {
+            color: red;
+        }
+
+        #timer {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bài tập trắc nghiệm 6</h1>
+    <div style="text-align:center">
+        <h4>Thời gian làm bài</h4>
+    </div>
+        <div id="timer">10:00</div>
+        <form id="quiz-form">
+            <!-- Câu hỏi trắc nghiệm -->
+            <div class="question">
+                <p>Câu 1: Chứng năng đặc biệt phần mềm bảng tính là giúp ta làm được gì?</p>
+                <label><input type="radio" name="q1" value="a">thực hiện các phép toán</label>
+                <label><input type="radio" name="q1" value="b">soạn bài trình chiếu</label>
+                <label><input type="radio" name="q1" value="c">chỉnh sửa các video</label>
+                <label><input type="radio" name="q1" value="d">Nghe nhạc</label>
+            </div>
+            <div class="question">
+                <p>Câu 2: Khi tính toán bằng chương trình bảng tính, nếu dữ liệu gốc thay đổi, kết quả tính toán trên các số liệu sẽ:</p>
+                <label><input type="radio" name="q2" value="a">giữ nguyên</label>
+                <label><input type="radio" name="q2" value="b">được tự động cập nhật</label>
+                <label><input type="radio" name="q2" value="c">cập nhật tăng dần</label>
+                <label><input type="radio" name="q2" value="d">cập nhật 1 phần</label>
+            </div>
+            <div class="question">
+                <p>Câu 3: Theo em, có bao nhiêu phần mềm bảng tính?</p>
+                <label><input type="radio" name="q3" value="a">1</label>
+                <label><input type="radio" name="q3" value="b">2</label>
+                <label><input type="radio" name="q3" value="c">3</label>
+                <label><input type="radio" name="q3" value="d">nhiều</label>
+            </div>
+            <div class="question">
+                <p>Câu 4: Đâu là tên của phần mềm bảng tính mà em biết?</p>
+                <label><input type="radio" name="q4" value="a">Scratch</label>
+                <label><input type="radio" name="q4" value="b">Microsoft Powerpoint</label>
+                <label><input type="radio" name="q4" value="c">Microsoft Excel</label>
+                <label><input type="radio" name="q4" value="d">Microsoft Word</label>
+            </div>
+            <div class="question">
+                <p>Câu 5: Bảng tính (Workbook) còn gọi là tập tin bảng tính, tên có phần mở rộng là gì?</p>
+                <label><input type="radio" name="q5" value="a">.xlt</label>
+                <label><input type="radio" name="q5" value="b">.xlsx</label>
+                <label><input type="radio" name="q5" value="c">.exc</label>
+                <label><input type="radio" name="q5" value="d">.mp</label>
+            </div>
+            <div class="question">
+                <p>Câu 6: Trong phần mềm bảng tính, các chữ cái A,B,C,D,... là tên của:</p>
+                <label><input type="radio" name="q6" value="a">hàng</label>
+                <label><input type="radio" name="q6" value="b">ô tính</label>
+                <label><input type="radio" name="q6" value="c">cột</label>
+                <label><input type="radio" name="q6" value="d">vùng</label>
+            </div>
+            <div class="question">
+                <p>Câu 7: Trong phần mềm bảng tính, các số 1,2,3,... là tên của:</p>
+                <label><input type="radio" name="q7" value="a">hàng</label>
+                <label><input type="radio" name="q7" value="b">ô tính</label>
+                <label><input type="radio" name="q7" value="c">cột</label>
+                <label><input type="radio" name="q7" value="d">vùng</label>
+            </div>
+            <div class="question">
+                <p>Câu 8: Trong phần mềm bảng tính, cách đặt tên của 1 ô là:</p>
+                <label><input type="radio" name="q8" value="a">tên hàng trước tên cột sau</label>
+                <label><input type="radio" name="q8" value="b">tên cột trước tên hàng sau</label>
+                <label><input type="radio" name="q8" value="c">tên của 1 cột</label>
+                <label><input type="radio" name="q8" value="d">tên của 1 hàng</label>
+            </div>
+            <div class="question">
+                <p>Câu 9: Trong phần mềm bảng tính, ô C10 là phần giao của:</p>
+                <label><input type="radio" name="q9" value="a">cột 10 và hàng C</label>
+                <label><input type="radio" name="q9" value="b">cột 10 và cột C</label>
+                <label><input type="radio" name="q9" value="c">cộc C và hàng 10</label>
+                <label><input type="radio" name="q9" value="d">hàng 10 cột C</label>
+            </div>
+            <div class="question">
+                <p>Câu 10. Để định dạng dữ liệu trong 1 vùng của trang tính, ta chọn thẻ lệnh:</p>
+                <label><input type="radio" name="q10" value="a">Home</label>
+                <label><input type="radio" name="q10" value="b">Insert</label>
+                <label><input type="radio" name="q10" value="c">File</label>
+                <label><input type="radio" name="q10" value="d">Design</label>
+            </div>
+            <div class="question">
+                <p>Câu 11. Trong phần mềm bảng tính, K5 là tên của:</p>
+                <label><input type="radio" name="q11" value="a">hàng</label>
+                <label><input type="radio" name="q11" value="b">cột</label>
+                <label><input type="radio" name="q11" value="c">vùng</label>
+                <label><input type="radio" name="q11" value="d">ô tính</label>
+            </div>
+            <div class="question">
+                <p>Câu 12. Vùng dữ liệu được đánh địa chỉ theo địa chỉ của ô góc tên bên trái và ô góc dưới bên phải, cách nhau bởi:</p>
+                <label><input type="radio" name="q12" value="a">dấu ":"</label>
+                <label><input type="radio" name="q12" value="b">dấu ";"</label>
+                <label><input type="radio" name="q12" value="c">dấu "."</label>
+                <label><input type="radio" name="q12" value="d">dấu cách</label>
+            </div>
+            <div class="question">
+                <p>Câu 13. Nhiều ô liền kề tạo thành hình chữ nhật trên trang tính được gọi là:</p>
+                <label><input type="radio" name="q13" value="a">hàng</label>
+                <label><input type="radio" name="q13" value="b">vùng dữ liệu</label>
+                <label><input type="radio" name="q13" value="c">cột</label>
+                <label><input type="radio" name="q13" value="d">ô tính</label>
+            </div>
+            <div class="question">
+                <p>Câu 14. Sheet1, Sheet2,... là tên của:</p>
+                <label><input type="radio" name="q14" value="a">vùng</label>
+                <label><input type="radio" name="q14" value="b">phần mềm bảng tính</label>
+                <label><input type="radio" name="q14" value="c">bảng tính</label>
+                <label><input type="radio" name="q14" value="d">trang tính</label>
+            </div>
+            <div class="question">
+                <p>Câu 15. Để định dạng dữ liệu trong 1 vùng của trang tính, ta chọn thẻ lệnh:</p>
+                <label><input type="radio" name="q15" value="a">Home</label>
+                <label><input type="radio" name="q15" value="b">Insert</label>
+                <label><input type="radio" name="q15" value="c">File</label>
+                <label><input type="radio" name="q15" value="d">Design</label>
+            </div>
+        </form>
+        <div class="buttons">
+            <button id="restart-btn" type="button" onclick="restartQuiz()">Làm lại</button>
+            <button id="exit-btn"><a href="b7.html">Làm tiếp bài mới tại đây</a></button>
+        </div>
+        <div style="text-align: center;">
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Nộp bài tập</button>
+        </div>
+        <div id="result"></div>
+    </div>
+    <style>
+        a {
+            color : white;
+            font-size: 15px;
+        }
+    </style>
+    <script>
+const answers = {
+    q1: 'a',
+    q2: 'b',
+    q3: 'd',
+    q4: 'c',
+    q5: 'b',
+    q6: 'c',
+    q7: 'a',
+    q8: 'b',
+    q9: 'c',
+    q10:'b',
+    q11:'d',
+    q12:'a',
+    q13:'b',
+    q14:'d',
+    q15:'a'
+};
+        let timer;
+        let timeLeft = 10 * 60; // 1 minute in seconds
+
+        function startTimer() {
+            timer = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    alert("Hết thời gian!");
+                    submitQuiz(); // Automatically submit quiz when time is up
+                } else {
+                    timeLeft--;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function submitQuiz() {
+            clearInterval(timer);
+            const form = document.getElementById('quiz-form');
+            const formData = new FormData(form);
+
+            for (const [question, answer] of Object.entries(answers)) {
+                const questionElement = document.querySelector(`[name="${question}"]`).closest('.question');
+                const selectedAnswer = formData.get(question);
+
+                if (selectedAnswer === answer) {
+                    questionElement.style.color = 'green';
+                } else if (selectedAnswer) {
+                    questionElement.style.color = 'red';
+                    const correctLabel = questionElement.querySelector(`input[value="${answer}"]`).closest('label');
+                    correctLabel.style.color = 'green';
+                }
+            }
+
+            document.getElementById('result').textContent = 'Bài tập đã nộp. Xem kết quả bên dưới.';
+            document.querySelector('.buttons').style.display = 'flex';
+        }
+
+        function restartQuiz() {
+            location.reload();
+        }
+
+        startTimer();
+    </script>
+</body>
+</html>

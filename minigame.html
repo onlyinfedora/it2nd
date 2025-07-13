@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+  import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
+    authDomain: "it2nd-17d4b.firebaseapp.com",
+    databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com",
+    projectId: "it2nd-17d4b",
+    storageBucket: "it2nd-17d4b.appspot.com",
+    messagingSenderId: "846663701463",
+    appId: "1:846663701463:web:89e03045c949650b80f192"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  window.firebaseModules = { db, ref, get, update };
+</script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Game Ghép Cặp Đồng Nghĩa (Nhiều Người)</title>
+  <link
+    rel="stylesheet"
+    href="https: fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+  />
+  <link
+    rel="stylesheet"
+    href="https: cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+  />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e0f7fa, #80deea);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 70px 10px;
+      flex-direction: column;
+    }
+
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(90deg, #0288d1, #0277bd);
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    .header .logo {
+      font-size: 20px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header .logo i {
+      font-size: 24px;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: white;
+      transition: transform 0.3s;
+    }
+
+    .menu-toggle:hover {
+      transform: scale(1.1);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 15px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #ffca28;
+    }
+
+    .wrapper {
+      background: white;
+      width: 100%;
+      max-width: 650px;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s;
+      margin-top: 60px;
+    }
+
+    .wrapper:hover {
+      transform: translateY(-5px);
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 600;
+      text-align: center;
+      color: #01579b;
+      margin-bottom: 20px;
+    }
+
+    #controls {
+      margin: 15px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    #controls label {
+      font-size: 14px;
+      color: #333;
+      margin-right: 10px;
+    }
+
+    #controls select {
+      padding: 8px;
+      font-size: 14px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    #controls button {
+      padding: 8px 20px;
+      background: #0288d1;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    #controls button:hover {
+      background: #0277bd;
+    }
+
+    #scoreboard {
+      margin: 10px 0;
+      font-size: 14px;
+      color: #333;
+      text-align: center;
+      min-height: 20px;
+    }
+
+    #game-board {
+      display: grid;
+      grid-template-columns: repeat(4, 140px);
+      gap: 15px;
+      justify-content: center;
+      margin: 20px auto;
+      max-width: 600px;
+    }
+
+    .card {
+      width: 140px;
+      height: 80px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+      position: relative;
+    }
+
+    .flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front,
+    .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 14px;
+      color: white;
+      padding: 5px;
+      text-align: center;
+    }
+
+    .card-front {
+      background: #2ecc71;
+      transform: rotateY(180deg);
+      user-select: none;
+    }
+
+    .card-back {
+      background: #0288d1;
+      user-select: none;
+    }
+
+    #turn {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #01579b;
+      text-align: center;
+      min-height: 20px;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 60px 10px;
+      }
+
+      .wrapper {
+        max-width: 100%;
+        padding: 15px;
+      }
+
+      .header {
+        padding: 10px 15px;
+      }
+
+      .header .logo {
+        font-size: 18px;
+      }
+
+      .header .logo i {
+        font-size: 20px;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 50px;
+        right: 10px;
+        background: #0277bd;
+        padding: 10px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        z-index: 1001;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links a {
+        font-size: 14px;
+        padding: 8px 0;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      #game-board {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        max-width: 100%;
+      }
+
+      .card {
+        width: 100%;
+        height: 60px;
+      }
+
+      .card-front,
+      .card-back {
+        font-size: 12px;
+      }
+
+      #controls select,
+      #controls button {
+        font-size: 12px;
+        padding: 6px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <i class="fas fa-book-open"></i>
+      <span>IT-Secondary</span>
+    </div>
+    <div class="menu-toggle" id="menuToggle">
+      <i class="fas fa-bars"></i>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="home.html">Trang chủ</a>
+      <a href="khoahoc.html">Khóa học</a>
+      <a href="AI.html">AI</a>
+    </div>
+  </div>
+
+  <div class="wrapper">
+    <h1>🎮 Ghép Cặp Từ Đồng Nghĩa</h1>
+
+    <div id="controls">
+      <label>Chọn số người chơi: </label>
+      <select id="playerCount">
+        <option value="1">1 người</option>
+        <option value="2">2 người</option>
+        <option value="3">3 người</option>
+      </select>
+      <button id="startBtn">Bắt đầu</button>
+      <button onclick="goHome()">Xem BXH</button>
+    </div>
+
+    <div id="scoreboard"></div>
+    <div id="turn"></div>
+    <div id="game-board"></div>
+  </div>
+
+  <script>
+    const baseWords = [
+      "happy",
+      "cold",
+      "big",
+      "fast",
+      "angry",
+      "small",
+      "smart",
+      "clean",
+      "strong",
+      "quiet",
+    ];
+    let selectedPairs = [];
+    let cards = [];
+    let flipped = [];
+    let players = [];
+    let currentPlayer = 0;
+    let isProcessing = false;  
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+menuToggle.addEventListener("click", () => {
+navLinks.classList.toggle("active");
+});
+function goHome() {
+  window.location.href = "ranking.html";
+}
+
+
+function createPairs(count) {
+  const pairs = [];
+  for (let i = 0; i < count; i++) {
+    const engWord = baseWords[i];
+    const viWord = translateToVietnamese(engWord);
+    pairs.push([engWord, viWord]);
+  }
+  return pairs;
+}
+
+function translateToVietnamese(word) {
+  const dict = {
+    happy: "vui vẻ",
+    cold: "lạnh",
+    big: "to lớn",
+    fast: "nhanh",
+    angry: "giận dữ",
+    small: "nhỏ bé",
+    smart: "thông minh",
+    clean: "sạch sẽ",
+    strong: "mạnh mẽ",
+    quiet: "yên tĩnh",
+  };
+  return dict[word] || word;
+}
+
+
+function startGame() {
+  const playerCount = parseInt(document.getElementById("playerCount").value, 10);
+  selectedPairs = createPairs(playerCount * 2);
+  cards = [];
+  flipped = [];
+  players = [];
+  currentPlayer = 0;
+  isProcessing = true;   
+
+  document.getElementById("scoreboard").innerHTML = "";
+  document.getElementById("turn").textContent = "";
+  document.getElementById("game-board").innerHTML = "";
+
+  for (let i = 0; i < playerCount; i++) {
+    players.push({ score: 0, id: i + 1 });
+  }
+
+  selectedPairs.forEach((pair, i) => {
+    cards.push({ word: pair[0], pairId: i });
+    cards.push({ word: pair[1], pairId: i });
+  });
+
+  shuffle(cards);
+  renderCards();
+
+  const board = document.getElementById("game-board");
+  for (let i = 0; i < board.children.length; i++) {
+    board.children[i].classList.add("flipped");
+  }
+
+  setTimeout(() => {
+    for (let i = 0; i < board.children.length; i++) {
+      board.children[i].classList.remove("flipped");
+    }
+    isProcessing = false;
+    updateScoreboard();
+    updateTurn();
+  }, 8000);   
+}
+
+
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
+function renderCards() {
+  const board = document.getElementById("game-board");
+  board.innerHTML = "";
+
+  cards.forEach((card, index) => {
+    const cardEl = document.createElement("div");
+    cardEl.classList.add("card");
+    cardEl.dataset.index = index;
+
+    cardEl.innerHTML = `
+      <div class="card-inner">
+        <div class="card-front">${card.word}</div>
+        <div class="card-back">?</div>
+      </div>
+    `;
+
+    cardEl.addEventListener("click", () => flipCard(index));
+
+    board.appendChild(cardEl);
+  });
+}
+
+function flipCard(index) {
+  if (isProcessing) return;
+  if (flipped.includes(index)) return;
+
+  const board = document.getElementById("game-board");
+  const cardEl = board.children[index];
+  const cardInner = cardEl.querySelector(".card-inner");
+
+  if (flipped.length >= 2) return;
+
+  cardInner.parentElement.classList.add("flipped");
+  flipped.push(index);
+
+  if (flipped.length === 2) {
+    isProcessing = true;
+    setTimeout(checkMatch, 1200);
+  }
+}
+
+function checkMatch() {
+  const [firstIndex, secondIndex] = flipped;
+  const firstCard = cards[firstIndex];
+  const secondCard = cards[secondIndex];
+
+  if (firstCard.pairId === secondCard.pairId) {
+    players[currentPlayer].score++;
+
+    disableCard(firstIndex);
+    disableCard(secondIndex);
+
+    updateScoreboard();
+
+    if (isGameOver()) {
+      showWinner();
+    }
+  } else {
+    setTimeout(() => {
+      unflipCard(firstIndex);
+      unflipCard(secondIndex);
+    }, 600);
+
+    currentPlayer = (currentPlayer + 1) % players.length;
+    updateTurn();
+  }
+
+  flipped = [];
+  isProcessing = false;
+}
+
+function unflipCard(index) {
+  const board = document.getElementById("game-board");
+  const cardEl = board.children[index];
+  cardEl.classList.remove("flipped");
+}
+
+function disableCard(index) {
+  const board = document.getElementById("game-board");
+  const cardEl = board.children[index];
+  cardEl.style.pointerEvents = "none";
+  cardEl.style.opacity = "0.7";
+}
+
+function updateScoreboard() {
+  const scoreboard = document.getElementById("scoreboard");
+  scoreboard.innerHTML = players
+    .map(
+      (p) =>
+        `<span style="margin:0 10px; font-weight: ${
+          p.id === currentPlayer + 1 ? "700" : "400"
+        }">Người chơi ${p.id}: ${p.score}</span>`
+    )
+    .join(" | ");
+}
+
+function updateTurn() {
+  const turn = document.getElementById("turn");
+  turn.textContent = `Lượt của Người chơi ${currentPlayer + 1}`;
+}
+
+function isGameOver() {
+  const totalScore = players.reduce((a, b) => a + b.score, 0);
+  return totalScore === selectedPairs.length;
+}
+
+function showWinner() {
+  const turn = document.getElementById("turn");
+  let maxScore = -1;
+  let winners = [];
+
+  players.forEach((p) => {
+    if (p.score > maxScore) {
+      maxScore = p.score;
+      winners = [p.id];
+    } else if (p.score === maxScore) {
+      winners.push(p.id);
+    }
+  });
+
+  if (winners.length === 1) {
+    turn.textContent = `🎉 Người chơi ${winners[0]} thắng! 🎉`;
+  } else {
+    turn.textContent = `🎉 Hòa giữa các người chơi: ${winners.join(", ")} 🎉`;
+  }
+
+  // ✅ Nếu là 1 người, lưu điểm lên Firebase
+  if (players.length === 1) {
+    let playerName = localStorage.getItem('playerName');
+    if (!playerName) {
+      playerName = prompt('Nhập tên bạn để lưu điểm:');
+      if (!playerName) playerName = 'Người chơi ẩn danh';
+      localStorage.setItem('playerName', playerName);
+    }
+    saveScoreToFirebase(playerName, players[0].score);
+  }
+}
+
+
+document.getElementById("startBtn").addEventListener("click", startGame);
+
+</script> 
+<script>
+async function saveScoreToFirebase(playerName, newScore) {
+  const { db, ref, get, update } = window.firebaseModules;
+  const userScoreRef = ref(db, `scores/${playerName}`);
+
+  try {
+    const snapshot = await get(userScoreRef);
+    let currentScore = 0;
+    if (snapshot.exists()) {
+      currentScore = snapshot.val().score || 0;
+    }
+    const totalScore = currentScore + newScore;
+
+    await update(userScoreRef, {
+      name: playerName,
+      score: totalScore,
+      timestamp: Date.now()
+    });
+    console.log(`Đã lưu điểm ${totalScore} cho ${playerName}`);
+  } catch (error) {
+    console.error("Lỗi khi lưu điểm:", error);
+  }
+}
+</script>
+
+</body>
+</html>
+
+

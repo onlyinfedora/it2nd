@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập trắc nghiệm 6</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        .question p {
+            font-size: 18px;
+            color: #444;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        button {
+            padding: 10px;
+            font-size: 16px;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        #submit-btn {
+            background-color: #007bff;
+            width: 100%;
+            font-size: 20px;
+            padding: 15px;
+        }
+
+        #submit-btn:hover {
+            background-color: #0056b3;
+        }
+
+        #restart-btn {
+            background-color: #28a745;
+            width: 48%;
+            font-size: 16px;
+        }
+
+        #restart-btn:hover {
+            background-color: #218838;
+        }
+
+        #exit-btn {
+            background-color: #dc3545;
+            width: 48%;
+            font-size: 16px;
+        }
+
+        #exit-btn:hover {
+            background-color: #c82333;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .correct {
+            color: green;
+        }
+
+        .incorrect {
+            color: red;
+        }
+
+        #timer {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bài tập trắc nghiệm 6</h1>
+    <div style="text-align:center">
+        <h4>Thời gian làm bài</h4>
+    </div>
+        <div id="timer">10:00</div>
+        <form id="quiz-form">
+            <!-- Câu hỏi trắc nghiệm -->
+            <div class="question">
+                <p>Câu 1: World Wide Web là gì?</p>
+                <label><input type="radio" name="q1" value="a">Một hệ thống các websute trên Internet cho phép người sử dụng xem và chia sẻ thông tin qua các trang web được liên kết với nhau.</label>
+                <label><input type="radio" name="q1" value="b">Một phần mềm máy tính</label>
+                <label><input type="radio" name="q1" value="c">Một trò chơi máy tính</label>
+                <label><input type="radio" name="q1" value="d">Máy tính</label>
+            </div>
+            <div class="question">
+                <p>Câu 2: Mỗi trang web là gì?</p>
+                <label><input type="radio" name="q2" value="a">Một trò chơi máy tính</label>
+                <label><input type="radio" name="q2" value="b">Một phần mềm máy tính</label>
+                <label><input type="radio" name="q2" value="c">Là 1 trang siêu văn bản được gán cho 1 địa chỉ truy cập trên Internet</label>
+                <label><input type="radio" name="q2" value="d">Một hệ thống các websute trên Internet cho phép người sử dụng xem và chia sẻ thông tin qua các trang web được liên kết với nhau.</label>
+            </div>
+            <div class="question">
+                <p>Câu 3: Mỗi website là gì?</p>
+                <label><input type="radio" name="q3" value="a">Một hệ thống các websute trên Internet cho phép người sử dụng xem và chia sẻ thông tin qua các trang web được liên kết với nhau.</label>
+                <label><input type="radio" name="q3" value="b">Một phần mềm máy tính</label>
+                <label><input type="radio" name="q3" value="c">Là 1 trang siêu văn bản được gán cho 1 địa chỉ truy cập trên Internet</label>
+                <label><input type="radio" name="q3" value="d">Là tập hợp các trang web liên quan và được truy cập thông qua 1 địa chỉ</label>
+            </div>
+            <div class="question">
+                <p>Câu 4: Trong trang web, liên kết là gì</p>
+                <label><input type="radio" name="q4" value="a">Là địa chỉ thư điện tử</label>
+                <label><input type="radio" name="q4" value="b">Là nội dung được thể hiện trên trình duyệt</label>
+                <label><input type="radio" name="q4" value="c">Là địa chỉ của 1 trang web</label>
+                <label><input type="radio" name="q4" value="d">Là 1 thành phần trong trang web trỏ đến vị trí khác trên cùng trang web đó hoặc trỏ đến 1 trang web khác</label>
+            </div>
+            <div class="question">
+                <p>Câu 5: Mỗi website bắt buộc phải có?</p>
+                <label><input type="radio" name="q5" value="a">Một địa chỉ truy cập</label>
+                <label><input type="radio" name="q5" value="b">Tên cá nhân hoặc tổ chức sở hữu</label>
+                <label><input type="radio" name="q5" value="c">Địa chỉ của đơn vị sở hữu</label>
+                <label><input type="radio" name="q5" value="d">Địa chỉ thư điện tử</label>
+            </div>
+            <div class="question">
+                <p>Câu 6: Trang chủ của webite là trang</p>
+                <label><input type="radio" name="q6" value="a">Được mờ ra đầu tiên khi truy cập website đó</label>
+                <label><input type="radio" name="q6" value="b">Tên cá nhân hoặc tỏ chức sở hữu</label>
+                <label><input type="radio" name="q6" value="c">Được mở ra sau khi truy cập 1 vài trang web khác</label>
+                <label><input type="radio" name="q6" value="d">Là kho thông tin khổng lồ trên Internet</label>
+            </div>
+            <div class="question">
+                <p>Câu 7: Phần mềm giúp người sử dụng truy cập các trang web trên Internet gọi là gì?</p>
+                <label><input type="radio" name="q7" value="a">Công cụ tìm kiếm</label>
+                <label><input type="radio" name="q7" value="b">Địa chỉ web</label>
+                <label><input type="radio" name="q7" value="c">Website</label>
+                <label><input type="radio" name="q7" value="d">Trình duyệt web</label>
+            </div>
+            <div class="question">
+                <p>Câu 8: Trong các tên sau đây, tên nào không phải là tên của trình duyệt web</p>
+                <label><input type="radio" name="q8" value="a">Windows Explorer</label>
+                <label><input type="radio" name="q8" value="b">Firefox</label>
+                <label><input type="radio" name="q8" value="c">Google Chrome</label>
+                <label><input type="radio" name="q8" value="d">Internet Explorer</label>
+            </div>
+            <div class="question">
+                <p>Câu 9: Địa chỉ trang web nào dưới đây hợp lệ</p>
+                <label><input type="radio" name="q9" value="a">https://www.tienphong.vn</label>
+                <label><input type="radio" name="q9" value="b">https://tienphong@gmail.com</label>
+                <label><input type="radio" name="q9" value="c">https:\\:www.tienphong.vn</label>
+                <label><input type="radio" name="q9" value="d">www\\:tienphong.vn</label>
+            </div>
+            <div class="question">
+                <p>Câu 10: Địa chỉ trang web nào sau đây không hợp lệ?</p>
+                <label><input type="radio" name="q10" value="a">https\\:www.tienphong.vn</label>
+                <label><input type="radio" name="q10" value="b">http://thieunien.vn</label>
+                <label><input type="radio" name="q10" value="c">https://www.tienphong.vn</label>
+                <label><input type="radio" name="q10" value="d">https://thcsthanhphobentre.mobiedu.vn</label>
+            </div>
+        </form>
+        <div class="buttons">
+            <button id="restart-btn" type="button" onclick="restartQuiz()">Làm lại</button>
+            <button id="exit-btn"><a href="b7-8.html">Làm tiếp bài mới tại đây</a></button>
+        </div>
+        <div style="text-align: center;">
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Nộp bài tập</button>
+        </div>
+        <div id="result"></div>
+    </div>
+    <style>
+        a {
+            color : white;
+            font-size: 15px;
+        }
+    </style>
+    <script>
+const answers = {
+    q1: 'a',
+    q2: 'c',
+    q3: 'd',
+    q4: 'd',
+    q5: 'a',
+    q6: 'a',
+    q7: 'd',
+    q8: 'a',
+    q9: 'a',
+    q10:'a'
+};
+        let timer;
+        let timeLeft = 10 * 60; // 1 minute in seconds
+
+        function startTimer() {
+            timer = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    alert("Hết thời gian!");
+                    submitQuiz(); // Automatically submit quiz when time is up
+                } else {
+                    timeLeft--;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function submitQuiz() {
+            clearInterval(timer);
+            const form = document.getElementById('quiz-form');
+            const formData = new FormData(form);
+
+            for (const [question, answer] of Object.entries(answers)) {
+                const questionElement = document.querySelector(`[name="${question}"]`).closest('.question');
+                const selectedAnswer = formData.get(question);
+
+                if (selectedAnswer === answer) {
+                    questionElement.style.color = 'green';
+                } else if (selectedAnswer) {
+                    questionElement.style.color = 'red';
+                    const correctLabel = questionElement.querySelector(`input[value="${answer}"]`).closest('label');
+                    correctLabel.style.color = 'green';
+                }
+            }
+
+            document.getElementById('result').textContent = 'Bài tập đã nộp. Xem kết quả bên dưới.';
+            document.querySelector('.buttons').style.display = 'flex';
+        }
+
+        function restartQuiz() {
+            location.reload();
+        }
+
+        startTimer();
+    </script>
+</body>
+</html>

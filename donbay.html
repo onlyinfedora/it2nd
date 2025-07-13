@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mô phỏng Đòn Bẩy Xà Beng</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin-top: 50px;
+        }
+        .khung {
+            position: relative;
+            width: 400px;
+            height: 200px;
+            margin: auto;
+        }
+        /* Hòn đá đặt trên xà beng */
+        .hon-da {
+            width: 50px;
+            height: 50px;
+            background: gray;
+            border-radius: 50%;
+            position: absolute;
+            left: 40px;
+            bottom: 50px;
+        }
+        /* Thanh xà beng */
+        .xa-beng {
+            width: 250px;
+            height: 10px;
+            background: black;
+            position: absolute;
+            left: 80px;
+            bottom: 70px;
+            transform-origin: left;
+            transition: transform 0.5s ease-in-out;
+        }
+        /* Điểm tựa của xà beng */
+        .diem-tua {
+            width: 20px;
+            height: 20px;
+            background: brown;
+            position: absolute;
+            left: 75px;
+            bottom: 60px;
+            border-radius: 50%;
+        }
+        /* Mũi tên lực tại điểm B */
+        .mui-ten {
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 20px solid red;
+            position: absolute;
+            right: 20px;
+            top: -30px;
+        }
+        /* Nút bấm */
+        .nut {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        /* Mô tả */
+        .mo-ta {
+            font-size: 16px;
+            margin-top: 10px;
+            color: blue;
+            font-weight: bold;
+            display: none; /* Ẩn mặc định */
+        }
+    </style>
+</head>
+<body>
+    <h1>Mô phỏng Đòn Bẩy Xà Beng</h1>
+    <a href="home.html" style="
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  transition: background-color 0.3s;
+" onmouseover="this.style.backgroundColor='#45a049'" onmouseout="this.style.backgroundColor='#4CAF50'">
+  Quay về trang chủ
+</a>
+
+    <div class="khung">
+        <div class="hon-da"></div>  <!-- Hòn đá -->
+        <div class="diem-tua"></div>  <!-- Điểm tựa A -->
+        <div class="xa-beng" id="xaBeng">
+            <div class="mui-ten"></div>  <!-- Mũi tên lực tại B -->
+        </div>
+    </div>
+    <div class="nut">
+        <button onclick="dayXabeng()">Bóp xà beng</button>
+        <button onclick="thaXabeng()">Thả ra</button>
+    </div>
+    <p class="mo-ta" id="moTa"></p>
+
+    <script>
+        function dayXabeng() {
+            document.getElementById("xaBeng").style.transform = "rotate(-15deg)";
+            document.getElementById("moTa").innerText = "Khi tác động lực tại điểm B, xà beng quay quanh điểm tựa A, làm nâng hòn đá lên.";
+            document.getElementById("moTa").style.display = "block";
+        }
+
+        function thaXabeng() {
+            document.getElementById("xaBeng").style.transform = "rotate(0deg)";
+            document.getElementById("moTa").style.display = "none";
+        }
+    </script>
+</body>
+</html>

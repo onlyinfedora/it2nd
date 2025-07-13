@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mô phỏng Sự Nhiễm Điện Do Cọ Xát</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin-top: 50px;
+        }
+        .khung {
+            position: relative;
+            width: 400px;
+            height: 300px;
+            margin: auto;
+            border: 2px solid black;
+            background-color: #f2f2f2;
+            overflow: hidden;
+        }
+        .thuoc {
+            width: 150px;
+            height: 10px;
+            background: blue;
+            position: absolute;
+            left: 120px;
+            top: 50px;
+            transition: transform 0.5s ease-in-out;
+        }
+        .vai {
+            width: 100px;
+            height: 50px;
+            background: red;
+            position: absolute;
+            left: 150px;
+            top: 100px;
+            border-radius: 10px;
+        }
+        .giay {
+            width: 10px;
+            height: 10px;
+            background: yellow;
+            position: absolute;
+            border-radius: 50%;
+            transition: top 0.5s ease-in-out;
+        }
+        .nut {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .mo-ta {
+            font-size: 16px;
+            margin-top: 10px;
+            color: blue;
+            font-weight: bold;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Sự Nhiễm Điện Do Cọ Xát</h1>
+    <a href="home.html" style="
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  transition: background-color 0.3s;
+" onmouseover="this.style.backgroundColor='#45a049'" onmouseout="this.style.backgroundColor='#4CAF50'">
+  Quay về trang chủ
+</a>
+
+    <div class="khung">
+        <div class="thuoc" id="thuoc"></div> <!-- Cây thước nhựa -->
+        <div class="vai"></div> <!-- Miếng vải để cọ xát -->
+        <div class="giay" id="giay1" style="left: 50px; top: 250px;"></div> 
+        <div class="giay" id="giay2" style="left: 100px; top: 250px;"></div> 
+        <div class="giay" id="giay3" style="left: 200px; top: 250px;"></div> 
+        <div class="giay" id="giay4" style="left: 300px; top: 250px;"></div> 
+    </div>
+    <div class="nut">
+        <button onclick="coXatThuoc()">Cọ xát thước</button>
+        <button onclick="duaGanGiay()">Đưa thước gần giấy</button>
+        <button onclick="resetThuNghiem()">Thử lại</button>
+    </div>
+    <p class="mo-ta" id="moTa"></p>
+
+    <script>
+        function coXatThuoc() {
+            document.getElementById("thuoc").style.transform = "rotate(10deg)";
+            document.getElementById("moTa").innerText = "Cọ xát cây thước nhựa vào vải, làm nó bị nhiễm điện.";
+            document.getElementById("moTa").style.display = "block";
+        }
+
+        function duaGanGiay() {
+            document.getElementById("thuoc").style.transform = "translateY(40px)";
+            document.getElementById("giay1").style.top = "200px";
+            document.getElementById("giay2").style.top = "190px";
+            document.getElementById("giay3").style.top = "210px";
+            document.getElementById("giay4").style.top = "195px";
+            document.getElementById("moTa").innerText = "Thước nhựa nhiễm điện hút các vụn giấy.";
+        }
+
+        function resetThuNghiem() {
+            document.getElementById("thuoc").style.transform = "rotate(0deg)";
+            document.getElementById("thuoc").style.transform = "translateY(0px)";
+            document.getElementById("giay1").style.top = "250px";
+            document.getElementById("giay2").style.top = "250px";
+            document.getElementById("giay3").style.top = "250px";
+            document.getElementById("giay4").style.top = "250px";
+            document.getElementById("moTa").style.display = "none";
+        }
+    </script>
+</body>
+</html>

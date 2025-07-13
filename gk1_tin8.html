@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập trắc nghiệm giữa kì I</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        .question p {
+            font-size: 18px;
+            color: #444;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        button {
+            padding: 10px;
+            font-size: 16px;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        #submit-btn {
+            background-color: #007bff;
+            width: 100%;
+            font-size: 20px;
+            padding: 15px;
+        }
+
+        #submit-btn:hover {
+            background-color: #0056b3;
+        }
+
+        #restart-btn {
+            background-color: #28a745;
+            width: 48%;
+            font-size: 16px;
+        }
+
+        #restart-btn:hover {
+            background-color: #218838;
+        }
+
+        #exit-btn {
+            background-color: #dc3545;
+            width: 48%;
+            font-size: 16px;
+        }
+
+        #exit-btn:hover {
+            background-color: #c82333;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .correct {
+            color: green;
+        }
+
+        .incorrect {
+            color: red;
+        }
+
+        #timer {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bài tập trắc nghiệm giữa kì I</h1>
+    <div style="text-align:center">
+        <h4>Thời gian làm bài</h4>
+    </div>
+        <div id="timer">25:00</div>
+        <form id="quiz-form">
+            <!-- Câu hỏi trắc nghiệm -->
+            <div class="question">
+                <p>Câu 1. Máy tính do Charles Babbage thiết kế có chức năng nào sau đây?</p>
+                <label><input type="radio" name="q1" value="a"> A. Thực hiện các phép tính cộng trừ cơ bản</label>
+                <label><input type="radio" name="q1" value="b"> B. Thực hiện bốn phép tính cộng trừ nhân và chia</label>
+                <label><input type="radio" name="q1" value="c"> C. Thực hiện tính toán tự động và có những ứng dụng ngoài tính toán thuần túy</label>
+                <label><input type="radio" name="q1" value="d"> D. Có các ứng dụng đa năng</label>
+            </div>
+            <div class="question">
+                <p>Câu 2. Máy tính đã thay đổi theo những cách nào dưới dây</p>
+                <label><input type="radio" name="q2" value="a"> A. Những thiết bị nhỏ gọn có thể theo dõi sức khỏe thường xuyên</label>
+                <label><input type="radio" name="q2" value="b"> B. Giúp con người có thể học mọi lúc mọi nơi.</label>
+                <label><input type="radio" name="q2" value="c"> C. Hỗ trợ quan sát vùng trời, vùng biển, vùng lãnh thổ..</label>
+                <label><input type="radio" name="q2" value="d"> D. Cả ba đáp án đều đúng</label>
+            </div>
+            <div class="question">
+                <p>Câu 3. Năm thế hệ của máy tính điện tử được đánh dấu bởi</p>
+                <label><input type="radio" name="q3" value="a"> A. Có khả năng kết nối toàn cầu</label>
+                <label><input type="radio" name="q3" value="b"> B. Những tiến bộ công nghệ</label>
+                <label><input type="radio" name="q3" value="c"> C. Tiêu thụ ít năng lượng</label>
+                <label><input type="radio" name="q3" value="d"> D. Cả ba đáp án đều đúng</label>
+            </div>
+            <div class="question">
+                <p>Câu 4. Đâu là thiết bị thông minh hỗ trợ con người theo dõi sức khỏe?</p>
+                <label><input type="radio" name="q4" value="a"> A. Đồng hồ thông minh</label>
+                <label><input type="radio" name="q4" value="b"> B. Camera thông minh</label>
+                <label><input type="radio" name="q4" value="c"> C. Máy bay thông minh</label>
+                <label><input type="radio" name="q4" value="d"> D. Tủ lạnh thông minh</label>
+            </div>
+            <div class="question">
+                <p>Câu 5. Thông tin số sẽ được truy cập như thế nào</p>
+                <label><input type="radio" name="q5" value="a"> A. Truy cập từ gần đến xa</label>
+                <label><input type="radio" name="q5" value="b"> B. Truy cập từ xa mà không cần sự đồng ý của người quản lí</label>
+                <label><input type="radio" name="q5" value="c"> C. Truy cập từ xa nếu được sự đồng ý của người quản lý</label>
+                <label><input type="radio" name="q5" value="d"> D. Thông tin số sẽ tự động xuất hiện không cần truy cập</label>
+            </div>
+            <div class="question">
+                <p>Câu 6. Thông tin số có độ tin cậy khác nhau vì?</p>
+                <label><input type="radio" name="q6" value="a"> A. nguồn thông tin số trên mạng có khi là tin giả không đúng sự thật.</label>
+                <label><input type="radio" name="q6" value="b"> B. số hóa làm giảm độ tin cậy của thông tin.</label>
+                <label><input type="radio" name="q6" value="c"> C. các công cụ tìm kiếm thông tin trên Internet có độ tin cậy khác nhau</label>
+                <label><input type="radio" name="q6" value="d"> D. khi số hóa làm nội dung thông tin bị sai lệch.</label>
+            </div>
+            <div class="question">
+                <p>Câu 7. Hành vi nào sau đây <b><u>không</u></b> là hành vi vi phạm pháp luật về chia sẻ thông tin?</p>
+                <label><input type="radio" name="q7" value="a"> A. Chia sẻ tin tức của trang báo Tuổi Trẻ lên trang cá nhân Facebook.</label>
+                <label><input type="radio" name="q7" value="b"> B. Chia sẻ văn hoá phẩm đồi truỵ trên mạng.</label>
+                <label><input type="radio" name="q7" value="c"> C. Đăng tin sai sự thật về người khác lên Zalo.</label>
+                <label><input type="radio" name="q7" value="d"> D. Phát tán các thông tin chưa được kiểm chứng lên mạng.</label>
+            </div>
+            <div class="question">
+                <p>Câu 8. Một người bệnh muốn tìm kiếm thông tin chữa bệnh của mình. 
+                    <br>Sau khi sử dụng công cụ tìm kiếm trên mạng Internet người đó nhận được nhiều thông tin khác nhau. 
+                    <br> Em sẽ giúp người đó chọn thông tin nào bên dưới đây?</p>
+                <label><input type="radio" name="q8" value="a"> A. Các bác sĩ khuyên đến bệnh viện để điều trị</label>
+                <label><input type="radio" name="q8" value="b"> B. Những cách trị bệnh được chia sẻ trên mạng xã hội</label>
+                <label><input type="radio" name="q8" value="c"> C. Một người bệnh tương tự đã hết bệnh và chia sẻ đơn thuốc của người này đã dùng</label>
+                <label><input type="radio" name="q8" value="d"> D. Các thầy thuốc trên mạng kê đơn thuốc để trị bệnh online</label>
+            </div>
+            <div class="question">
+                <p>Câu 9. Để <u>trao đổi</u> thông tin trong môi trường số em dùng công cụ nào dưới đây?</p>
+                <label><input type="radio" name="q9" value="a"> A. Mạng xã hội</label>
+                <label><input type="radio" name="q9" value="b"> B. Máy tìm kiếm</label>
+                <label><input type="radio" name="q9" value="c"> C. Trang báo điện tử</label>
+                <label><input type="radio" name="q9" value="d"> D. Phần mềm bảng tính</label>
+            </div>
+            <div class="question">
+                <p>Câu 10. Loại thông tin nào sau đây em <b><u>không</u></b> nên lựa chọn</p>
+                <label><input type="radio" name="q10" value="a"> A. Thông tin có thời gian gần với thời gian em tìm kiếm thông tin</label>
+                <label><input type="radio" name="q10" value="b"> B. Thông tin đã được kiểm chứng</label>
+                <label><input type="radio" name="q10" value="c"> C. Thông tin không rõ ràng</label>
+                <label><input type="radio" name="q10" value="d"> D. Thông tin phù hợp với nội dung trình bày</label>
+            </div>
+            <div class="question">
+                <p>Câu 11. Em có thể hình thành ý tưởng về một vấn đề dựa trên?</p>
+                <label><input type="radio" name="q11" value="a"> A. Nguồn thông tin chính xác đã được kiểm chứng</label>
+                <label><input type="radio" name="q11" value="b"> B. Nguồn thông tin được đăng tải từ rất lâu</label>
+                <label><input type="radio" name="q11" value="c"> C. Nguồn thông tin từ một người lạ</label>
+                <label><input type="radio" name="q11" value="d"> D. Đáp án khác</label>
+            </div>
+            <div class="question">
+                <p>Câu 12. Phát biểu nào sau đây đúng</p>
+                <label><input type="radio" name="q12" value="a"> A. Những bài viết trên mạng tất cả đều phản ánh đúng sự thật</label>
+                <label><input type="radio" name="q12" value="b"> B. Trên mạng chỉ toàn thông tin bịa đặt, sai sự thật</label>
+                <label><input type="radio" name="q12" value="c"> C. Khi đăng thông tin lên Internet thì quyền tác giả không được bảo vệ</label>
+                <label><input type="radio" name="q12" value="d"> D. Ai cũng có thể đăng thông tin trên mạng Internet</label>
+            </div>
+            <div class="question">
+                <p>Câu 13. Trong các nguồn thông tin được tìm kiếm dưới đây, đâu là nguồn thông tin đáng tin cậy?</p>
+                <label><input type="radio" name="q13" value="a"> A. Trang web bất kỳ</label>
+                <label><input type="radio" name="q13" value="b"> B. Mạng xã hội</label>
+                <label><input type="radio" name="q13" value="c"> C. Sách giáo khoa</label>
+                <label><input type="radio" name="q13" value="d"> D. Youtube</label>
+            </div>
+            <div class="question">
+                <p>Câu 14. Để xác định thông tin đang lan truyền trên mạng là đúng hay sai thì em sẽ xác định độ tin cậy của thông tin dựa vào:</p>
+                <label><input type="radio" name="q14" value="a"> A. trang thông tin đó có giống em nghĩ hay không</label>
+                <label><input type="radio" name="q14" value="b"> B. nếu trang thông tin gây xúc động thì là thông tin đáng tin cậy</label>
+                <label><input type="radio" name="q14" value="c"> C. những trang thông tin chính thống của chính phủ</label>
+                <label><input type="radio" name="q14" value="d"> D. trang thông tin đăng tin sớm nhất là thông tin đáng tin cậy.</label>
+            </div>
+            <div class="question">
+                <p>Câu 15. Để tìm hiểu thông tin về các sự kiện trong nước, nguồn thông tin nào dưới đây đáng tin cậy nhất?</p>
+                <label><input type="radio" name="q15" value="a"> A. Nguồn thông tin mới nhất từ chính phủ</label>
+                <label><input type="radio" name="q15" value="b"> B. Nguồn thông tin từ trang web không rõ tên</label>
+                <label><input type="radio" name="q15" value="c"> C. Nguồn thông tin từ trang báo đăng từ rất lâu</label>
+                <label><input type="radio" name="q15" value="d"> D. Đáp án khác</label>
+            </div>
+            <div class="question">
+                <p>Câu 16. Để tìm hiểu về một đội bóng đá ở châu Âu, nguồn thông tin nào sau đây đáng tin cậy nhất?</p>
+                <label><input type="radio" name="q16" value="a"> A. Nguồn tin từ diễn đàn Bóng đá Việt Nam</label>
+                <label><input type="radio" name="q16" value="b"> B. Nguồn tin từ câu lạc bộ của đội bóng đối thủ</label>
+                <label><input type="radio" name="q16" value="c"> C. Nguồn tin từ câu lạc bộ người hâm mộ đội bóng đá</label>
+                <label><input type="radio" name="q16" value="d"> D. Nguồn tin từ Liên đoàn bóng đá châu Âu</label>
+            </div>
+            <div class="question">
+                <p>Câu 17. Theo kiến trúc Von – Neumann,  thì cấu trúc máy tính gồm:</p>
+                <label><input type="radio" name="q17" value="a"> A. bộ xử lí, thiết bị vào / ra</label>
+                <label><input type="radio" name="q17" value="b"> B. bộ nhớ, thiết bị vào/ra</label>
+                <label><input type="radio" name="q17" value="c"> C. bộ nhớ, bộ xử lí</label>
+                <label><input type="radio" name="q17" value="d"> D. bộ xử lí, bộ nhớ, thiết bị vào/ ra</label>
+            </div>
+            <div class="question">
+                <p>Câu 18. Thành phần điện tử chính trong máy tính điện tử ở thế hệ thứ 2 so với thế hệ thứ nhất có ưu điểm gì?</p>
+                <label><input type="radio" name="q18" value="a"> A. Mạch tích hợp, rẻ hơn, xử lí nhanh hơn</label>
+                <label><input type="radio" name="q18" value="b"> B. Bộ vi xử lí, tốc độ xử lí nhanh hơn</label>
+                <label><input type="radio" name="q18" value="c"> C. Mạch tích hợp cỡ lớn, xử lí nhanh hơn</label>
+                <label><input type="radio" name="q18" value="d"> D. Bóng bán dẫn, rẻ hơn và tiêu thụ ít điện hơn</label>
+            </div>
+            <div class="question">
+                <p>Câu 19. Máy tính có một số khả năng xử lý thông tin trong thế giới thực (trí tuệ nhân tạo) thuộc thế hệ máy tính thứ mấy?</p>
+                <label><input type="radio" name="q19" value="a"> A. Thế hệ thứ 3</label>
+                <label><input type="radio" name="q19" value="b"> B. Thế hệ thứ 5</label>
+                <label><input type="radio" name="q19" value="c"> C. Thế hệ thứ 4</label>
+                <label><input type="radio" name="q19" value="d"> D. Thế hệ thứ 6</label>
+            </div>
+            <div class="question">
+                <p>Câu 20. Lựa chọn phương án <b><u>sai</u></b><br>
+                    Máy tính ngày càng trở nên gọn nhẹ hơn, nhanh hơn, thông minh hơn bởi vì: <br></p>
+                <label><input type="radio" name="q20" value="a"> A. Các linh kiện chế tạo máy tính ngày càng nhỏ, nhẹ hơn, tốc độ xử lí nhanh hơn nhờ vào sự tiến bộ của công nghệ.</label>
+                <label><input type="radio" name="q20" value="b"> B. Trí tuệ nhân tạo đã trở thành hiện thực nhờ vào sự phát triển của công nghệ phần cứng.</label>
+                <label><input type="radio" name="q20" value="c"> C. Máy tính được chế tạo bằng các vật liệu có giá thành cao hơn.</label>
+                <label><input type="radio" name="q20" value="d"> D. Đáp án khác</label>
+            </div>
+            <div class="question">
+                <p>Câu 21. Thông tin số có bản quyền, điều đó có nghĩa là:</p>
+                <label><input type="radio" name="q21" value="a"> A. tất cả thông tin số đều có bản quyền</label>
+                <label><input type="radio" name="q21" value="b"> B. thông tin muốn số hóa phải đăng ký bản quyền</label>
+                <label><input type="radio" name="q21" value="c"> C. thông tin sau khi số hóa sẽ có bản quyền</label>
+                <label><input type="radio" name="q21" value="d"> D. có những thông tin số trên Internet được pháp luật bảo hộ quyền tác giả</label>
+            </div>
+            <div class="question">
+                <p>Câu 22. Đặc điểm của thông tin số là:</p>
+                <label><input type="radio" name="q22" value="a"> A. Có thể trao đổi không cần mạng</label>
+                <label><input type="radio" name="q22" value="b"> B. Có thể truy cập từ xa thông qua kết nối Internet</label>
+                <label><input type="radio" name="q22" value="c"> C. Có thể trao đổi dựa trên thông tin trên giấy</label>
+                <label><input type="radio" name="q22" value="d"> D. Đáp án khác</label>
+            </div>
+            <div class="question">
+                <p>Câu 23. Đâu <b><u>không phải</u></b> là đặc điểm của thông tin số?</p>
+                <label><input type="radio" name="q23" value="a"> A. Thông tin số có thể truy cập từ xa qua Internet</label>
+                <label><input type="radio" name="q23" value="b"> B.	Thông tin số dễ dàng được nhân bản và chia sẻ</label>
+                <label><input type="radio" name="q23" value="c"> C. Thông tin số chỉ có thể truy cập ở khoảng cách gần</label>
+                <label><input type="radio" name="q23" value="d"> D.	Thông tin số có thể được lan truyền tự động do nhiều thiết bị được đồng bộ với nhau</label>
+            </div>
+            <div class="question">
+                <p>Câu 24. Thông tin đáng tin cậy giúp</p>
+                <label><input type="radio" name="q24" value="a"> A. Giúp em đưa ra kết luận đúng</label>
+                <label><input type="radio" name="q24" value="b"> B. Quyết định hành động đúng</label>
+                <label><input type="radio" name="q24" value="c"> C. Giải quyết được vấn đề đặt ra</label>
+                <label><input type="radio" name="q24" value="d"> D. Cả ba đáp án đều đúng</label>
+            </div>
+            <div class="question">
+                <p>Câu 25. Khi khai thác thông tin trên Internet, em sẽ dựa vào yếu tố nào để xác định được độ tin cậy của thông tin?</p>
+                <label><input type="radio" name="q25" value="a"> A. Tác giả viết bài là người có uy tín, trách nhiệm, trình độ chuyên môn sâu về lĩnh vực của bài viết.</label>
+                <label><input type="radio" name="q25" value="b"> B. Bài viết có trích dẫn dẫn chứng, nguồn thông tin sử dụng trong bài.</label>
+                <label><input type="radio" name="q25" value="c"> C. Nguồn thông tin từ cơ quan, tổ chức có thẩm quyền.</label>
+                <label><input type="radio" name="q25" value="d"> D. Tất cả đáp án trên</label>
+            </div>
+            <div class="question">
+                <p>Câu 26. Thông tin xuất hiện trong thời gian nào dưới đây có độ tin cậy nhất?</p>
+                <label><input type="radio" name="q26" value="a"> A. 2011</label>
+                <label><input type="radio" name="q26" value="b"> B. 2000</label>
+                <label><input type="radio" name="q26" value="c"> C. 2024</label>
+                <label><input type="radio" name="q26" value="d"> D. 2021</label>
+            </div>
+            <div class="question">
+                <p>Câu 27. Để tìm kiếm thông tin trên Internet hiệu quả, em dùng công cụ nào dưới đây?</p>
+                <label><input type="radio" name="q27" value="a"> A. Máy tìm kiếm</label>
+                <label><input type="radio" name="q27" value="b"> B. Thư điện tử</label>
+                <label><input type="radio" name="q27" value="c"> C. Trình duyệt web</label>
+                <label><input type="radio" name="q27" value="d"> D. Trò chơi trực tiếp</label>
+            </div>
+            <div class="question">
+                <p>Câu 28. Khi tìm kiếm thông tin trên Internet, thông tin nào dưới đây có độ tin cậy <b><u>thấp</u></b> nhất?</p>
+                <label><input type="radio" name="q28" value="a"> A. Bạng xếp hạng doanh thu của bộ phim “Bình Tây Đại Nguyên Soái”.</label>
+                <label><input type="radio" name="q28" value="b"> B. Bảng tổng đánh giá các kỹ xảo điện ảnh trong bộ phim “Bình Tây Đại Nguyên Soái”.”</label>
+                <label><input type="radio" name="q28" value="c"> C. Bình luận cá nhân bộ phim “Bình Tây Đại Nguyên Soái”.”</label>
+                <label><input type="radio" name="q28" value="d"> D. Bảng tổng hợp đánh giá khả năng tạo hình nhân vật, phục trang trong bộ phim “Bình Tây Đại Nguyên Soái”.</label>
+            </div>
+            <div class="question">
+                <p>Câu 29. Nguồn thông tin nào dưới đây em <b><u>không nên</u></b> lựa chọn?</p>
+                <label><input type="radio" name="q29" value="a"> A. Cộng đồng Cơ điện lạnh Việt Nam</label>
+                <label><input type="radio" name="q29" value="b"> B. Từ người ẩn danh trên Facebook</label>
+                <label><input type="radio" name="q29" value="c"> C. Tập đoàn điện lực Việt Nam</label>
+                <label><input type="radio" name="q29" value="d"> D. Bô Công Thương</label>
+            </div>
+            <div class="question">
+                <p>Câu 30. Thông tin nào dưới đây là thông tin đáng tin cậy?</p>
+                <label><input type="radio" name="q30" value="a"> A. Thông tin về máy tính thông tin trên một trang web lạ</label>
+                <label><input type="radio" name="q30" value="b"> B.	Thông tin về dịch Covid 19 trên tr ang cá nhân của một người ẩn danh</label>
+                <label><input type="radio" name="q30" value="c"> C. Thông tin về chế độ dinh dưỡng trên trang web của bộ y tế năm 2024</label>
+                <label><input type="radio" name="q30" value="d"> D. Đáp án khác</label>
+            </div>
+
+        </form>
+        <div class="buttons">
+            <button id="restart-btn" type="button" onclick="restartQuiz()">Làm lại</button>
+            <button id="exit-btn"><a href="home.html">Về trang chủ</a></button>
+        </div>
+        <div style="text-align: center;">
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Nộp bài tập</button>
+        </div>
+        <div id="result"></div>
+    </div>
+    <style>
+        a {
+            color : white;
+            font-size: 15px;
+        }
+    </style>
+    <script>
+const answers = {
+        q1: 'c',
+        q2: 'd',
+        q3: 'd',
+        q4: 'a',
+        q5: 'c',
+        q6: 'a',
+        q7: 'a',
+        q8: 'a',
+        q9: 'a',
+        q10:'c',
+        q11:'a',
+        q12:'d',
+        q13:'c',
+        q14:'c',
+        q15:'a',
+        q16:'d',
+        q17:'d',
+        q18:'d',
+        q19:'b',
+        q20:'c',
+        q21:'d',
+        q22:'b',
+        q23:'c',
+        q24:'d',
+        q25:'d',
+        q26:'c',
+        q27:'a',
+        q28:'c',
+        q29:'b',
+        q30:'c'
+    };
+        let timer;
+        let timeLeft = 25 * 60; // 1 minute in seconds
+
+        function startTimer() {
+            timer = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    alert("Hết thời gian!");
+                    submitQuiz(); // Automatically submit quiz when time is up
+                } else {
+                    timeLeft--;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function submitQuiz() {
+            clearInterval(timer);
+            const form = document.getElementById('quiz-form');
+            const formData = new FormData(form);
+
+            for (const [question, answer] of Object.entries(answers)) {
+                const questionElement = document.querySelector(`[name="${question}"]`).closest('.question');
+                const selectedAnswer = formData.get(question);
+
+                if (selectedAnswer === answer) {
+                    questionElement.style.color = 'green';
+                } else if (selectedAnswer) {
+                    questionElement.style.color = 'red';
+                    const correctLabel = questionElement.querySelector(`input[value="${answer}"]`).closest('label');
+                    correctLabel.style.color = 'green';
+                }
+            }
+
+            document.getElementById('result').textContent = 'Bài tập đã nộp. Xem kết quả bên dưới.';
+            document.querySelector('.buttons').style.display = 'flex';
+        }
+
+        function restartQuiz() {
+            location.reload();
+        }
+
+        startTimer();
+    </script>
+</body>
+</html>

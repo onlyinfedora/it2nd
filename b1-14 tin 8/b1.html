@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập trắc nghiệm 1</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        .question p {
+            font-size: 18px;
+            color: #444;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        button {
+            padding: 10px;
+            font-size: 16px;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        #submit-btn {
+            background-color: #007bff;
+            width: 100%;
+            font-size: 20px;
+            padding: 15px;
+        }
+
+        #submit-btn:hover {
+            background-color: #0056b3;
+        }
+
+        #restart-btn {
+            background-color: #28a745;
+            width: 48%;
+            font-size: 16px;
+        }
+
+        #restart-btn:hover {
+            background-color: #218838;
+        }
+
+        #exit-btn {
+            background-color: #dc3545;
+            width: 48%;
+            font-size: 16px;
+        }
+
+        #exit-btn:hover {
+            background-color: #c82333;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .correct {
+            color: green;
+        }
+
+        .incorrect {
+            color: red;
+        }
+
+        #timer {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bài tập trắc nghiệm 1</h1>
+    <div style="text-align:center">
+        <h4>Thời gian làm bài</h4>
+    </div>
+        <div id="timer">10:00</div>
+        <form id="quiz-form">
+            <!-- Câu hỏi trắc nghiệm -->
+            <div class="question">
+                <p>Câu 1: Các phép tính đầu tiên được con người thực hiện bằng các</p>
+                <label><input type="radio" name="q1" value="a">Sử dụng máy tính để bàn</label>
+                <label><input type="radio" name="q1" value="b">Sử dụng máy tính cầm tay</label>
+                <label><input type="radio" name="q1" value="c">Sử dụng 10 ngón tay</label>
+                <label><input type="radio" name="q1" value="d">Tất cả đều sai</label>
+            </div>
+            <div class="question">
+                <p>Câu 2: Chiếc máy tính cơ học Pascal do ai sáng tạo ra?</p>
+                <label><input type="radio" name="q2" value="a">Charles Babbage</label>
+                <label><input type="radio" name="q2" value="b">John Mauchly</label>
+                <label><input type="radio" name="q2" value="c">Blaise Pascal</label>
+                <label><input type="radio" name="q2" value="d">J. Presper Eckert</label>
+            </div>
+            <div class="question">
+                <p>Câu 3: Sau Pascal, Gottfried Leibniz đã cải tiến và thêm vào các phép tính gì để máy tính của pascal thực hiện cả bốn phép tính số học</p>
+                <label><input type="radio" name="q3" value="a">Chia và trừ</label>
+                <label><input type="radio" name="q3" value="b">Nhân và cộng</label>
+                <label><input type="radio" name="q3" value="c">Nhân và chia</label>
+                <label><input type="radio" name="q3" value="d">Nhân và trừ</label>
+            </div>
+            <div class="question">
+                <p>Câu 4: Ai được coi là cha đẻ của công nghệ máy tính?</p>
+                <label><input type="radio" name="q4" value="a">Charles Babbage</label>
+                <label><input type="radio" name="q4" value="b">Gottfried Leibniz</label>
+                <label><input type="radio" name="q4" value="c">John Mauchly</label>
+                <label><input type="radio" name="q4" value="d">Blaise Pascal</label>
+            </div>
+            <div class="question">
+                <p>Câu 5: Thời kì đầu các máy tính được thiết kế dựa trên các rơ le được gọi là gì</p>
+                <label><input type="radio" name="q5" value="a">Máy tính thông minh</label>
+                <label><input type="radio" name="q5" value="b">Máy tính hiện đại</label>
+                <label><input type="radio" name="q5" value="c">Máy tính khoa học</label>
+                <label><input type="radio" name="q5" value="d">Máy tính điện cơ</label>
+            </div>
+            <div class="question">
+                <p>Câu 6: Theo nguyên lý " Chương trình được lưu trữ" thì cấu tạo của máy tính không có?</p>
+                <label><input type="radio" name="q6" value="a">Thiết bị ra</label>
+                <label><input type="radio" name="q6" value="b">Bộ xử lý</label>
+                <label><input type="radio" name="q6" value="c">Bộ nhớ</label>
+                <label><input type="radio" name="q6" value="d">Con chuột</label>
+            </div>
+            <div class="question">
+                <p>Câu 7: Các máy tính thế hệ thứ nhất có kích thước?</p>
+                <label><input type="radio" name="q7" value="a">Nhỏ (như máy bàn)</label>
+                <label><input type="radio" name="q7" value="b">Rất nhỏ (như máy tính cầm tay)</label>
+                <label><input type="radio" name="q7" value="c">Rất lớn (thường chiếm một căn phòng)</label>
+                <label><input type="radio" name="q7" value="d">Lớn (bộ phận xử lý và tính toán như những chiếc tủ)</label>
+            </div>
+            <div class="question">
+                <p>Câu 8: Thành phần điện từ chính của máy tính thế hệ thứ mấy là mạch tích hợp</p>
+                <label><input type="radio" name="q8" value="a">Thế hệ thứ tư</label>
+                <label><input type="radio" name="q8" value="b">Thế hệ thứ năm</label>
+                <label><input type="radio" name="q8" value="c">Thế hệ thứ nhất</label>
+                <label><input type="radio" name="q8" value="d">Thế hệ thứ ba</label>
+            </div>
+            <div class="question">
+                <p>Câu 9: Mạch tích hợp siêu cỡ lớn là?</p>
+                <label><input type="radio" name="q9" value="a">Tích hợp chục triệu link kiện bán dẫn vào một mạch</label>
+                <label><input type="radio" name="q9" value="b">Bộ xử lí nguyên khối chứa hàng chục đến hàng triệu linh kiện bán dẫn</label>
+                <label><input type="radio" name="q9" value="c">Bóng bán dẫn</label>
+                <label><input type="radio" name="q9" value="d">Đáp án khác</label>
+            </div>
+            <div class="question">
+                <p>Câu 10: Máy tính điện từ có mấy thế hệ?</p>
+                <label><input type="radio" name="q10" value="a">3 thế hệ</label>
+                <label><input type="radio" name="q10" value="b">5 thế hệ</label>
+                <label><input type="radio" name="q10" value="c">4 thế hệ</label>
+                <label><input type="radio" name="q10" value="d">2 thế hệ</label>
+            </div>
+        </form>
+        <div class="buttons">
+            <button id="restart-btn" type="button" onclick="restartQuiz()">Làm lại</button>
+            <button id="exit-btn"><a href="b2.html">Làm tiếp bài mới tại đây</a></button>
+        </div>
+        <div style="text-align: center;">
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Nộp bài tập</button>
+        </div>
+        <div id="result"></div>
+    </div>
+    <style>
+        a {
+            color : white;
+            font-size: 15px;
+        }
+    </style>
+    <script>
+        const answers = {
+            q1: 'c',
+            q2: 'c',
+            q3: 'c',
+            q4: 'a',
+            q5: 'd',
+            q6: 'd',
+            q7: 'c',
+            q8: 'd',
+            q9: 'a',
+            q10: 'b'
+        };
+
+        let timer;
+        let timeLeft = 10 * 60; // 1 minute in seconds
+
+        function startTimer() {
+            timer = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    alert("Hết thời gian!");
+                    submitQuiz(); // Automatically submit quiz when time is up
+                } else {
+                    timeLeft--;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function submitQuiz() {
+            clearInterval(timer);
+            const form = document.getElementById('quiz-form');
+            const formData = new FormData(form);
+
+            for (const [question, answer] of Object.entries(answers)) {
+                const questionElement = document.querySelector(`[name="${question}"]`).closest('.question');
+                const selectedAnswer = formData.get(question);
+
+                if (selectedAnswer === answer) {
+                    questionElement.style.color = 'green';
+                } else if (selectedAnswer) {
+                    questionElement.style.color = 'red';
+                    const correctLabel = questionElement.querySelector(`input[value="${answer}"]`).closest('label');
+                    correctLabel.style.color = 'green';
+                }
+            }
+
+            document.getElementById('result').textContent = 'Bài tập đã nộp. Xem kết quả bên dưới.';
+            document.querySelector('.buttons').style.display = 'flex';
+        }
+
+        function restartQuiz() {
+            location.reload();
+        }
+
+        startTimer();
+    </script>
+</body>
+</html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bài 3 Tin 9</title>
+  <style>
+    body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(120deg, #e0f7fa 0%, #f8fffc 100%);
+  display: flex;
+  justify-content: center;
+  padding-top: 60px;
+}
+
+#app {
+  width: 100%;
+  max-width: 800px;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  margin-top: 40px;
+}
+
+
+    #app {
+      width: 100%;
+      max-width: 800px;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      margin: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #00796b;
+    }
+
+    button {
+      background: linear-gradient(to right, #26a69a, #00796b);
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      margin: 10px;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      opacity: 0.9;
+      transform: scale(1.03);
+    }
+
+    #quiz-form {
+      text-align: left;
+    }
+
+    .question {
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+
+    .question p {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      cursor: pointer;
+    }
+
+    input[type="radio"] {
+      margin-right: 8px;
+    }
+
+    #timer {
+      font-size: 18px;
+      font-weight: bold;
+      color: #d84315;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    #result {
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 20px;
+      text-align: center;
+      color: #2e7d32;
+    }
+
+    #menu {
+  text-align: center;
+}
+#menu button {
+  display: inline-block;
+  margin: 10px 20px;
+}
+
+    @media (max-width: 600px) {
+      button {
+        width: 100%;
+      }
+    }
+
+    .main-header {
+  width: 100vw;
+  background: #2259e6;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  height: 60px;
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  margin-right: 12px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.header-nav {
+  display: flex;
+  gap: 24px;
+  margin-left: auto;
+}
+
+.header-nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: opacity 0.2s;
+}
+
+.header-nav a:hover {
+  opacity: 0.8;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  margin-left: 16px;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .title {
+    font-size: 1.3rem;
+  }
+
+  .header-nav {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 700px) {
+  .header-nav {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background: #2259e6;
+    flex-direction: column;
+    width: 200px;
+    display: none;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    padding: 12px 0;
+    z-index: 101;
+  }
+
+  .header-nav.show {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+.correct-answer {
+  background: #e0f7e9;
+  color: #1b5e20;
+  border-radius: 6px;
+  font-weight: bold;
+}
+.wrong-answer {
+  background: #ffebee;
+  color: #c62828;
+  border-radius: 6px;
+  font-weight: bold;
+}
+@media print {
+  .main-header,
+  #menu,
+  #submit-btn,
+  #retry-btn,
+  #print-btn,
+  #timer,
+  #result,
+  button[onclick="backToMenu()"],
+  #print-section {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    padding-top: 0;
+  }
+
+  #app {
+    box-shadow: none;
+    margin-top: 0;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <header class="main-header">
+    <div class="header-left">
+      <span class="title">IT - Secondary</span>
+    </div>
+    <nav class="header-nav" id="headerNav">
+      <a href="https://itsecondary.vercel.app/home.html">Trang chủ</a>
+      <a href="https://itsecondary.vercel.app/khoahoc.html">Khóa học</a>
+      <a href="https://itsecondary.vercel.app/AI.html">AI</a>
+      <a href="https://itsecondary.vercel.app/diendan.html">Diễn đàn</a>
+      <a href="https://itsecondary.vercel.app/phanhoi.html">Phản hồi</a>
+      <a href="https://itsecondary.vercel.app/lienhe.html">Liên hệ</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Mở menu">
+      &#9776;
+    </button>
+  </header>
+  <div id="app">
+    <div id="menu">
+      <h2>Chọn chế độ ôn tập</h2>
+      <button onclick="startMode('practice')">Luyện tập <span>📝</span></button>
+      <button onclick="startMode('test')">Kiểm tra<span>⏰</span></button>
+      <button onclick="startMode('hardcore')">Siêu khó<span>🔥</span></button>
+    </div>
+
+     <div id="quiz" style="display: none">
+      <div id="quiz-title" style="text-align:center; font-size:1.4rem; font-weight:bold; margin-bottom:8px;"></div>
+      <div id="quiz-note" style="text-align:center; color:#d84315; margin-bottom:18px;"></div>
+      <div id="timer" class="hidden"></div>
+      <form id="quiz-form"></form>
+      <div style="text-align: center">
+        <button id="submit-btn" type="button" onclick="submitAnswers()">Nộp bài</button>
+        <button id="retry-btn" type="button" onclick="retryQuiz()" style="display:none;">Làm lại</button>
+        <button type="button" onclick="backToMenu()">Quay lại</button>
+        <div id="print-section" style="text-align: center; display: none; margin-top: 20px;">
+  <button type="button" onclick="window.print()" style="
+      background: linear-gradient(to right, #26a69a, #00796b);
+      color: white;
+      padding: 12px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s;
+  ">
+      🖨️In bài (chỉ hỗ trợ cho web)
+  </button>
+</div>
+      </div>
+      <div id="result"></div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        text: "Để tìm kiếm thông tin trên Internet em cần sử dụng những gì?",
+        choices: ["Sử dụng máy tìm kiếm và các từ tìm kiếm", "Sử dụng máy tìm kiếm", "Sử dụng phần mềm soạn thảo", "Sử dụng máy tính tốt nhất"],
+        answer: 0
+      },
+      {
+        text: "Xác định từ khóa tìm kiếm dựa vào yêu cầu gì?",
+        choices: ["giải trí", "học tập", "tìm kiếm", "số lượng người xem"],
+        answer: 2
+      },
+      {
+        text: "Sau khi tìm kiếm, để có thể sử dụng thông tin trong việc đánh giá ở bước tiếp theo ta cần làm gì?",
+        choices: ["Lưu trữ tóm tắt (nội dung tóm tắt, địa chỉ trang web) của thông tin tìm được vào một tệp.", "tìm kiếm thông tin ở 1 máy khác", "tắt máy tính cẩn thận", "kiểm tra số lượng người xem"],
+        answer: 0
+      },
+      {
+        text: "Có thể sử dụng công cụ nào để khoanh vùng phạm vi tìm kiếm với những yêu cầu cụ thể?",
+        choices: ["bàn phím", "máy tính xách tay", "chuột", "công cụ hội thoại thông minh"],
+        answer: 3
+      },
+      {
+        text: "Công cụ hội thoại thông minh là gì?",
+        choices: ["laptop", "công cụ tương tác giữa người với máy tính có ứng dụng trí tuệ nhân tạo.", "webcam", "micro"],
+        answer: 1
+      },
+      {
+        text: "Tất cả các thông tin trên mạng đều chính xác?",
+        choices: ["sai", "đúng", "còn tùy vào lượng người xem", "kiểm chứng bằng cách đọc bình luận"],
+        answer: 0
+      },
+      {
+        text: "Trang web các Sở Giáo dục và Đào tạo thường có dạng nào?",
+        choices: [".docx", ".com", ".edu.vn", ".net"],
+        answer: 2
+      },
+      {
+        text: "Thông tin cần được làm gì trước khi sử dụng?",
+        choices: ["đối chiếu, kiểm chứng", "chỉnh sửa", "gửi cho bản thân", "chia sẻ lên mạng xã hội"],
+        answer: 0
+      },
+      {
+        text: "Em có thể kiểm tra xem thông tin cần tìm có bị lỗi thời không bằng cách nào?",
+        choices: ["kiểm tra ngày đăng bài hoặc ngày cuối cùng được đề cập đến trong bài viết.", "xem lượt like", "kiểm tra số lượng người xem", "kiểm tra xem thông tin có sử dụng được không"],
+        answer: 0
+      },
+      {
+        text: "Thực hiện tìm kiếm thông tin dựa trên điều gì?",
+        choices: ["số lượng người tìm kiếm", "lựa chọn trình duyệt", "máy tính", "mục đích và yêu cầu đã xác định"],
+        answer: 3
+      }
+    ];
+
+    let currentMode = "";
+    let timerInterval;
+    let shuffledQuestions = [];
+
+    function startMode(mode) {
+      currentMode = mode;
+      document.getElementById("print-section").style.display = (mode === "practice") ? "block" : "none";
+      document.getElementById("menu").style.display = "none";
+      document.getElementById("quiz").style.display = "block";
+      document.getElementById("result").innerHTML = "";
+      document.getElementById("submit-btn").style.display = "inline-block";
+      document.getElementById("retry-btn").style.display = "none";
+
+      let title = "";
+      if (mode === "practice") title = "Chế độ Luyện tập";
+      else if (mode === "test") title = "Chế độ Kiểm tra";
+      else if (mode === "hardcore") title = "Chế độ Siêu khó";
+      document.getElementById("quiz-title").innerText = title;
+      document.getElementById("quiz-note").innerText = "Lưu ý: Bạn phải chọn hết câu trả lời mới được nộp bài";
+
+      shuffledQuestions = questions.map(q => ({ ...q, choices: [...q.choices] }));
+
+      if (mode === "test" || mode === "hardcore") {
+        shuffledQuestions = shuffleArray(shuffledQuestions);
+        startTimer(600);
+        document.getElementById("timer").classList.remove("hidden");
+      } else {
+        document.getElementById("timer").classList.add("hidden");
+        clearInterval(timerInterval);
+      }
+
+      if (mode === "hardcore") {
+        shuffledQuestions.forEach(q => q.choices = shuffleArray(q.choices));
+      }
+
+      renderQuestions(shuffledQuestions);
+    }
+
+    function renderQuestions(questions) {
+      const form = document.getElementById("quiz-form");
+      form.innerHTML = "";
+      questions.forEach((q, index) => {
+        const qDiv = document.createElement("div");
+        qDiv.className = "question";
+        qDiv.innerHTML = `<p><strong>Câu ${index + 1}:</strong> ${q.text}</p>` +
+          q.choices.map((choice, i) => `
+            <label><input type="radio" name="q${index}" value="${i}"> ${choice}</label>
+          `).join("");
+        form.appendChild(qDiv);
+      });
+    }
+
+    function submitAnswers() {
+      // Kiểm tra đã chọn hết chưa
+      const form = document.getElementById("quiz-form");
+      let allAnswered = true;
+      shuffledQuestions.forEach((q, index) => {
+        const selected = form[`q${index}`]?.value;
+        if (selected === undefined) allAnswered = false;
+      });
+      if (!allAnswered) {
+        alert("Bạn phải chọn hết câu trả lời trước khi nộp bài!");
+        return false;
+      }
+
+      clearInterval(timerInterval);
+      let score = 0;
+      shuffledQuestions.forEach((q, index) => {
+        const selected = form[`q${index}`]?.value;
+        const correctIndex = q.answer;
+        const questionDiv = form.children[index];
+        questionDiv.querySelectorAll('label').forEach(lab => {
+          lab.classList.remove('correct-answer', 'wrong-answer');
+        });
+        const labels = questionDiv.querySelectorAll('label');
+        labels[correctIndex].classList.add('correct-answer');
+        if (selected !== undefined && selected !== String(correctIndex)) {
+          labels[selected].classList.add('wrong-answer');
+        }
+        if (selected === String(correctIndex)) score++;
+      });
+
+      const total = shuffledQuestions.length;
+      document.getElementById("result").innerText = `Bạn trả lời đúng ${score}/${total} câu.`;
+      document.getElementById("submit-btn").style.display = "none";
+      document.getElementById("retry-btn").style.display = "inline-block";
+      return false; // Ngăn submit form reload trang
+    }
+
+    function backToMenu() {
+      document.getElementById("menu").style.display = "block";
+      document.getElementById("quiz").style.display = "none";
+      document.getElementById("timer").classList.add("hidden");
+      document.getElementById("submit-btn").style.display = "inline-block";
+      clearInterval(timerInterval);
+    }
+
+    function shuffleArray(arr) {
+      return arr
+        .map(value => ({ value, sort: Math.random() }))
+        .sort((a, b) => a.sort - b.sort)
+        .map(({ value }) => value);
+    }
+
+    function startTimer(seconds) {
+      const timerDisplay = document.getElementById("timer");
+      function update() {
+        const min = Math.floor(seconds / 60);
+        const sec = seconds % 60;
+        timerDisplay.innerText = `⏳ Thời gian còn lại: ${min}:${sec < 10 ? '0' : ''}${sec}`;
+        if (seconds <= 0) {
+          clearInterval(timerInterval);
+          submitAnswers();
+        }
+        seconds--;
+      }
+      update();
+      timerInterval = setInterval(update, 1000);
+    }
+
+    document.getElementById('menuToggle').onclick = function() {
+      document.getElementById('headerNav').classList.toggle('show');
+    };
+    function retryQuiz() {
+  document.getElementById("submit-btn").style.display = "inline-block";
+  document.getElementById("retry-btn").style.display = "none";
+  document.getElementById("result").innerText = "";
+  
+  if (currentMode === "test" || currentMode === "hardcore") {
+    clearInterval(timerInterval);
+    startTimer(600);
+    document.getElementById("timer").classList.remove("hidden");
+  }
+
+  shuffledQuestions = questions.map(q => ({ ...q, choices: [...q.choices] }));
+  if (currentMode === "test" || currentMode === "hardcore") {
+    shuffledQuestions = shuffleArray(shuffledQuestions);
+  }
+  if (currentMode === "hardcore") {
+    shuffledQuestions.forEach(q => q.choices = shuffleArray(q.choices));
+  }
+
+  renderQuestions(shuffledQuestions);
+}
+
+  </script>
+</body>
+</html>

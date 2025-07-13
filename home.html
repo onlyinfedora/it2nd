@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IT - Secondary</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <style> 
+    body { 
+      background: linear-gradient(-45deg, #74ebd5, #42a5f5, #87CEFA, #1e88e5);
+      background-size: 400% 400%;
+      animation: gradientShift 5s ease infinite;
+      font-family: 'Inter', sans-serif;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-link:hover {
+      transform: scale(1.1);
+      transition: transform 0.3s ease-in-out;
+      color: #FFD700;
+    }
+
+    .card {
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      background: linear-gradient(to bottom right, #e0f7fa, #f9fafb);
+    }
+
+    .logo-spin:hover {
+      animation: shake 0.5s;
+    }
+
+    @keyframes shake {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(2deg); }
+      50% { transform: rotate(-2deg); }
+      75% { transform: rotate(2deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .glass {
+      backdrop-filter: blur(10px);
+      background-color: rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .button:active::after {
+      content: "";
+      position: absolute;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      transform: scale(0);
+      animation: ripple 0.6s linear;
+      pointer-events: none;
+    }
+
+    @keyframes ripple {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    .chat-container {
+      transition: transform 0.3s ease;
+    }
+
+    .chat-container:hover {
+      transform: scale(1.02);
+    }
+
+    .chat-history {
+      overflow-y: auto;
+      max-height: 300px;
+    }
+
+    .message.bot::before {
+      content: '🤖';
+      margin-right: 8px;
+      font-size: 16px;
+    }
+
+    /* Modal styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.5);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-content {
+      background-color: rgba(255, 255, 255, 0.9);
+      margin: 5% auto;
+      padding: 20px;
+      border-radius: 16px;
+      width: 80%;
+      max-width: 800px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      position: relative;
+      backdrop-filter: blur(10px);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #333;
+    }
+
+    .modal-close:hover {
+      color: #ff0000;
+    }
+  </style>
+</head>
+<body class="relative text-gray-800">
+
+<header class="bg-blue-700 text-white px-6 py-4 flex justify-between items-center shadow-lg">
+  <div class="flex items-center space-x-4">
+    <a href="#" id="logo">
+      <img src="ITS.png" alt="logo" class="w-12 h-auto logo-spin">
+    </a>
+    <h1 class="text-3xl font-bold">IT - Secondary</h1>
+  </div>
+  <nav class="hidden md:flex space-x-6 text-lg">
+    <a href="home.html" class="nav-link">Trang chủ</a>
+    <a href="khoahoc.html" class="nav-link">Khóa học</a>
+    <a href="AI.html" class="nav-link">AI</a>
+    <a href="diendan.html" class="nav-link">Diễn đàn</a>
+    <a href="phanhoi.html" class="nav-link">Phản hồi</a>
+    <a href="lienhe.html" class="nav-link">Liên hệ</a>
+  </nav>
+</header>
+
+<div class="flex flex-col md:flex-row p-4">
+  <aside class="w-full md:w-1/4 bg-white/90 p-4 rounded-xl shadow-lg glass">
+    <ul class="space-y-4 text-gray-900 font-semibold">
+      <li><a href="#" class="flex items-center gap-2 hover:text-blue-500"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+      <li><a href="khoahoc.html" class="flex items-center gap-2 hover:text-blue-500"><i class="fas fa-book"></i> Khóa học</a></li>
+      <li><a href="diendan.html" class="flex items-center gap-2 hover:text-blue-500"><i class="fas fa-calendar-alt"></i> Diễn đàn</a></li>
+      <li><a href="bt.html" class="flex items-center gap-2 hover:text-blue-500"><i class="fas fa-flask"></i> Bài tập bổ trợ</a></li>
+      <li><a href="thuchanh.html" class="flex items-center gap-2 hover:text-blue-500"><i class="fas fa-flask"></i> Thực hành</a></li>
+      <li><a href="name_player.html" class="flex items-center gap-2 hover:text-blue-500"><i class="fas fa-gamepad"></i> Trò chơi</a></li>
+      <li><a href="ranking.html" class="flex items-center gap-2 hover:text-blue-500"><i class="fas fa-trophy"></i> Bảng xếp hạng</a></li>
+      <li><a href="testkt.html" class="flex items-center gap-2 hover:text-blue-500"><i class="fas fa-book"></i> Test kiến thức</a></li>
+      <li><a href="AI.html" class="flex items-center gap-2 hover:text-blue-500"><i class="fas fa-comments"></i> Chatbot</a></li>
+      <li><a href="tailieu.html" class="flex items-center gap-2 hover:text-blue-500"><i class="fas fa-file-alt"></i> Tài Liệu</a></li>
+      <li><a href="#" onclick="logout()" class="flex items-center gap-2 hover:text-red-500"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a></li>
+      <script>
+        function logout() {
+          localStorage.removeItem("isLoggedIn");
+          localStorage.removeItem("loggedInUser");
+          window.location.href = "login.html"; 
+        }
+      </script>
+    </ul>
+  </aside>
+
+  <main class="w-full md:w-3/4 p-4 space-y-6">
+    <section class="glass p-6 rounded-xl shadow-xl" data-aos="fade-up">
+      <h1 id="typing-title" class="text-4xl font-bold text-blue-800"></h1>
+      <a href="khoahoc.html" class="mt-4 inline-block bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded shadow-lg transition">Bắt đầu ngay</a>
+    </section>
+
+    <section class="glass p-6 rounded-xl shadow-xl" data-aos="zoom-in">
+      <h2 id="intro-tab" class="text-2xl font-bold mb-2 text-blue-800 cursor-pointer hover:text-blue-600">Giới thiệu IT - Secondary</h2>
+      <p>Nền tảng học tập trực tuyến cho học sinh THCS với tài liệu, bài giảng và hướng dẫn từng môn. Giúp học sinh nắm chắc kiến thức và yêu thích việc học.</p>
+      <div class="mt-4">
+        <input type="text" id="search-input" placeholder="Tìm kiếm khóa học, bài tập..." class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white/80">
+        <div id="search-results" class="mt-2 bg-white/90 border rounded shadow p-2 hidden glass"></div>
+      </div>
+    </section>
+
+    <!-- Modal for full introduction -->
+    <div id="intro-modal" class="modal">
+      <div class="modal-content glass">
+        <span class="modal-close">&times;</span>
+        <h2 class="text-3xl font-bold text-blue-800 mb-4">Giới thiệu IT - Secondary</h2>
+        <p class="text-gray-700 mb-4">
+          <strong>IT - Secondary</strong> là nền tảng học tập trực tuyến dành riêng cho học sinh THCS, mang đến môi trường học hiện đại, tương tác và hiệu quả. Với sứ mệnh <em>“Kết nối tri thức, mở lối tương lai”</em>, nền tảng hướng đến việc hỗ trợ học sinh học tốt hơn mỗi ngày qua các tính năng nổi bật:
+        </p>
+        <ul class="list-disc list-inside text-gray-700 mb-4">
+          <li><strong>Tài liệu chuẩn chương trình:</strong> Bài giảng, tài liệu và bài tập bám sát nội dung THCS, từ cơ bản đến nâng cao.</li>
+          <li><strong>Khóa học sinh động:</strong> Học qua video, hình ảnh minh họa và bài tập tương tác, tạo cảm hứng học tập tự nhiên.</li>
+          <li><strong>Trợ lý học tập thông minh:</strong> AI và chatbot hỗ trợ giải đáp tức thời, đồng hành cùng học sinh mọi lúc.</li>
+          <li><strong>Cộng đồng học tập năng động:</strong> Diễn đàn kết nối học sinh cùng chia sẻ, học hỏi và tiến bộ.</li>
+          <li><strong>Học mà chơi:</strong> Bảng xếp hạng, trò chơi và bài kiểm tra giúp học sinh vừa học vừa giải trí hiệu quả.</li>
+        </ul>
+        <p class="text-gray-700">
+          <strong>IT - Secondary</strong> không chỉ cung cấp kiến thức, mà còn truyền cảm hứng, đồng hành cùng học sinh trên hành trình khám phá và phát triển bản thân trong thời đại số.
+        </p>
+        <a href="khoahoc.html" class="mt-4 inline-block bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded shadow-lg transition">Khám phá các khóa học</a>
+      </div>
+    </div>
+
+    <section class="bg-blue-700 text-white py-10" data-aos="fade-up" style="border-radius: 16px;">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8 text-center px-4">
+        <div>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6c-2.5-1.5-5.5-2-9-1v13c3.5-1 6.5-.5 9 1 2.5-1.5 5.5-2 9-1V5c-3.5-1-6.5-.5-9 1z"/>
+          </svg>
+          <h3 class="text-xl font-semibold">
+            <span class="counter" data-target="10">0</span>+ khóa học
+          </h3>
+        </div>
+        <div>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0v6m0-6l-9-5m9 5l9-5" />
+          </svg>
+          <h3 class="text-xl font-semibold">
+            Hơn <span class="counter" data-target="192">0</span> người dùng
+          </h3>
+        </div>
+        <div>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mx-auto mb-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3C6.48 3 2 6.94 2 11.5c0 2.18 1.06 4.15 2.82 5.63L4 21l4.26-1.34C9.25 20.25 10.6 20.5 12 20.5c5.52 0 10-3.94 10-9S17.52 3 12 3zm-1 13l-4-4 1.41-1.41L11 13.17l5.59-5.59L18 9l-7 7z"/>
+          </svg>
+          <h3 class="text-xl font-semibold">
+            <span class="counter" data-target="100">0</span>% TBM đạt 9+
+          </h3>
+        </div>
+      </div>
+    </section>
+  
+    <section class="glass p-6 rounded-xl shadow-xl" data-aos="fade-up">
+      <h2 class="text-2xl font-bold text-center text-blue-800 mb-6">Người dùng tiêu biểu</h2>
+      <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide bg-white/80 rounded-xl shadow p-4 text-center">
+            <img src="hv1.jpg" class="w-full h-40 object-contain rounded-md mb-3" alt="Phan Trần Bảo Ngọc">
+            <h3 class="text-lg font-semibold">Phan Trần Bảo Ngọc</h3>
+            <p class="text-sm text-gray-600">Đạt 9.9 TBM KHTN khối 8</p>
+          </div>
+          <div class="swiper-slide bg-white/80 rounded-xl shadow p-4 text-center">
+            <img src="hv2.jpg" class="w-full h-40 object-contain rounded-md mb-3" alt="Nguyễn Phan Thanh Thư">
+            <h3 class="text-lg font-semibold">Nguyễn Phan Thanh Thư</h3>
+            <p class="text-sm text-gray-600">Đạt 9.9 TBM KHTN khối 8</p>
+          </div>
+          <div class="swiper-slide bg-white/80 rounded-xl shadow p-4 text-center">
+            <img src="hv3.jpg" class="w-full h-40 object-contain rounded-md mb-3" alt="Huỳnh Gia Khang">
+            <h3 class="text-lg font-semibold">Huỳnh Gia Khang</h3>
+            <p class="text-sm text-gray-600">Đạt 10 TBM Tin khối 8</p>
+          </div>
+          <div class="swiper-slide bg-white/80 rounded-xl shadow p-4 text-center">
+            <img src="hv4.jpg" class="w-full h-40 object-contain rounded-md mb-3" alt="Phạm Khánh Ngân">
+            <h3 class="text-lg font-semibold">Phạm Khánh Ngân</h3>
+            <p class="text-sm text-gray-600">Đạt 9.6 TBM Tin khối 8</p>
+          </div>
+          <div class="swiper-slide bg-white/80 rounded-xl shadow p-4 text-center">
+            <img src="hv5.jpg" class="w-full h-40 object-contain rounded-md mb-3" alt="Phạm Ngọc Thiên Kim">
+            <h3 class="text-lg font-semibold">Phạm Ngọc Thiên Kim</h3>
+            <p class="text-sm text-gray-600">Đạt 9.9 và 9.8 TBM lần lượt môn KHTN và môn Tin khối 8</p>
+          </div>
+          <div class="swiper-slide bg-white/80 rounded-xl shadow p-4 text-center">
+            <img src="hv6.jpg" class="w-full h-40 object-contain rounded-md mb-3" alt="Phan Bùi Anh Thy">
+            <h3 class="text-lg font-semibold">Phan Bùi Anh Thy</h3>
+            <p class="text-sm text-gray-600">Đạt 10 TBM Sử Địa và KHTN khối 8</p>
+          </div>
+          <div class="swiper-slide bg-white/80 rounded-xl shadow p-4 text-center">
+            <img src="hv7.jpg" class="w-full h-40 object-contain rounded-md mb-3" alt="Nguyễn Thắng Duy">
+            <h3 class="text-lg font-semibold">Nguyễn Thắng Duy</h3>
+            <p class="text-sm text-gray-600">Đạt 9.9 môn KHTN và Sử Địa, đạt 9.8 môn Tin khối 8</p>
+          </div>
+          <div class="swiper-slide bg-white/80 rounded-xl shadow p-4 text-center">
+            <img src="hv8.jpg" class="w-full h-40 object-contain rounded-md mb-3" alt="Nguyễn Đặng Hưng">
+            <h3 class="text-lg font-semibold">Nguyễn Đặng Hưng</h3>
+            <p class="text-sm text-gray-600">Đạt 10 TBM KHTN khối 8</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass p-6 rounded-xl shadow-xl" data-aos="fade-up">
+      <h2 class="text-2xl font-bold text-center text-blue-800 mb-6">Thành tích của sản phẩm</h2>
+      <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide bg-white/80 rounded-xl shadow p-4 text-center">
+            <img src="fb.jpg" class="w-full h-40 object-contain rounded-md mb-3" alt="chplay">
+            <h3 class="text-lg font-semibold">Lượt tương tác cao</h3>
+            <p class="text-sm text-gray-600">Có hơn 150000 lượt truy cập web hàng tuần</p>
+          </div>
+          <div class="swiper-slide bg-white/80 rounded-xl shadow p-4 text-center">
+            <img src="chplay.jpg" class="w-full h-40 object-contain rounded-md mb-3" alt="chplay">
+            <h3 class="text-lg font-semibold">Phân bố rộng rãi</h3>
+            <p class="text-sm text-gray-600">Có hơn 40 lượt tải trên CHPlay</p>
+          </div>
+          <div class="swiper-slide bg-white/80 rounded-xl shadow p-4 text-center">
+            <img src="phanhoi.jpg" class="w-full h-40 object-contain rounded-md mb-3" alt="Feedback">
+            <h3 class="text-lg font-semibold">Rất nhiều Feedback</h3>
+            <p class="text-sm text-gray-600">Có đến hơn 100 lượt Feedback về trang web</p>
+          </div>
+          <div class="swiper-slide bg-white/80 rounded-xl shadow p-4 text-center">
+            <img src="giaitp.jpg" class="w-full h-40 object-contain rounded-md mb-3" alt="giaitp">
+            <h3 class="text-lg font-semibold">Đạt giải cuộc thi cấp Thành phố</h3>
+            <p class="text-sm text-gray-600">Đạt giải Khuyến Khích cuộc thi STTTNNĐ cấp Tp</p>
+          </div>
+          <div class="swiper-slide bg-white/80 rounded-xl shadow p-4 text-center">
+            <img src="giaitinh.jpg" class="w-full h-40 object-contain rounded-md mb-3" alt="giaitinh">
+            <h3 class="text-lg font-semibold">Đạt giải cấp Tỉnh</h3>
+            <p class="text-sm text-gray-600">Đạt giải Nhì cuộc thi Tin học trẻ cấp tỉnh</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6" data-aos="fade-up" data-aos-delay="400">
+      <div class="card glass p-6 rounded text-center shadow"><h3 class="text-xl font-bold text-blue-600 mb-2">Bài học tương tác</h3></div>
+      <div class="card glass p-6 rounded text-center shadow"><h3 class="text-xl font-bold text-blue-600 mb-2">Dự án thực tế</h3></div>
+      <div class="card glass p-6 rounded text-center shadow"><h3 class="text-xl font-bold text-blue-600 mb-2">Hỗ trợ cộng đồng</h3></div>
+    </section>
+  </main>
+</div>
+
+<div class="relative w-full overflow-hidden h-20 mt-10">
+  <svg viewBox="0 0 500 150" preserveAspectRatio="none" class="w-full h-full">
+    <path d="M0.00,49.98 C150.00,150.00 350.00,-50.00 500.00,49.98 L500.00,150.00 L0.00,150.00 Z" style="stroke: none; fill: rgba(255,255,255,0.4);"></path>
+  </svg>
+</div>
+
+<img src="ITS.png" alt="Chatbot Logo" class="chat-logo fixed bottom-20 right-5 w-12 h-12 cursor-pointer z-50 border-2 border-blue-500 rounded-full" id="chat-logo" />
+
+<div class="chat-container fixed bottom-0 right-0 w-96 h-[450px] bg-white/90 rounded-lg shadow-xl flex-col hidden z-50 glass" id="chat-container">
+  <div class="chat-header bg-blue-600 text-white text-center py-2 font-bold relative rounded-t-lg">
+    Trợ lý ảo AI 🚀
+    <button class="absolute top-1 right-2 bg-red-500 hover:bg-red-600 px-2 py-1 rounded text-sm" id="close-btn">✕</button>
+  </div>
+  <div class="chat-history p-3 overflow-y-auto flex-1 flex flex-col gap-2" id="chat-history"></div>
+  <div class="chat-input-container p-2 flex border-t">
+    <input type="text" id="user-input" placeholder="Hỏi tôi bất cứ điều gì..." class="flex-1 border rounded px-2 py-1 mr-2 bg-white/80 focus:outline-none focus:ring-2 focus:ring-blue-400"/>
+    <button id="send-btn" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded">Gửi</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  const swiper = new Swiper(".mySwiper", {
+    slidesPerView: 1,
+    spaceBetween: 20,
+    loop: true,
+    autoplay: {
+      delay: 2500,
+      disableOnInteraction: false,
+    },
+    breakpoints: {
+      640: { slidesPerView: 2 },
+      1024: { slidesPerView: 3 },
+    },
+  });
+
+  const titleText = "IT - Secondary: Kết nối tri thức, mở lối tương lai!";
+  let i = 0;
+  const typing = () => {
+    if (i < titleText.length) {
+      document.getElementById("typing-title").textContent += titleText.charAt(i);
+      i++;
+      setTimeout(typing, 70);
+    }
+  };
+  typing();
+
+  const counters = document.querySelectorAll('.counter');
+  let counted = false;
+
+  const runCounters = () => {
+    if (counted) return;
+    counted = true;
+    counters.forEach(counter => {
+      const target = +counter.getAttribute('data-target');
+      let count = 0;
+      const duration = 10000;
+      const steps = 70;
+      const increment = target / steps;
+      const interval = duration / steps;
+
+      const updateCount = () => {
+        count += increment;
+        if (count < target) {
+          counter.innerText = Math.floor(count);
+          setTimeout(updateCount, interval);
+        } else {
+          counter.innerText = target;
+        }
+      };
+      updateCount();
+    });
+  };
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) runCounters();
+    });
+  }, { threshold: 0.5 });
+
+  const statSection = document.querySelector('.bg-blue-700');
+  if (statSection) observer.observe(statSection);
+
+  document.getElementById("search-input").addEventListener("input", function () {
+    const query = this.value.toLowerCase();
+    const searchResults = document.getElementById("search-results");
+    const pages = {
+      "khóa học": "khoahoc.html",
+      "bài tập": "bt.html",
+      "liên hệ": "updating.html",
+      "phản hồi": "phanhoi.html",
+      "diễn đàn": "diendan.html",
+      "chatbot": "AI.html",
+      "tài liệu": "tailieu.html",
+    };
+    searchResults.innerHTML = "";
+    if (query) {
+      for (const key in pages) {
+        if (key.includes(query)) {
+          const item = document.createElement("div");
+          item.classList.add("hover:bg-blue-100", "p-1", "rounded");
+          item.innerHTML = `<a href="${pages[key]}" class="text-blue-600 hover:underline">${key}</a>`;
+          searchResults.appendChild(item);
+        }
+      }
+      searchResults.classList.remove("hidden");
+    } else {
+      searchResults.classList.add("hidden");
+    }
+  });
+
+  const chatLogo = document.getElementById('chat-logo');
+  const chatContainer = document.getElementById('chat-container');
+  const closeBtn = document.getElementById('close-btn');
+  const sendBtn = document.getElementById('send-btn');
+  const userInput = document.getElementById('user-input');
+  const chatHistory = document.getElementById('chat-history');
+
+  chatLogo.addEventListener('click', () => {
+    chatContainer.classList.remove('hidden');
+    chatLogo.classList.add('hidden');
+  });
+
+  closeBtn.addEventListener('click', () => {
+    chatContainer.classList.add('hidden');
+    chatLogo.classList.remove('hidden');
+  });
+
+  sendBtn.addEventListener('click', sendMessage);
+  userInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') sendMessage();
+  });
+
+  // Modal functionality
+  const introTab = document.getElementById('intro-tab');
+  const introModal = document.getElementById('intro-modal');
+  const modalClose = document.querySelector('.modal-close');
+
+  introTab.addEventListener('click', () => {
+    introModal.style.display = 'block';
+  });
+
+  modalClose.addEventListener('click', () => {
+    introModal.style.display = 'none';
+  });
+
+  window.addEventListener('click', (event) => {
+    if (event.target === introModal) {
+      introModal.style.display = 'none';
+    }
+  });
+
+  async function sendMessage() {
+    const message = userInput.value.trim();
+    if (!message) return;
+    addMessage('user', message);
+    userInput.value = '';
+    const loading = document.createElement('div');
+    loading.className = 'message bot italic text-gray-400';
+    loading.textContent = 'Chatbot đang suy nghĩ... 🤔';
+    chatHistory.appendChild(loading);
+    chatHistory.scrollTop = chatHistory.scrollHeight;
+
+    const predefinedQA = {
+      "Trang web này là gì?": "Đây là trang web IT-Secondary, nơi cung cấp khóa học và tài liệu học tập cho học sinh THCS. Tôi là Chatbot của IT-Secondary, sẵn sàng giúp bạn khám phá!",
+      "Trang web này là gì": "Đây là trang web IT-Secondary, nơi cung cấp khóa học và tài liệu học tập cho học sinh THCS. Tôi là Chatbot của IT-Secondary, chào bạn!",
+      "trang web này là gì": "Đây là trang web IT-Secondary, nơi cung cấp khóa học và tài liệu học tập cho học sinh THCS. Chatbot của IT-Secondary đây, có gì thú vị không?",
+      "trang wed này là gì": "Đây là trang web IT-Secondary, nơi cung cấp khóa học và tài liệu học tập cho học sinh THCS. Chatbot của IT-Secondary đây, sẵn sàng hỗ trợ bạn!",
+      "Bạn là ai?": "Tôi là Chatbot của IT-Secondary, được thiết kế để giúp bạn tìm kiếm thông tin và hỗ trợ trong việc học tập.",
+      "Bạn là ai": "Tôi là Chatbot của IT-Secondary, được thiết kế để giúp bạn tìm kiếm thông tin và hỗ trợ trong việc học tập.",
+      "bạn là ai": "Tôi là Chatbot của IT-Secondary, được thiết kế để giúp bạn tìm kiếm thông tin và hỗ trợ trong việc học tập.",
+      "bạn là ai?": "Tôi là Chatbot của IT-Secondary, được thiết kế để giúp bạn tìm kiếm thông tin và hỗ trợ trong việc học tập.",
+      "Tôi có thể hỏi gì?": "Bạn có thể hỏi bất kỳ điều gì liên quan đến khóa học, tài liệu học tập, hoặc các thông tin khác trên trang web IT-Secondary. Tôi sẽ cố gắng trả lời nhanh nhất có thể!",
+      "Tôi có thể hỏi gì": "Bạn có thể hỏi bất kỳ điều gì liên quan đến khóa học, tài liệu học tập, hoặc các thông tin khác trên trang web IT-Secondary. Tôi sẽ cố gắng trả lời nhanh nhất có thể!",
+      "tôi có thể hỏi gì": "Bạn có thể hỏi bất kỳ điều gì liên quan đến khóa học, tài liệu học tập, hoặc các thông tin khác trên trang web IT-Secondary. Tôi sẽ cố gắng trả lời nhanh nhất có thể!",
+      "tôi có thể hỏi gì?": "Bạn có thể hỏi bất kỳ điều gì liên quan đến khóa học, tài liệu học tập, hoặc các thông tin khác trên trang web IT-Secondary. Tôi sẽ cố gắng trả lời nhanh nhất có thể!",
+      "giới thiệu bản thân của bạn": "Chào bạn! Mình là trợ lý ảo của website IT Secondary, được tạo ra để hỗ trợ bạn trong quá trình học tập Tin học.Mình có thể giúp bạn tìm bài học, giải thích kiến thức, hỗ trợ làm bài tập, hoặc trả lời các câu hỏi liên quan đến kiến thức THCS và nhiều chủ đề khác.Nếu bạn cần hỗ trợ gì, cứ hỏi mình nhé!",
+      "Giới thiệu bản thân của bạn": "Chào bạn! Mình là trợ lý ảo của website IT Secondary, được tạo ra để hỗ trợ bạn trong quá trình học tập Tin học.Mình có thể giúp bạn tìm bài học, giải thích kiến thức, hỗ trợ làm bài tập, hoặc trả lời các câu hỏi liên quan đến kiến thức THCS và nhiều chủ đề khác.Nếu bạn cần hỗ trợ gì, cứ hỏi mình nhé!",
+      "hi": "Chào bạn! Mình có thể hỗ trợ bạn được gì?",
+      "Hi": "Chào bạn! Mình có thể hỗ trợ bạn được gì?",
+      "hello": "Chào bạn! Mình có thể hỗ trợ bạn được gì?",
+      "Hello": "Chào bạn! Mình có thể hỗ trợ bạn được gì?",
+      "chào": "Chào bạn! Mình có thể hỗ trợ bạn được gì?",
+      "Chào": "Chào bạn! Mình có thể hỗ trợ bạn được gì?",
+    };
+    if (predefinedQA[message.toLowerCase()]) {
+      loading.remove();
+      addMessage('bot', predefinedQA[message.toLowerCase()]);
+      return;
+    }
+
+    try {
+      const response = await fetch("https://chatgpt-best-price.p.rapidapi.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-rapidapi-key": "e8466eeaebmsh553904bec51db74p184df9jsn50ecced8225a",
+          "x-rapidapi-host": "chatgpt-best-price.p.rapidapi.com"
+        },
+        body: JSON.stringify({
+          model: "gpt-4o-mini",
+          messages: [{ role: "user", content: message }]
+        })
+      });
+      const result = await response.json();
+      loading.remove();
+      addMessage('bot', result.choices[0].message.content);
+    } catch (err) {
+      loading.remove();
+      addMessage('bot', 'Ồ, có vẻ tôi gặp chút trục trặc! Hãy thử lại nhé! 😅');
+    }
+  }
+
+  function addMessage(sender, text) {
+    const msg = document.createElement('div');
+    msg.className = `message ${sender} px-3 py-2 rounded ${sender === 'user' ? 'bg-blue-100 self-end' : 'bg-gray-200 self-start'}`;
+    msg.textContent = text;
+    msg.style.animation = 'fadeIn 0.3s ease';
+    chatHistory.appendChild(msg);
+    chatHistory.scrollTop = chatHistory.scrollHeight;
+  }
+
+  AOS.init();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.7.2/dist/vanilla-tilt.min.js"></script>
+<script>
+  VanillaTilt.init(document.querySelectorAll(".card"), {
+    max: 15,
+    speed: 400,
+    glare: true,
+    "max-glare": 0.2
+  });
+</script>
+</body>
+</html>

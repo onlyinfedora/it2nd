@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập trắc nghiệm 2</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        .question p {
+            font-size: 18px;
+            color: #444;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        button {
+            padding: 10px;
+            font-size: 16px;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        #submit-btn {
+            background-color: #007bff;
+            width: 100%;
+            font-size: 20px;
+            padding: 15px;
+        }
+
+        #submit-btn:hover {
+            background-color: #0056b3;
+        }
+
+        #restart-btn {
+            background-color: #28a745;
+            width: 48%;
+            font-size: 16px;
+        }
+
+        #restart-btn:hover {
+            background-color: #218838;
+        }
+
+        #exit-btn {
+            background-color: #dc3545;
+            width: 48%;
+            font-size: 16px;
+        }
+
+        #exit-btn:hover {
+            background-color: #c82333;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .correct {
+            color: green;
+        }
+
+        .incorrect {
+            color: red;
+        }
+
+        #timer {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bài tập trắc nghiệm 2</h1>
+    <div style="text-align:center">
+        <h4>Thời gian làm bài</h4>
+    </div>
+        <div id="timer">10:00</div>
+        <form id="quiz-form">
+            <!-- Câu hỏi trắc nghiệm -->
+            <div class="question">
+                <p>Câu 1: Trong dự án Sổ lưu niệm, bạn An đóng vai trò trưởng nhóm. Em hãy chọn ba công việc thể hiện chức năng điều hành nhóm của bạn An trong những công việc sau đây:</p>
+                <br>
+                <p>
+                    a. Mô tả nội dung sổ lưu niệm bằng phần mềm sơ đồ tư duy. <br>
+                    b. Quản lí công việc của cả nhóm, theo dõi thời gian thực hiện. <br> 
+                    c. Định dạng và sắp xếp các đoạn văn bản trong sổ lưu niệm. <br>
+                    d. Phân công nhiệm vụ và kết nối các hoạt động của các thành viên. <br> 
+                    e. Thiết kế bài giới thiệu sản phẩm bằng phần mềm trình chiếu. <br>
+                    f. Thay mặt cả nhóm, trao đổi thông tin với cô giáo và các nhóm khác. <br>
+                </p>
+                <label><input type="radio" name="q1" value="a">b;a;f</label>
+                <label><input type="radio" name="q1" value="b">b;d;e</label>
+                <label><input type="radio" name="q1" value="c">b;d;f</label>
+                <label><input type="radio" name="q1" value="d">a;b;f</label>
+            </div>
+            <div class="question">
+                <p>Câu 2: Phần mềm nào sau đây <b><u>không</u></b> phải là 1 hệ điều hành</p>
+                <label><input type="radio" name="q2" value="a">Windows 7</label>
+                <label><input type="radio" name="q2" value="b">Windows 10</label>
+                <label><input type="radio" name="q2" value="c">Windows Explorer</label>
+                <label><input type="radio" name="q2" value="d">Windows Phone</label>
+            </div>
+            <div class="question">
+                <p>Câu 3: Chức năng nào sau đây <b><u>không</u></b> phải của hệ điều hành?</p>
+                <label><input type="radio" name="q3" value="a">Quản lí tệp dữ liệu trên đĩa</label>
+                <label><input type="radio" name="q3" value="b">Tạo và chỉnh sửa nội dung một tệp hình ảnh</label>
+                <label><input type="radio" name="q3" value="c">Điều khiển các thiết bị vào ra</label>
+                <label><input type="radio" name="q3" value="d">Quản lí giao diện giữa người sử dụng và máy tính</label>
+            </div>
+            <div class="question">
+                <p>Câu 4: Em hãy ghép mỗi loại tệp ở cột bên trái với 1 phần mở rộng tệp phù hợp ở cột bên phải</p>
+                <img src="h1-b2.png" />
+                <label><input type="radio" name="q4" value="a">1-e; 2-c; 3-a; 4-b; 5-f; 6-d</label>
+                <label><input type="radio" name="q4" value="b">1-f; 2-d; 3-a; 4-b; 5-e; 6-c</label>
+                <label><input type="radio" name="q4" value="c">1-f; 2-b; 3-a; 4-c; 5-e; 6-d</label>
+                <label><input type="radio" name="q4" value="d">1-f; 2-c; 3-a; 4-b; 5-e; 6-d</label>
+            </div>
+            <div class="question">
+                <p>Câu 5: Em hãy chỉ ra các phần mềm ứng dụng trong các phương án sau:</p>
+                <br>
+                <p>
+                    a. Linux <br>
+                    b. Gmail <br>
+                    c. UnikeyNT <br>
+                    d. Windows 8 <br>
+                    e. Zalo <br>
+                    f Windows Media Player <br>
+                </p>
+                <label><input type="radio" name="q5" value="a">b;c;d;f</label>
+                <label><input type="radio" name="q5" value="b">b;c;e;f</label>
+                <label><input type="radio" name="q5" value="c">a;c;e;f</label>
+                <label><input type="radio" name="q5" value="d">a;b;f</label>
+            </div>
+            <div class="question">
+                <p>Câu 6: Android là phần mềm được cài đặt</p>
+                <label><input type="radio" name="q6" value="a">Laptop</label>
+                <label><input type="radio" name="q6" value="b">PC</label>
+                <label><input type="radio" name="q6" value="c">Laptop và PC</label>
+                <label><input type="radio" name="q6" value="d">Máy tính bảng và điện thoại thông minh</label>
+            </div>
+            <div class="question">
+                <p>Câu 7: Em hãy chỉ ra các loại tệp sử dụng được với Windows Media Player</p>
+                <br>
+                <p>
+                    a) .mp3 <br>
+                    b) .jpg <br>
+                    c) .avi <br>
+                    d) .mp4 <br>
+                    e) .txt <br>
+                </p>
+                <label><input type="radio" name="q7" value="a">a;c</label>
+                <label><input type="radio" name="q7" value="b">a;c;e</label>
+                <label><input type="radio" name="q7" value="c">a;c;b</label>
+                <label><input type="radio" name="q7" value="d">a;c;d</label>
+            </div>
+            <div class="question">
+                <p>Câu 8: Phần mềm nào được cài đặt đầu tiên</p>
+                <label><input type="radio" name="q8" value="a">Hệ điều hành</label>
+                <label><input type="radio" name="q8" value="b">Phần mềm ứng dụng</label>
+                <label><input type="radio" name="q8" value="c">Windows Explorer</label>
+                <label><input type="radio" name="q8" value="d">UnikeyNT</label>
+            </div>
+            <div class="question">
+                <p>Câu 9: Phần mềm nào bắt buộc phải cài đặt trên máy tính?</p>
+                <label><input type="radio" name="q9" value="a">UnikeyNT</label>
+                <label><input type="radio" name="q9" value="b">Zalo</label>
+                <label><input type="radio" name="q9" value="c">Facebook</label>
+                <label><input type="radio" name="q9" value="d">Cả 3 phần mềm trên không bắt buộc phải cài đặt trên máy tính</label>
+            </div>
+            <div class="question">
+                <p>Câu 10: Phần mềm nào bắt buộc phải cài đặt trên máy tính</p>
+                <label><input type="radio" name="q10" value="a">Hệ điều hành</label>
+                <label><input type="radio" name="q10" value="b">Phần mềm ứng dụng</label>
+                <label><input type="radio" name="q10" value="c">Windows Explorer</label>
+                <label><input type="radio" name="q10" value="d">UnikeyNT</label>
+            </div>
+            <div class="question">
+                <p>Câu 11: Phát biểu này sau đây sai:</p>
+                <label><input type="radio" name="q11" value="a">Người sử dụng xử lí những yêu cầu cụ thể bằng phần mềm ứng dụng.</label>
+                <label><input type="radio" name="q11" value="b">Đề phần mềm ứng dụng chạy được trên máy tính phải có hệ điều hành.</label>
+                <label><input type="radio" name="q11" value="c">Để máy tính hoạt động được phải có phần mềm ứng dụng.</label>
+                <label><input type="radio" name="q11" value="d">Để máy tính hoạt động được phải có hệ điều hành.</label>
+            </div>
+            <div class="question">
+                <p>Câu 12: Khi tải phần mềm Scratch về máy tiến hành cài đặt thì máy báo lỗi lí do là:</p>
+                <label><input type="radio" name="q12" value="a">Do hệ điều hành không hỗ trợ chạy phần mềm Scratch</label>
+                <label><input type="radio" name="q12" value="b">Hệ điều hành không hỗ trợ phiên bản Scratch</label>
+                <label><input type="radio" name="q12" value="c">Scratch em đã tải không hỗ trợ phiên bản hệ điều hành</label>
+                <label><input type="radio" name="q12" value="d">Scartch là hệ điều hành</label>
+            </div>
+            <div class="question">
+                <p>Câu 13: Phần mềm nào sau đây không phải là 1 hệ điều hành?</p>
+                <label><input type="radio" name="q13" value="a">Linux</label>
+                <label><input type="radio" name="q13" value="b">Windows</label>
+                <label><input type="radio" name="q13" value="c">MS DOS</label>
+                <label><input type="radio" name="q13" value="d">Capcut</label>
+            </div>
+            <div class="question">
+                <p>Câu 14: Phần mềm giúp con người thực hiện một công việc cụ thể và thể hiện được lợi ích của máy tính</p>
+                <label><input type="radio" name="q14" value="a">Phần mềm ứng dụng</label>
+                <label><input type="radio" name="q14" value="b">Windows</label>
+                <label><input type="radio" name="q14" value="c">Linux</label>
+                <label><input type="radio" name="q14" value="d">Phần mềm hệ thống</label>
+            </div>
+            <div class="question">
+                <p>Câu 15: iOS là phần mềm được cài đặt trên các thiết bị như laptop; điện thoại; ipad của hãng?</p>
+                <label><input type="radio" name="q15" value="a">Microsoft</label>
+                <label><input type="radio" name="q15" value="b">Apple</label>
+                <label><input type="radio" name="q15" value="c">Dell</label>
+                <label><input type="radio" name="q15" value="d">Acer</label>
+            </div>
+        </form>
+        <div class="buttons">
+            <button id="restart-btn" type="button" onclick="restartQuiz()">Làm lại</button>
+            <button id="exit-btn"><a href="b3.html">Làm tiếp bài mới tại đây</a></button>
+        </div>
+        <div style="text-align: center;">
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Nộp bài tập</button>
+        </div>
+        <div id="result"></div>
+    </div>
+    <style>
+        a {
+            color : white;
+            font-size: 15px;
+        }
+    </style>
+    <script>
+        const answers = {
+            q1: 'c',
+            q2: 'c',
+            q3: 'b',
+            q4: 'd',
+            q5: 'b',
+            q6: 'd',
+            q7: 'd',
+            q8: 'a',
+            q9: 'd',
+            q10:'a',
+            q11:'c',
+            q12:'b',
+            q13:'d',
+            q14:'a',
+            q15:'b'
+        };
+
+        let timer;
+        let timeLeft = 10 * 60; // 1 minute in seconds
+
+        function startTimer() {
+            timer = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    alert("Hết thời gian!");
+                    submitQuiz(); // Automatically submit quiz when time is up
+                } else {
+                    timeLeft--;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function submitQuiz() {
+            clearInterval(timer);
+            const form = document.getElementById('quiz-form');
+            const formData = new FormData(form);
+
+            for (const [question, answer] of Object.entries(answers)) {
+                const questionElement = document.querySelector(`[name="${question}"]`).closest('.question');
+                const selectedAnswer = formData.get(question);
+
+                if (selectedAnswer === answer) {
+                    questionElement.style.color = 'green';
+                } else if (selectedAnswer) {
+                    questionElement.style.color = 'red';
+                    const correctLabel = questionElement.querySelector(`input[value="${answer}"]`).closest('label');
+                    correctLabel.style.color = 'green';
+                }
+            }
+
+            document.getElementById('result').textContent = 'Bài tập đã nộp. Xem kết quả bên dưới.';
+            document.querySelector('.buttons').style.display = 'flex';
+        }
+
+        function restartQuiz() {
+            location.reload();
+        }
+
+        startTimer();
+    </script>
+</body>
+</html>

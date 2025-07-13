@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Giới thiệu người dạy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(-45deg, #74ebd5, #42a5f5, #87CEFA, #1e88e5);
+      background-size: 400% 400%;
+      animation: gradientShift 5s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      transition: all 0.3s ease-in-out;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      background: linear-gradient(to bottom right, #e0f7fa, #f9fafb);
+    }
+  </style>
+</head>
+<header class="bg-blue-700 text-white px-6 py-4 flex justify-between items-center shadow-lg">
+  <div class="flex items-center space-x-4">
+    <a href="home.html" id="logo">
+      <img src="ITS.png" alt="logo" class="w-12 h-auto logo-spin">
+    </a>
+    <h1 class="text-3xl font-bold">IT - Secondary</h1>
+  </div>
+  <button id="menu-toggle" class="block md:hidden text-white focus:outline-none">
+    <i class="fas fa-bars"></i>
+  </button>
+  <nav id="menu" class="hidden md:flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-6 text-lg w-full md:w-auto mt-4 md:mt-0">
+    <a href="home.html" class="nav-link">Trang chủ</a>
+    <a href="khoahoc.html" class="nav-link">Khóa học</a>
+    <a href="AI.html" class="nav-link">AI</a>
+    <a href="diendan.html" class="nav-link">Diễn đàn</a>
+    <a href="phanhoi.html" class="nav-link">Phản hồi</a>
+    <a href="lienhe.html" class="nav-link">Liên hệ</a>
+  </nav>
+</header>
+<div style="text-align: center; margin-top: 20px;">
+    <a href="tailieu.html" style="
+        display: inline-block;
+        background-color: #091edd;
+        color: white;
+        padding: 12px 24px;
+        font-size: 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: background-color 0.3s;
+    " onmouseover="this.style.backgroundColor='#218838'" onmouseout="this.style.backgroundColor='#28a745'">
+         Quay lại 
+    </a>
+</div>
+<body class="text-gray-800">
+  <div class="max-w-6xl mx-auto px-4 py-10">
+    <div class="bg-white/80 rounded-xl shadow-xl p-8 mb-10">
+      <h1 class="text-4xl font-bold text-center text-blue-700 mb-6">Giới thiệu người dạy</h1>
+      <div class="text-lg space-y-4">
+        <p><strong>Họ và tên:</strong> Thái Doãn Triết</p>
+        <p><strong>Ngày sinh:</strong> 08/06/2011</p>
+        <p><strong>Địa chỉ:</strong> Phường An Hội, Tỉnh Vĩnh Long</p>
+      </div>
+    </div>
+
+    <div class="bg-white/80 rounded-xl shadow-xl p-8">
+      <h2 class="text-3xl font-bold text-blue-700 text-center mb-6">Chứng chỉ & Giải thưởng</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+        <div class="card p-3 bg-white rounded-lg shadow-md text-center">
+          <img src="Chung chi MOS Word 2019 2024.jpg" class="rounded-lg mb-2 w-full" alt="Chứng chỉ 1" />
+          <p class="text-sm italic text-gray-600">MOS Word 2019 – Đạt 900+</p>
+        </div>
+        <div class="card p-3 bg-white rounded-lg shadow-md text-center">
+          <img src="Chung chi MOS Excel 2019 2024.jpg" class="rounded-lg mb-2 w-full" alt="Chứng chỉ 2" />
+          <p class="text-sm italic text-gray-600">MOS Excel 2019 – Đạt 900+</p>
+        </div>
+        <div class="card p-3 bg-white rounded-lg shadow-md text-center">
+          <img src="Chung chi MOS Word 365 2025.jpg" class="rounded-lg mb-2 w-full" alt="Chứng chỉ 3" />
+          <p class="text-sm italic text-gray-600">MOS Word 365 - Đạt 900+</p>
+        </div>
+        <div class="card p-3 bg-white rounded-lg shadow-md text-center">
+          <img src="Chung chi MOS Excel 365 2025.jpg" class="rounded-lg mb-2 w-full" alt="Chứng chỉ 4" />
+          <p class="text-sm italic text-gray-600">MOS Excel 365 - Đạt 900+</p>
+        </div>
+        <div class="card p-3 bg-white rounded-lg shadow-md text-center">
+          <img src="Chung chi MOS Ppt 365 2025.jpg" class="rounded-lg mb-2 w-full" alt="Chứng chỉ 5" />
+          <p class="text-sm italic text-gray-600">MOS PPT 365 - Đạt 900+</p>
+        </div>
+        <div class="card p-3 bg-white rounded-lg shadow-md text-center">
+          <img src="Chung chi MOS Associate 365 2025.jpg" class="rounded-lg mb-2 w-full" alt="Chứng chỉ 6" />
+          <p class="text-sm italic text-gray-600">MOS Associate</p>
+        </div>
+        <div class="card p-3 bg-white rounded-lg shadow-md text-center">
+          <img src="THT cap tinh giai nhi.jpg" class="rounded-lg mb-2 w-full" alt="Chứng chỉ 7" />
+          <p class="text-sm italic text-gray-600">Giải nhì Tin học trẻ cấp Tỉnh Bến Tre</p>
+        </div>
+        <div class="card p-3 bg-white rounded-lg shadow-md text-center">
+          <img src="THT cap tinh giai kk.jpg" class="rounded-lg mb-2 w-full" alt="Chứng chỉ 8" />
+          <p class="text-sm italic text-gray-600">Giải Khuyến Khích Tin học trẻ cấp tỉnh Bến Tre</p>
+        </div>
+        <div class="card p-3 bg-white rounded-lg shadow-md text-center">
+          <img src="HSG cap tp lop 9 2025.jpg" class="rounded-lg mb-2 w-full" alt="Chứng chỉ 9" />
+          <p class="text-sm italic text-gray-600">Giải Khuyến Khích HSG lớp 9 cấp Thành phố Bến Tre</p>
+        </div>
+        <div class="card p-3 bg-white rounded-lg shadow-md text-center">
+          <img src="HSG cap tp lop 8 2025.jpg" class="rounded-lg mb-2 w-full" alt="Chứng chỉ 10" />
+          <p class="text-sm italic text-gray-600">Giải Khuyến Khích HSG lớp 8 cấp Thành phố Bến Tre</p>
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+  document.getElementById('menu-toggle').addEventListener('click', function () {
+    const menu = document.getElementById('menu');
+    menu.classList.toggle('hidden');
+  });
+</script>
+
+</body>
+</html>

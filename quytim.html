@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thí Nghiệm Quỳ Tím</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+        }
+        .container {
+            position: relative;
+            width: 200px;
+            height: 400px;
+            margin: 20px auto;
+        }
+        .test-tube {
+            width: 80px;
+            height: 200px;
+            background: linear-gradient(to top, #ddd 85%, transparent 100%);
+            border-radius: 10px 10px 40px 40px;
+            border: 2px solid #aaa;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 50px;
+            overflow: hidden;
+        }
+        .solution {
+            width: 100%;
+            height: 0;
+            background: rgba(255, 229, 180, 0.7); /* Màu dung dịch ban đầu */
+            position: absolute;
+            bottom: 0;
+            transition: height 1s ease-in-out, background 0.5s ease-in-out;
+        }
+        .litmus {
+            width: 20px;
+            height: 80px;
+            background: purple;
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: none;
+            transition: background 1s ease-in-out;
+        }
+        select, button {
+            margin: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+        .btn-add-litmus {
+            background-color: steelblue;
+            color: white;
+            border: none;
+        }
+        .btn-reset {
+            background-color: red;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Thí Nghiệm Quỳ Tím Đổi Màu</h1>
+    <a href="home.html" style="
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  transition: background-color 0.3s;
+" onmouseover="this.style.backgroundColor='#45a049'" onmouseout="this.style.backgroundColor='#4CAF50'">
+  Quay về trang chủ
+</a>
+
+    <div class="container">
+        <div class="test-tube">
+            <div class="solution"></div>
+            <div class="litmus"></div>
+        </div>
+    </div>
+
+    <select id="solution-select">
+        <option value="" disabled selected>Chọn dung dịch</option>
+        <option value="HCl">HCl</option>
+        <option value="H2SO4">H₂SO₄</option>
+        <option value="HNO3">HNO₃</option>
+        <option value="NaOH">NaOH</option>
+        <option value="KOH">KOH</option>
+        <option value="LiOH">LiOH</option>
+        <option value="Ca(OH)2">Ca(OH)₂</option>
+    </select>
+
+    <button class="btn-add-litmus" onclick="addLitmus()">Nhúng Quỳ Tím</button>
+    <button class="btn-reset" onclick="resetExperiment()">Làm lại</button>
+
+    <script>
+        let litmusAdded = false;
+
+        function addLitmus() {
+            let selectedSolution = document.getElementById("solution-select").value;
+            let litmus = document.querySelector(".litmus");
+            let solution = document.querySelector(".solution");
+
+            if (!selectedSolution) {
+                alert("Vui lòng chọn một dung dịch!");
+                return;
+            }
+
+            litmus.style.display = "block";
+            solution.style.height = "80%";
+
+            if (["HCl", "H2SO4", "HNO3"].includes(selectedSolution)) {
+                litmus.style.background = "red"; // Axit làm quỳ tím hóa đỏ
+                solution.style.background = "rgba(255, 180, 180, 0.7)"; // Axit nhạt
+            } else if (["NaOH", "KOH", "LiOH", "Ca(OH)2"].includes(selectedSolution)) {
+                litmus.style.background = "blue"; // Bazơ làm quỳ tím hóa xanh
+                solution.style.background = "rgba(180, 180, 255, 0.7)"; // Bazơ nhạt
+            }
+
+            litmusAdded = true;
+        }
+
+        function resetExperiment() {
+            document.querySelector(".litmus").style.display = "none";
+            document.querySelector(".litmus").style.background = "purple";
+            document.querySelector(".solution").style.height = "0";
+            document.querySelector(".solution").style.background = "rgba(255, 229, 180, 0.7)";
+            document.getElementById("solution-select").selectedIndex = 0;
+            litmusAdded = false;
+        }
+    </script>
+
+</body>
+</html>

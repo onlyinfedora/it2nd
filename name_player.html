@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Secondary | Nhập tên</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        body {
+            background: linear-gradient(-45deg, #74ebd5, #42a5f5, #87CEFA, #1e88e5);
+            background-size: 400% 400%;
+            animation: gradientShift 5s ease infinite;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .nav-link:hover {
+            transform: scale(1.1);
+            transition: transform 0.3s ease-in-out;
+            color: #FFD700;
+        }
+
+        .card, .game-btn {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover, .game-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .logo-spin:hover {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(2deg); }
+            50% { transform: rotate(-2deg); }
+            75% { transform: rotate(2deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .glass {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .game-btn:active::after {
+            content: "";
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 6px rgba(59, 130, 246, 0.5);
+        }
+    </style>
+</head>
+<body class="relative text-gray-800">
+    <header class="bg-blue-700 text-white px-4 py-3 flex justify-between items-center shadow-lg">
+        <div class="flex items-center space-x-3">
+            <a href="home.html" id="logo">
+                <img src="ITS.png" alt="logo" class="w-10 h-auto logo-spin">
+            </a>
+            <h1 class="text-2xl font-bold">IT - Secondary</h1>
+        </div>
+        <button id="menu-toggle" class="block md:hidden text-white focus:outline-none">
+            <i class="fas fa-bars text-xl"></i>
+        </button>
+        <nav id="menu" class="hidden md:flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-4 text-sm sm:text-base w-full md:w-auto mt-3 md:mt-0">
+            <a href="home.html" class="nav-link px-2 py-1">Trang chủ</a>
+            <a href="khoahoc.html" class="nav-link px-2 py-1">Khóa học</a>
+            <a href="AI.html" class="nav-link px-2 py-1">AI</a>
+            <a href="diendan.html" class="nav-link px-2 py-1">Diễn đàn</a>
+            <a href="phanhoi.html" class="nav-link px-2 py-1">Phản hồi</a>
+            <a href="lienhe.html" class="nav-link px-2 py-1">Liên hệ</a>
+        </nav>
+    </header>
+
+    <div class="flex flex-col md:flex-row p-4 sm:p-6">
+        <main class="w-full mx-auto max-w-4xl p-4 sm:p-6 space-y-6" style="margin: 40px auto;">
+            <section class="glass p-4 sm:p-6 rounded-2xl shadow-xl" data-aos="fade-up">
+                <h1 class="text-2xl sm:text-3xl font-bold text-blue-800 text-center mb-6">Nhập tên của bạn để bắt đầu</h1>
+                <div class="container bg-white/90 p-4 sm:p-5 rounded-2xl flex flex-col gap-4 max-w-xs mx-auto">
+                    <input type="text" id="nameInput" placeholder="Nhập tên của bạn" class="w-full px-3 py-2 text-sm sm:text-base border-2 border-blue-600 rounded-lg focus:border-blue-500"/>
+                    <button class="game-btn bg-blue-600 text-white font-semibold text-sm sm:text-base py-2 sm:py-3 px-4 rounded-lg text-center relative" onclick="startGame()">Bắt đầu</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="relative w-full h-16 sm:h-20 overflow-hidden mt-6 sm:mt-10" style="position: fixed; bottom: 0; left: 0; z-index: 50;">
+        <svg viewBox="0 0 500 150" preserveAspectRatio="none" class="w-full h-full">
+            <path d="M0.00,49.98 C150.00,-50.00 350.00,150.00 500.00,49.98 L500.00,150.00 L0.00,150.00 Z" style="fill: rgba(255,255,255,0.4); stroke: none;"></path>
+        </svg>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        document.getElementById('menu-toggle').addEventListener('click', () => {
+            const menu = document.getElementById('menu');
+            menu.classList.toggle('hidden');
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll('#menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    document.getElementById('menu').classList.add('hidden');
+                });
+            });
+        });
+
+        AOS.init({
+            duration: 600,
+            once: true
+        });
+
+        function startGame() {
+            const name = document.getElementById('nameInput').value.trim();
+            if (name === "") {
+                alert("Vui lòng nhập tên!");
+                return;
+            }
+            localStorage.setItem('playerName', name);
+            window.location.href = "game.html";
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.7.2/dist/vanilla-tilt.min.js"></script>
+    <script>
+        VanillaTilt.init(document.querySelectorAll(".card, .game-btn"), {
+            max: 10,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.2
+        });
+    </script>
+</body>
+</html>

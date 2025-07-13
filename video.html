@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Hướng Dẫn</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f8ff;
+            padding: 0;
+            margin: 0;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #00bcd4;
+            padding: 10px 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            color: white;
+            font-size: 20px;
+            margin: 0;
+        }
+
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin: 5px 10px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        h2 {
+            color: red;
+            font-size: 22px;
+            text-transform: uppercase;
+            margin-top: 20px;
+        }
+
+        .content {
+            max-width: 90%;
+            margin: 0 auto;
+            text-align: left;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .content img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 10px auto;
+        }
+
+        .toggle-button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .toggle-button:hover {
+            background-color: #218838;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .video-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        video {
+            width: 90%;
+            max-width: 640px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .controls {
+            margin-top: 15px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Thanh Header -->
+    <div class="header">
+        <div class="logo">
+            <h1>IT - Secondary</h1>
+        </div>
+        <div class="nav">
+            <a href="home.html">Trang chủ</a>
+            <a href="khoahoc.html">Khóa học</a>
+            <a href="AI.html">AI</a>
+            <a href="diendan.html">Diễn đàn</a>
+            <a href="phanhoi.html">Phản hồi</a>
+            <a href="lienhe.html">Liên hệ</a>
+        </div>
+    </div>
+
+    <h2>VIDEO HƯỚNG DẪN THỰC HÀNH TIN HỌC</h2>
+
+    <button class="toggle-button" onclick="toggleContent()">📌 Hiện/Ẩn Đề Bài</button>
+
+    <div class="content hidden" id="content">
+        <h3>Đề bài:</h3>
+        <p>Em hãy tạo 1 bài trình chiếu về chủ đề <strong>Thiết kế trường học</strong> với các yêu cầu sau:</p>
+        <ol>
+            <li>Mở phần mềm PowerPoint, chọn bản mẫu có tên là <strong>School design</strong>.</li>
+            <li>Chỉnh sửa theo yêu cầu như sau:</li>
+        </ol>
+
+        <h3>Slide yêu cầu:</h3>
+        <img src="slide1.png" alt="Minh họa Slide 1">
+        <p><strong>Slide 1</strong></p> <br>
+        <img src="slide2.png" alt="Minh họa Slide 2">
+        <p><strong>Slide 2</strong></p> <br>
+        <img src="slide3.png" alt="Minh họa Slide 3">
+        <p><strong>Slide 3</strong></p> <br>
+        <img src="slide4.png" alt="Minh họa Slide 4">
+        <p><strong>Slide 4</strong></p> <br>
+        <img src="slide5.png" alt="Minh họa Slide 5">
+        <p><strong>Slide 5</strong></p>
+
+        
+            <p><b> Câu 3. </b>Chèn thêm chân trang với nội dung "Thiết kế trường học" và số trang cho tất cả trang chiếu.</p> <br>
+            <p><b>Câu 4. </b>Chèn một liên kết: <a href="https://itsecondary.vercel.app/" target="_blank">https://itsecondary.vercel.app/</a> vào một trong những hình ở Slide 2.</p> <br>
+            <p><b>Câu 5. </b>Định dạng biểu đồ ở slide 3 như sau: thêm Data Lables và Chart Title. Ở Chart Title gõ: “Tiến độ học”</p>
+    </div>
+
+    <div class="video-container">
+        <iframe width="640" height="360" src="https://www.youtube.com/embed/WbVB2RaQy7g" frameborder="0" allowfullscreen></iframe>
+    </div>
+
+
+    <script>
+        function toggleContent() {
+            var content = document.getElementById("content");
+            if (content.classList.contains("hidden")) {
+                content.classList.remove("hidden");
+            } else {
+                content.classList.add("hidden");
+            }
+        }
+
+        var video = document.getElementById("myVideo");
+
+        function playVideo() {
+            video.play();
+        }
+
+        function pauseVideo() {
+            video.pause();
+        }
+
+        function rewind10s() {
+            video.currentTime -= 10;
+        }
+
+        function forward10s() {
+            video.currentTime += 10;
+        }
+    </script>
+ <a href="https://it-secondary.vercel.app/video2.html" class="back-button">Xem bài tiếp theo</a>
+ <style>
+     .back-button {
+            display: block;
+            width: fit-content;
+            margin: 20px auto;
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .back-button:hover {
+            background-color: #0056b3;
+        }
+     </style>
+</body>
+</html>

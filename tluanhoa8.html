@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tự Luận Hóa học</title>
+</head>
+<body>
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    background-color: #7bb3df;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #007bff;
+}
+
+.question {
+    margin-bottom: 20px;
+}
+
+button {
+    width: 100%;
+    text-align: left;
+    background-color: #000000;
+    color: white;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.content {
+    display: none;
+    padding: 10px 15px;
+    background: #f0f0f0;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #e9ecef;
+}
+
+/* Hiện toàn bộ nội dung khi in */
+@media print {
+    .content {
+        display: block !important;
+    }
+    button, a#printBtn, a[href="index.html"] {
+        display: none !important;
+    }
+}
+</style>
+
+    <div class="container">
+        <h1>Tự Luận Hóa học</h1>
+        <div class="question">
+            <button onclick="toggleContent('cau1')">Câu1: Nêu hiện tượng và viết PTHH xảy ra khi ngâm thanh sắt vào dung dịch CuSO4</button>
+            <div id="cau1" class="content">
+                <ul>
+                    <li><b>Hiện tượng: </b><br>
+                        Thanh sắt tan dần, thấy xuất hiện lớp màu nâu đỏ bám ngoài thanh sắt. Dung dịch từ màu xanh đậm nhạt dần.</li>
+                    <li><b>Phương trình hóa học: </b> <br>
+                        Fe + CuSO4  → FeSO4 + Cu
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="question">
+            <button onclick="toggleContent('cau2')">Câu 2: Để tránh nguyên liệu bị nát vụn khi chế biến, trong quá trình làm mứt người ta thường ngâm nguyên liệu vào nước vôi trong. Trong quá trình đó, độ chua của một số loại quả sẽ giảm đi. Vì sao lại như vậy?</button>
+            <div id="cau2" class="content">
+                <ul>
+                    <li>Trong quá trình làm mứt, ngâm nguyên liệu vào nước vôi trong (chứa Ca(OH)₂).</li>
+                    <li>Ca(OH)₂ là base có tính kiềm nhẹ, trung hòa bớt acid trong nguyên liệu.</li>
+                    <li>Vì vậy, độ chua của nguyên liệu giảm, giúp nguyên liệu không bị nát khi làm mứt.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleContent(id) {
+            const element = document.getElementById(id);
+            if (element.style.display === "block") {
+                element.style.display = "none";
+            } else {
+                element.style.display = "block";
+            }
+        }
+
+        function printPage() {
+            window.print();
+        }
+    </script>
+
+    <div style="text-align: center; margin-top: 20px;">
+        <a id="printBtn" href="#" onclick="printPage()" style="
+            display: inline-block;
+            background-color: #28a745;
+            color: white;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-right: 10px;
+        " onmouseover="this.style.backgroundColor='#218838'" onmouseout="this.style.backgroundColor='#28a745'">
+             In bài
+        </a>
+
+        <a href="home.html" style="
+            display: inline-block;
+            background-color: #091edd;
+            color: white;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 8px;
+            text-decoration: none;
+        " onmouseover="this.style.backgroundColor='#0056b3'" onmouseout="this.style.backgroundColor='#091edd'">
+             Quay về Trang Chủ
+        </a>
+    </div>
+
+</body>
+</html>

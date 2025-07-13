@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 2</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/codemirror.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f8ff;
+            text-align: center; 
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        h2, h3 {
+            color: #d9534f;
+            text-align: center;
+        }
+
+        .lesson-section {
+            margin-bottom: 20px;
+        }
+
+        .lesson-section ol {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .lesson-section p {
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 5px;
+            line-height: 1.6;
+        }
+
+        .back-button {
+            display: block;
+            width: fit-content;
+            margin: 20px auto;
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .back-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Bài 2: Các phép toán với đa thức nhiều biến</h2>
+
+        <div class="lesson-section">
+            <h3>1. Cộng trừ hai đa thức</h3>
+                <p>
+                    Để cộng, trừ hai đa thức ta thực hiện các bước:
+                    <ol>
+                        <li>Bỏ dấu ngoặc (sử dụng quy tắc dấu ngoặc)</li>
+                        <li>Nhóm các đơn thức đồng dạng (sử dụng tính chất giao hoán và kết hợp);</li>
+                        <li>Cộng trừ, các đơn thức đồng dạng</li>
+                    </ol>
+                </p>
+                <b>Áp dụng: Cho 2 đa thức M = 1 + 3xy - 2x^2y^2 và N = x - xy + 2x^2y^2.</b> <br>
+                <p>Tính M + N và M - N</p>
+        </div>
+        
+        <div class="lesson-section">
+            <h3>2. Nhân hai đa thức</h3>
+            <p>
+                Để nhân hai đơn thức, ta nhân các hệ số với nhau, nhân các lũy thừa cùng biến, rồi nhân các kết quả đó với nhau. <br>
+                Để nhân đơn thức với đa thức, ta nhân đơn thức đó với từng hạng tử của đa thức,rồi cộng các kết quả với nhau. <br>
+                Để nhân hai đa thức, ta nhân từng hạng của đa thức này với đa thức kia, rồi cộng các kết quả với nhau. <br>
+            </p>
+            <b>Áp dụng: Viết các biểu thức sau thành đa thức</b> <br>
+            <p>(-5a^4)(a^2b - ab^2); (x + 2y)(xy^2 - 2y^2)</p> <br>
+
+
+            <h3>3. Chia đa thức cho đơn thức</h3>
+            <b>
+                Muốn chia đơn thức A cho đơn thức B (với A chia hết cho B), ta làm như sau: <br> </b>
+                    Chia hệ số A cho hệ số B. <br>
+                    Chia lũy thừa của từng biến trong A cho lũy thừa của cùng biến đó rong B. <br>
+                    Nhân các kết quả tìm được với nhau. <br>
+                <b>Muốn chia 1 đa thức cho 1 đơn thức (trường hợp chia hết), ta chia từng hạng tử của đa thức cho đơn thức đó rồi cộng các kết quả tìm được với nhau. </b>
+            </p>
+            <b>Áp dụng: Thực hiện phép chia 8x^4y^5z^3 cho 2x^3y^4z.</b> <br>
+        </div>
+        <a href="https://itsecondary.vercel.app/toan8.html" class="back-button">Quay về khóa học</a>
+    </div>
+</body>
+</html>

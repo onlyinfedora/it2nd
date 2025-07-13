@@ -1,0 +1,249 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Tính Excel Đơn Giản</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/handsontable@12.3.1/dist/handsontable.full.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    #excel {
+      margin: 20px auto;
+      width: 90%;
+      border: 1px solid #ccc;
+    }
+    canvas {
+      margin-top: 20px;
+      width: 100%;
+      height: 400px;
+    }
+  </style>
+</head>
+<body class="bg-gray-100">
+
+  <!-- Top Menu Bar -->
+  <div class="bg-gray-200 p-2 flex flex-wrap items-center justify-between">
+    <div class="flex flex-wrap items-center space-x-2">
+      <button class="p-1 hover:bg-gray-300"><i class="fas fa-file-alt"></i></button>
+      <button class="p-1 hover:bg-gray-300"><i class="fas fa-home"></i> Home</button>
+      <button class="p-1 hover:bg-gray-300"><i class="fas fa-plus"></i> Insert</button>
+      <button class="p-1 hover:bg-gray-300"><i class="fas fa-columns"></i> Page Layout</button>
+      <button class="p-1 hover:bg-gray-300"><i class="fas fa-calculator"></i> Formulas</button>
+      <button class="p-1 hover:bg-gray-300"><i class="fas fa-database"></i> Data</button>
+      <button class="p-1 hover:bg-gray-300"><i class="fas fa-check-square"></i> Review</button>
+      <button class="p-1 hover:bg-gray-300"><i class="fas fa-eye"></i> View</button>
+      <button class="p-1 hover:bg-gray-300"><i class="fas fa-question-circle"></i> Help</button>
+    </div>
+    <button class="p-1 hover:bg-gray-300"><i class="fas fa-share"></i> Share</button>
+  </div>
+
+  <!-- Ribbon -->
+  <div class="bg-gray-100 p-2 border-b border-gray-300 overflow-x-auto">
+    <div class="flex items-center space-x-2">
+      <button class="p-1 hover:bg-gray-300" onclick="hot.getPlugin('copyPaste').paste()"><i class="fas fa-paste"></i> Paste</button>
+      <button class="p-1 hover:bg-gray-300" onclick="hot.getPlugin('copyPaste').cut()"><i class="fas fa-cut"></i></button>
+      <button class="p-1 hover:bg-gray-300" onclick="hot.getPlugin('copyPaste').copy()"><i class="fas fa-copy"></i></button>
+      <button class="p-1 hover:bg-gray-300"><i class="fas fa-paint-brush"></i></button>
+      <div class="flex items-center space-x-1">
+        <select class="border border-gray-300 p-1" id="fontFamily" onchange="changeFontFamily()">
+          <option>Calibri</option>
+        </select>
+        <input type="number" value="11" class="border border-gray-300 p-1 w-12" id="fontSize" onchange="changeFontSize()">
+        <button class="p-1 hover:bg-gray-300" onclick="applyStyle('fontWeight', 'bold')"><i class="fas fa-bold"></i></button>
+        <button class="p-1 hover:bg-gray-300" onclick="applyStyle('fontStyle', 'italic')"><i class="fas fa-italic"></i></button>
+        <button class="p-1 hover:bg-gray-300" onclick="applyStyle('textDecoration', 'underline')"><i class="fas fa-underline"></i></button>
+        <button class="p-1 hover:bg-gray-300" onclick="applyStyle('textDecoration', 'line-through')"><i class="fas fa-strikethrough"></i></button>
+        <button class="p-1 hover:bg-gray-300"><i class="fas fa-font"></i></button>
+        <button class="p-1 hover:bg-gray-300"><i class="fas fa-fill-drip"></i></button>
+        <button class="p-1 hover:bg-gray-300" onclick="alignText('left')"><i class="fas fa-align-left"></i></button>
+        <button class="p-1 hover:bg-gray-300" onclick="alignText('center')"><i class="fas fa-align-center"></i></button>
+        <button class="p-1 hover:bg-gray-300" onclick="alignText('right')"><i class="fas fa-align-right"></i></button>
+        <button class="p-1 hover:bg-gray-300" onclick="alignText('justify')"><i class="fas fa-align-justify"></i></button>
+        <button class="p-1 hover:bg-gray-300"><i class="fas fa-text-height"></i></button>
+        <button class="p-1 hover:bg-gray-300"><i class="fas fa-text-width"></i></button>
+        <button class="p-1 hover:bg-gray-300"><i class="fas fa-border-all"></i></button>
+        <button class="p-1 hover:bg-gray-300"><i class="fas fa-border-none"></i></button>
+        <button class="p-1 hover:bg-gray-300"><i class="fas fa-border-style"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab Buttons -->
+  <div class="flex justify-center space-x-4 mb-4">
+    <button class="bg-blue-500 text-white px-4 py-2 rounded" onclick="showTab('home')">Home</button>
+    <button class="bg-blue-500 text-white px-4 py-2 rounded" onclick="showTab('insert')">Insert</button>
+    <button class="bg-blue-500 text-white px-4 py-2 rounded" onclick="showTab('data')">Data</button>
+  </div>
+
+  <!-- Toolbar: Home -->
+  <div id="home" class="toolbar active flex flex-wrap gap-2 mb-4">
+    <button class="bg-gray-200 px-4 py-2 rounded" onclick="alignText('left')">Căn trái</button>
+    <button class="bg-gray-200 px-4 py-2 rounded" onclick="alignText('center')">Căn giữa</button>
+    <button class="bg-gray-200 px-4 py-2 rounded" onclick="alignText('right')">Căn phải</button>
+    <button class="bg-gray-200 px-4 py-2 rounded" onclick="alignText('top')">Căn trên</button>
+    <button class="bg-gray-200 px-4 py-2 rounded" onclick="alignText('bottom')">Căn dưới</button>
+
+    <input type="color" id="fontColor" class="bg-gray-200 px-4 py-2 rounded" onchange="changeFontColor()" title="Màu chữ">
+    <select id="fontFamily" class="bg-gray-200 px-4 py-2 rounded" onchange="changeFontFamily()" title="Font chữ">
+      <option value="Arial">Arial</option>
+      <option value="Times New Roman">Times New Roman</option>
+      <option value="Verdana">Verdana</option>
+      <option value="Courier New">Courier New</option>
+    </select>
+    <select id="fontSize" class="bg-gray-200 px-4 py-2 rounded" onchange="changeFontSize()" title="Cỡ chữ">
+      <option value="12px">12px</option>
+      <option value="14px" selected>14px</option>
+      <option value="16px">16px</option>
+      <option value="18px">18px</option>
+    </select>
+  </div>
+
+  <!-- Toolbar: Insert -->
+  <div id="insert" class="toolbar flex flex-wrap gap-2 mb-4 hidden">
+    <button class="bg-gray-200 px-4 py-2 rounded" onclick="createChart()">Tạo Biểu Đồ</button>
+  </div>
+
+  <!-- Toolbar: Data -->
+  <div id="data" class="toolbar flex flex-wrap gap-2 mb-4 hidden">
+    <button class="bg-gray-200 px-4 py-2 rounded" onclick="sortColumn(0, 'asc')">Sắp xếp cột (Tăng dần)</button>
+    <button class="bg-gray-200 px-4 py-2 rounded" onclick="sortColumn(0, 'desc')">Sắp xếp cột (Giảm dần)</button>
+    <button class="bg-gray-200 px-4 py-2 rounded" onclick="hot.getPlugin('filters').clearConditions()">Lọc</button>
+  </div>
+
+  <!-- Excel Table -->
+  <div id="excel"></div>
+
+  <!-- Chart.js -->
+  <canvas id="myChart"></canvas>
+
+  <!-- Bottom Bar -->
+  <div class="bg-gray-200 p-2 flex items-center justify-between">
+    <div class="flex items-center space-x-2">
+      <button class="p-1 hover:bg-gray-300"><i class="fas fa-table"></i> Sheet1</button>
+      <button class="p-1 hover:bg-gray-300"><i class="fas fa-plus"></i></button>
+    </div>
+    <div class="flex items-center space-x-2">
+      <span>Ready</span>
+    </div>
+  </div>
+
+  <!-- Handsontable & HyperFormula -->
+  <script src="https://cdn.jsdelivr.net/npm/handsontable@12.3.1/dist/handsontable.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hyperformula@2.0.0/dist/hyperformula.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    // Tạo HyperFormula Engine
+    const hyperformulaInstance = HyperFormula.buildEmpty();
+
+    // Tạo Handsontable
+    const container = document.getElementById('excel');
+    const hot = new Handsontable(container, {
+      startRows: 50,
+      startCols: 14,
+      colHeaders: true,
+      rowHeaders: true,
+      contextMenu: true,
+      filters: true,
+      dropdownMenu: true,
+      columnSorting: true,
+      manualColumnResize: true,
+      manualRowResize: true,
+      customBorders: true,
+      formulas: {
+        engine: hyperformulaInstance,
+      },
+      licenseKey: 'non-commercial-and-evaluation'
+    });
+
+    // Chuyển thẻ tab
+    function showTab(tabName) {
+      document.querySelectorAll('.toolbar').forEach(toolbar => {
+        toolbar.classList.add('hidden');
+      });
+      document.getElementById(tabName).classList.remove('hidden');
+    }
+
+    // Các hàm định dạng
+    function alignText(position) {
+      const selected = hot.getSelected();
+      if (selected && selected.length) {
+        selected.forEach(([row, col]) => {
+          hot.setCellMeta(row, col, 'className', `ht${position.charAt(0).toUpperCase() + position.slice(1)}`);
+        });
+        hot.render();
+      }
+    }
+
+    function changeFontColor() {
+      const color = document.getElementById('fontColor').value;
+      applyStyle('color', color);
+    }
+
+    function changeFontFamily() {
+      const font = document.getElementById('fontFamily').value;
+      applyStyle('fontFamily', font);
+    }
+
+    function changeFontSize() {
+      const size = document.getElementById('fontSize').value;
+      applyStyle('fontSize', size);
+    }
+
+    function applyStyle(style, value) {
+      const selected = hot.getSelected();
+      if (selected && selected.length) {
+        selected.forEach(([row, col]) => {
+          hot.setCellMeta(row, col, style, value);
+        });
+        hot.render();
+      }
+    }
+
+    // Hàm sắp xếp cột theo thứ tự tăng dần hoặc giảm dần
+    function sortColumn(colIndex, order) {
+      hot.getPlugin('columnSorting').sort({ column: colIndex, sortOrder: order });
+    }
+
+    // Hàm tạo biểu đồ từ dữ liệu trong bảng
+    function createChart() {
+      const data = hot.getData();
+      const labels = [];
+      const chartData = [];
+
+      // Lấy dữ liệu từ các hàng và cột để tạo biểu đồ
+      for (let i = 0; i < data.length; i++) {
+        labels.push(data[i][0]); // Giả sử cột đầu tiên là các nhãn
+        chartData.push(data[i][1]); // Giả sử cột thứ hai là dữ liệu biểu đồ
+      }
+
+      // Cấu hình biểu đồ
+      const ctx = document.getElementById('myChart').getContext('2d');
+      const myChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Dữ liệu từ bảng',
+            data: chartData,
+            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+            borderColor: 'rgba(75, 192, 192, 1)',
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

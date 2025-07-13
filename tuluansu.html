@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tự Luận Lịch Sử</title>
+</head>
+<body>
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    background-color: #7bb3df;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #007bff;
+}
+
+.question {
+    margin-bottom: 20px;
+}
+
+button {
+    width: 100%;
+    text-align: left;
+    background-color: #000000;
+    color: white;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.content {
+    display: none;
+    padding: 10px 15px;
+    background: #f0f0f0;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #e9ecef;
+}
+
+</style>
+    <div class="container">
+        <h1>Tự Luận Lịch Sử</h1>
+
+        <div class="question">
+            <button onclick="toggleContent('cau1')">Câu 1: Diễn biến chính của cuộc khởi nghĩa Yên Thế (1884-1913)</button>
+            <div id="cau1" class="content">
+                <ul>
+                    <li>1884: Khởi nghĩa Yên Thế bùng nổ</li>
+                    <li>12/1890: Nghĩa quân đánh bại ba cuộc tấn công của Pháp vào căn cứ Hòn Chuối</li>
+                    <li>1892: Đề Nắm bị sát hại, Hoàng Hoa Thám trở thành thủ lĩnh tối cao</li>
+                    <li>1894 – 1897: Nghĩa quân hai lần hòa hoãn với Pháp</li>
+                    <li>1909: Pháp tập trung lực lượng tấn công lên Yên Thế</li>
+                    <li>10/2/1913: Hoàng Hoa Thám bị sát hại, phong trào tan rã.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="question">
+            <button onclick="toggleContent('cau2')">Câu 2: Khác biệt giữa Khởi nghĩa Yên Thế và phong trào Cần Vương</button>
+            <div id="cau2" class="content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nội dung</th>
+                            <th>Phong trào Cần Vương</th>
+                            <th>Khởi nghĩa Yên Thế</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Tư tưởng</td>
+                            <td>Hưởng ứng Dụ Cần Vương</td>
+                            <td>Không chịu sự chi phối của Dụ Cần Vương</td>
+                        </tr>
+                        <tr>
+                            <td>Phương hướng đấu tranh</td>
+                            <td>Đánh đuổi Pháp, giành độc lập dân tộc, khôi phục chế độ phong kiến</td>
+                            <td>Chống lại chính sách bình định của Pháp</td>
+                        </tr>
+                        <tr>
+                            <td>Lãnh đạo</td>
+                            <td>Các văn thân, sĩ phu yêu nước</td>
+                            <td>Nông dân có uy tín</td>
+                        </tr>
+                        <tr>
+                            <td>Phạm vi, quy mô</td>
+                            <td>Rộng lớn ở Bắc Bộ và Trung Bộ; kéo dài 11 năm (1885–1896)</td>
+                            <td>Chủ yếu tại Yên Thế (Bắc Giang); kéo dài 30 năm (1884–1913)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+
+        <div class="question">
+            <button onclick="toggleContent('cau3')">Câu 3: Vì sao quan lại, sĩ phu yêu nước đưa ra đề nghị cải cách?</button>
+            <div id="cau3" class="content">
+                <ul>
+                    <li>Nửa sau thế kỉ XIX, triều Nguyễn khủng hoảng nghiêm trọng</li>
+                    <li>Thấy rõ sự bảo thủ của triều đình, kinh tế đình trệ, tài chính kiệt quệ</li>
+                    <li>Đời sống nhân dân khó khăn</li>
+                    <li>Xuất phát từ lòng yêu nước, thương dân, muốn cải cách đất nước</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="question">
+            <button onclick="toggleContent('cau4')">Câu 4: Bảng thống kê các nhà cải cách nửa sau thế kỉ XIX</button>
+            <div id="cau4" class="content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Họ tên</th>
+                            <th>Thành phần xã hội</th>
+                            <th>Nội dung đề nghị cải cách</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Nguyễn Trường Tộ</td>
+                            <td rowspan="5">Những văn thân, sĩ phu, công giáo yêu nước</td>
+                            <td>Chấn chỉnh bộ máy quan lại, phát triển nông nghiệp, công thương nghiệp, tài chính, chỉnh đốn võ bị, mở rộng ngoại giao, cải tổ giáo dục.</td>
+                        </tr>
+                        <tr>
+                            <td>Trần Đình Túc, Nguyễn Huy Tế</td>
+                            <td>Mộ dân khai khẩn đất hoang</td>
+                        </tr>
+                        <tr>
+                            <td>Đinh Văn Điền</td>
+                            <td>Mở các cơ sở buôn bán ở cửa biển Trà Lí, khai mỏ, đóng tàu, chấn chỉnh quốc phòng</td>
+                        </tr>
+                        <tr>
+                            <td>Phạm Phú Thứ</td>
+                            <td>Chấn chỉnh võ bị; mở cửa thông thương giao thiệp với nước ngoài</td>
+                        </tr>
+                        <tr>
+                            <td>Nguyễn Lộ Trạch</td>
+                            <td>Chấn hưng dân khí, khai thông dân trí, bảo vệ đất nước</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+
+        <div class="question">
+            <button onclick="toggleContent('cau5')">Câu 5: Cuộc kháng chiến chống Pháp 1858-1873</button>
+            <div id="cau5" class="content">
+                <ul>
+                    <li>9/1858: Pháp-Tây Ban Nha tấn công Đà Nẵng</li>
+                    <li>2/1859: Pháp kéo vào Gia Định</li>
+                    <li>2/1861: Pháp hạ đồn Chí Hòa</li>
+                    <li>6/1862: Hiệp ước Nhâm Tuất</li>
+                    <li>6/1867: Pháp chiếm 3 tỉnh miền Tây</li>
+                    <li>1873: Pháp đánh Bắc Kỳ lần thứ nhất, nhân dân chiến thắng Cầu Giấy, Gác-ni-ê tử trận</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="question">
+            <button onclick="toggleContent('cau6')">Câu 6: Bài học từ trào lưu cải cách cuối thế kỉ XIX</button>
+            <div id="cau6" class="content">
+                <ul>
+                    <li>Không nên bảo thủ, cần học hỏi cái mới</li>
+                    <li>Đầu tư vào giáo dục, trọng dụng nhân tài</li>
+                    <li>Đoàn kết, đồng lòng toàn dân</li>
+                    <li>Khi thay đổi cần phù hợp thực tế, có kế hoạch rõ ràng</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleContent(id) {
+    const element = document.getElementById(id);
+    if (element.style.display === "block") {
+        element.style.display = "none";
+    } else {
+        element.style.display = "block";
+    }
+}
+    </script>
+<div style="text-align: center; margin-top: 20px;">
+    <a href="home.html" style="
+        display: inline-block;
+        background-color: #091edd;
+        color: white;
+        padding: 12px 24px;
+        font-size: 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: background-color 0.3s;
+    " onmouseover="this.style.backgroundColor='#218838'" onmouseout="this.style.backgroundColor='#28a745'">
+         Quay về Trang Chủ
+    </a>
+</div>
+
+</body>
+</html>

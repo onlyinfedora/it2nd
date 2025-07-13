@@ -1,0 +1,186 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"></link>
+</head>
+<body class="bg-gray-100">
+  <div class="toolbar flex flex-wrap bg-gray-200 border-b border-gray-300 p-2 gap-2">
+    <button class="p-2 border border-gray-300 bg-white" onclick="execCommand('bold')"><b>B</b></button>
+    <button class="p-2 border border-gray-300 bg-white" onclick="execCommand('italic')"><i>I</i></button>
+    <button class="p-2 border border-gray-300 bg-white" onclick="execCommand('underline')"><u>U</u></button>
+    <button class="p-2 border border-gray-300 bg-white" onclick="execCommand('insertOrderedList')">Số</button>
+    <button class="p-2 border border-gray-300 bg-white" onclick="execCommand('insertUnorderedList')">Chấm</button>
+    <button class="p-2 border border-gray-300 bg-white" onclick="execCommand('justifyLeft')">Căn trái</button>
+    <button class="p-2 border border-gray-300 bg-white" onclick="execCommand('justifyCenter')">Căn giữa</button>
+    <button class="p-2 border border-gray-300 bg-white" onclick="execCommand('justifyRight')">Căn phải</button>
+    <select class="p-2 border border-gray-300 bg-white" onchange="execCommandWithValue('fontName', this.value)">
+      <option value="Arial">Arial</option>
+      <option value="Courier New">Courier New</option>
+      <option value="Times New Roman">Times New Roman</option>
+    </select>
+    <select class="p-2 border border-gray-300 bg-white" onchange="execCommandWithValue('fontSize', this.value)">
+      <option value="1">Nhỏ</option>
+      <option value="3" selected>Vừa</option>
+      <option value="5">Lớn</option>
+    </select>
+    <input class="p-2 border border-gray-300 bg-white" type="color" onchange="execCommandWithValue('foreColor', this.value)" title="Màu chữ">
+    <input class="p-2 border border-gray-300 bg-white" type="color" onchange="execCommandWithValue('hiliteColor', this.value)" title="Màu nền">
+    <button class="p-2 border border-gray-300 bg-white" onclick="openImageModal()">Chèn hình ảnh</button>
+    <button class="p-2 border border-gray-300 bg-white" onclick="openTableModal()">Chèn bảng</button>
+    <button class="p-2 border border-gray-300 bg-white" onclick="deleteTable()">Xóa bảng</button>
+    <button class="p-2 border border-gray-300 bg-white" onclick="saveToFile()">Lưu</button>
+    <a href="index_1.html" class="p-2 border border-gray-300 bg-white">Về trang chủ</a>
+  </div>
+  <div class="editor p-4 min-h-screen border border-gray-300 m-2 bg-white overflow-y-auto" contenteditable="true">
+    Soạn thảo văn bản tại đây...
+  </div>
+
+  <!-- Modal for inserting images -->
+  <div class="overlay fixed inset-0 bg-black bg-opacity-50 hidden" id="overlay"></div>
+  <div class="modal fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white border border-gray-300 shadow-lg p-4 z-50 hidden" id="imageModal">
+    <h3 class="text-lg font-semibold mb-2">Chèn hình ảnh</h3>
+    <label for="imageFile" class="block mb-2">Chọn từ thiết bị:</label>
+    <input type="file" id="imageFile" accept="image/*" class="block w-full mb-2 p-2 border border-gray-300">
+    <label for="imageURL" class="block mb-2">Hoặc nhập URL:</label>
+    <input type="text" id="imageURL" placeholder="https://" class="block w-full mb-2 p-2 border border-gray-300">
+    <div class="flex justify-end gap-2">
+      <button class="p-2 bg-blue-500 text-white" onclick="insertImage()">Chèn</button>
+      <button class="p-2 bg-gray-500 text-white" onclick="closeImageModal()">Hủy</button>
+    </div>
+  </div>
+
+  <!-- Modal for inserting tables -->
+  <div class="modal fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white border border-gray-300 shadow-lg p-4 z-50 hidden" id="tableModal">
+    <h3 class="text-lg font-semibold mb-2">Chèn bảng</h3>
+    <label for="rows" class="block mb-2">Số hàng:</label>
+    <input type="number" id="rows" min="1" placeholder="Số hàng" class="block w-full mb-2 p-2 border border-gray-300">
+    <label for="columns" class="block mb-2">Số cột:</label>
+    <input type="number" id="columns" min="1" placeholder="Số cột" class="block w-full mb-2 p-2 border border-gray-300">
+    <div class="flex justify-end gap-2">
+      <button class="p-2 bg-blue-500 text-white" onclick="insertTable()">Chèn</button>
+      <button class="p-2 bg-gray-500 text-white" onclick="closeTableModal()">Hủy</button>
+    </div>
+  </div>
+
+  <script>
+    // Thực thi lệnh chỉnh sửa
+    function execCommand(command) {
+      document.execCommand(command, false, null);
+    }
+
+    // Thực thi lệnh chỉnh sửa với giá trị
+    function execCommandWithValue(command, value) {
+      document.execCommand(command, false, value);
+    }
+
+    // Lưu nội dung thành file
+    function saveToFile() {
+      const content = document.querySelector('.editor').innerHTML;
+      const blob = new Blob([content], { type: 'text/html' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'soanthao.html';
+      link.click();
+    }
+
+    // Mở modal chèn hình ảnh
+    function openImageModal() {
+      document.getElementById('overlay').classList.remove('hidden');
+      document.getElementById('imageModal').classList.remove('hidden');
+    }
+
+    // Đóng modal chèn hình ảnh
+    function closeImageModal() {
+      document.getElementById('overlay').classList.add('hidden');
+      document.getElementById('imageModal').classList.add('hidden');
+    }
+
+    // Chèn hình ảnh vào editor
+    function insertImage() {
+      const fileInput = document.getElementById('imageFile');
+      const urlInput = document.getElementById('imageURL');
+      const editor = document.querySelector('.editor');
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          img.style.maxWidth = '100%';
+          img.alt = "User uploaded image from device";
+          editor.appendChild(img);
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      } else if (urlInput.value) {
+        const img = document.createElement('img');
+        img.src = urlInput.value;
+        img.style.maxWidth = '100%';
+        img.alt = "User inserted image from URL";
+        editor.appendChild(img);
+      }
+
+      closeImageModal();
+    }
+
+    // Mở modal chèn bảng
+    function openTableModal() {
+      document.getElementById('overlay').classList.remove('hidden');
+      document.getElementById('tableModal').classList.remove('hidden');
+    }
+
+    // Đóng modal chèn bảng
+    function closeTableModal() {
+      document.getElementById('overlay').classList.add('hidden');
+      document.getElementById('tableModal').classList.add('hidden');
+    }
+
+    // Chèn bảng vào editor
+    function insertTable() {
+      const rows = document.getElementById('rows').value;
+      const columns = document.getElementById('columns').value;
+      const editor = document.querySelector('.editor');
+
+      if (rows > 0 && columns > 0) {
+        const table = document.createElement('table');
+        table.style.borderCollapse = 'collapse';
+        table.style.width = '100%';
+        table.style.margin = '10px 0';
+
+        for (let i = 0; i < rows; i++) {
+          const tr = document.createElement('tr');
+          for (let j = 0; j < columns; j++) {
+            const td = document.createElement('td');
+            td.style.border = '1px solid #ccc';
+            td.style.padding = '5px';
+            td.contentEditable = true;
+            tr.appendChild(td);
+          }
+          table.appendChild(tr);
+        }
+
+        editor.appendChild(table);
+      }
+
+      closeTableModal();
+    }
+
+    // Xóa bảng được chọn
+    function deleteTable() {
+      const editor = document.querySelector('.editor');
+      const selection = window.getSelection();
+      if (selection.rangeCount > 0) {
+        const range = selection.getRangeAt(0);
+        const table = range.commonAncestorContainer.closest('table');
+        if (table && editor.contains(table)) {
+          table.remove();
+        } else {
+          alert('Vui lòng chọn một bảng để xóa.');
+        }
+      }
+    }
+  </script>
+</body>
+</html>

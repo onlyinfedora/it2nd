@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trình tính số mol</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            width: 400px;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        input, select {
+            width: 80%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .result {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Trình tính số mol</h2>
+<a href="home.html" style="
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  transition: background-color 0.3s;
+" onmouseover="this.style.backgroundColor='#45a049'" onmouseout="this.style.backgroundColor='#4CAF50'">
+  Quay về trang chủ
+</a>
+
+    <!-- Tính theo khối lượng -->
+    <h3>Tính theo khối lượng</h3>
+    <label>Chọn giá trị cần tính:</label>
+    <select id="massOption">
+        <option value="n">Tính số mol (n = m / M)</option>
+        <option value="m">Tính khối lượng (m = n × M)</option>
+        <option value="M">Tính khối lượng mol (M = m / n)</option>
+    </select>
+    <br>
+    <label>Nhập giá trị 1:</label>
+    <input type="number" id="massValue1" placeholder="Nhập giá trị 1"> <br>
+    <label>Nhập giá trị 2:</label>
+    <input type="number" id="massValue2" placeholder="Nhập giá trị 2">
+    <button onclick="calculateMass()">Tính toán</button>
+    <p class="result" id="resultMass"></p>
+
+    <!-- Tính theo thể tích khí -->
+    <h3>Tính theo thể tích khí</h3>
+    <label>Chọn giá trị cần tính:</label>
+    <select id="volumeOption">
+        <option value="n">Tính số mol (n = V / 24,79)</option>
+        <option value="V">Tính thể tích khí (V = 24,79 × n)</option>
+    </select>
+    <br>
+    <label>Nhập giá trị:</label>
+    <input type="number" id="volumeValue" placeholder="Nhập giá trị">
+    <button onclick="calculateVolume()">Tính toán</button>
+    <p class="result" id="resultVolume"></p>
+</div>
+
+<script>
+    function calculateMass() {
+        let option = document.getElementById("massOption").value;
+        let value1 = parseFloat(document.getElementById("massValue1").value);
+        let value2 = parseFloat(document.getElementById("massValue2").value);
+        let resultText = "";
+
+        if (option === "n") { // Tính số mol
+            if (value2 > 0) {
+                let n = value1 / value2;
+                resultText = `Số mol: ${n.toFixed(4)} mol`;
+            } else {
+                resultText = "Vui lòng nhập M > 0";
+            }
+        } else if (option === "m") { // Tính khối lượng
+            let m = value1 * value2;
+            resultText = `Khối lượng: ${m.toFixed(4)} g`;
+        } else if (option === "M") { // Tính khối lượng mol
+            if (value1 > 0) {
+                let M = value2 / value1;
+                resultText = `Khối lượng mol: ${M.toFixed(4)} g/mol`;
+            } else {
+                resultText = "Vui lòng nhập n > 0";
+            }
+        }
+
+        document.getElementById("resultMass").innerText = resultText;
+    }
+
+    function calculateVolume() {
+        let option = document.getElementById("volumeOption").value;
+        let value = parseFloat(document.getElementById("volumeValue").value);
+        let resultText = "";
+
+        if (option === "n") { // Tính số mol
+            let n = value / 24.79;
+            resultText = `Số mol: ${n.toFixed(4)} mol`;
+        } else if (option === "V") { // Tính thể tích
+            let V = 24.79 * value;
+            resultText = `Thể tích khí: ${V.toFixed(4)} lít`;
+        }
+
+        document.getElementById("resultVolume").innerText = resultText;
+    }
+</script>
+
+</body>
+</html>

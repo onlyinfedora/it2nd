@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Secondary | Lập trình Web</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        body {
+            background: linear-gradient(-45deg, #74ebd5, #42a5f5, #87CEFA, #1e88e5);
+            background-size: 400% 400%;
+            animation: gradientShift 5s ease infinite;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .nav-link:hover {
+            transform: scale(1.1);
+            transition: transform 0.3s ease-in-out;
+            color: #FFD700;
+        }
+
+        .card, .course-btn {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover, .course-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .logo-spin:hover {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(2deg); }
+            50% { transform: rotate(-2deg); }
+            75% { transform: rotate(2deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .glass {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .course-btn:active::after {
+            content: "";
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Menu toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: #2563eb;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                display: none;
+                z-index: 1001;
+                padding: 10px 0;
+            }
+
+            nav a {
+                padding: 10px 0;
+                border-top: 1px solid #fff;
+            }
+
+            nav a:last-child {
+                border-bottom: 1px solid #fff;
+            }
+
+            nav.show {
+                display: flex;
+            }
+        }
+
+        /* Main content */
+        main {
+            padding: 20px;
+            max-width: 1000px;
+            margin: 20px auto;
+        }
+
+        section {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid #b2dfdb;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        section h2 {
+            margin-top: 0;
+            color: #007bff;
+        }
+
+        pre {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            color: #2c3e50;
+        }
+
+        code {
+            font-family: Consolas, "Courier New", monospace;
+            color: #d63384;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 10px;
+            }
+
+            section {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            section {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body class="relative text-gray-800">
+    <header class="bg-blue-700 text-white px-4 py-3 flex justify-between items-center shadow-lg w-full">
+        <div class="flex items-center space-x-3">
+            <a href="home.html" id="logo">
+                <img src="ITS.png" alt="logo" class="w-10 h-auto logo-spin">
+            </a>
+            <h1 class="text-2xl font-bold">IT - Secondary</h1>
+        </div>
+        <button class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars text-xl"></i>
+        </button>
+        <nav id="menu">
+            <a href="home.html" class="nav-link px-2 py-1">Trang chủ</a>
+            <a href="khoahoc.html" class="nav-link px-2 py-1">Khóa học</a>
+            <a href="AI.html" class="nav-link px-2 py-1">AI</a>
+            <a href="diendan.html" class="nav-link px-2 py-1">Diễn đàn</a>
+            <a href="phanhoi.html" class="nav-link px-2 py-1">Phản hồi</a>
+            <a href="lienhe.html" class="nav-link px-2 py-1">Liên hệ</a>
+        </nav>
+    </header>
+
+    <div class="flex flex-col md:flex-row p-4 sm:p-6 w-full max-w-6xl mx-auto">
+        <main class="w-full mx-auto max-w-4xl p-4 sm:p-6 space-y-6">
+            <section id="introduction-html" class="glass" data-aos="fade-up">
+                <h2>Giới Thiệu về HTML</h2>
+                <p>HTML (HyperText Markup Language) là ngôn ngữ đánh dấu dùng để tạo ra các trang web. HTML cung cấp cấu trúc cơ bản của trang web và cho phép các trình duyệt hiển thị nội dung.</p>
+            </section>
+            
+            <section id="basic-html" class="glass" data-aos="fade-up" data-aos-delay="100">
+                <h2>Cơ Bản về HTML</h2>
+                <p>HTML sử dụng các thẻ để cấu trúc nội dung. Ví dụ:</p>
+                <pre><code>&lt;html&gt;
+    &lt;head&gt;
+        &lt;title&gt;Tiêu Đề Trang&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+        &lt;h1&gt;Chào Mừng&lt;/h1&gt;
+        &lt;p&gt;Đây là một đoạn văn.&lt;/p&gt;
+    &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <p>Thẻ <code>&lt;html&gt;</code> là phần tử gốc, <code>&lt;head&gt;</code> chứa thông tin meta, và <code>&lt;body&gt;</code> chứa nội dung chính của trang.</p>
+            </section>
+            
+            <section id="introduction-css" class="glass" data-aos="fade-up" data-aos-delay="200">
+                <h2>Giới Thiệu về CSS</h2>
+                <p>CSS (Cascading Style Sheets) là ngôn ngữ được sử dụng để định dạng và bố cục các phần tử trên trang web. CSS giúp tạo ra giao diện đẹp mắt và dễ dàng tùy chỉnh hơn cho các trang HTML.</p>
+            </section>
+            
+            <section id="basic-css" class="glass" data-aos="fade-up" data-aos-delay="300">
+                <h2>Cơ Bản về CSS</h2>
+                <p>CSS có thể được thêm vào trang web theo ba cách:</p>
+                <ul>
+                    <li><strong>Inline CSS:</strong> CSS được viết trực tiếp trong các thẻ HTML bằng thuộc tính <code>style</code>.</li>
+                    <li><strong>Internal CSS:</strong> CSS được viết trong phần <code></code> của tài liệu HTML.</li>
+                    <li><strong>External CSS:</strong> CSS được viết trong một tệp riêng biệt và được liên kết với tài liệu HTML thông qua thẻ <code><link></code>.</li>
+                </ul>
+                <p>Ví dụ, để thay đổi màu chữ và kích thước của đoạn văn, bạn có thể sử dụng CSS như sau:</p>
+                <pre><code>&lt;p style="color: blue; font-size: 20px;"&gt;
+    Đây là một đoạn văn có màu xanh và kích thước chữ là 20px.
+&lt;/p&gt;</code></pre>
+            </section>
+            
+            <section id="examples-html-css" class="glass" data-aos="fade-up" data-aos-delay="400">
+                <h2>Ví Dụ HTML & CSS</h2>
+                <p>Dưới đây là một số ví dụ kết hợp HTML và CSS:</p>
+                <ul>
+                    <li><strong>Tiêu Đề:</strong> <code>&lt;h1 style="color: red;"&gt;Tiêu Đề Đỏ&lt;/h1&gt;</code></li>
+                    <li><strong>Đoạn văn:</strong> <code>&lt;p style="font-size: 18px;"&gt;Nội dung đoạn văn lớn hơn bình thường.&lt;/p&gt;</code></li>
+                    <li><strong>Liên kết:</strong> <code>&lt;a href="http://example.com" style="text-decoration: none;"&gt;Liên kết không gạch chân&lt;/a&gt;</code></li>
+                    <li><strong>Danh sách:</strong>
+                        <pre><code>&lt;ul style="list-style-type: square;"&gt;
+    &lt;li&gt;Mục 1&lt;/li&gt;
+    &lt;li&gt;Mục 2&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                    </li>
+                </ul>
+            </section>
+            
+            <section id="resources" class="glass" data-aos="fade-up" data-aos-delay="500">
+                <h2>Tài Nguyên</h2>
+                <p>Các tài nguyên học HTML và CSS bổ sung:</p>
+                <ul>
+                    <li><a href="https://www.w3schools.com/html/" target="_blank">W3Schools - HTML Tutorial</a></li>
+                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank">MDN Web Docs - HTML</a></li>
+                    <li><a href="https://www.w3schools.com/css/" target="_blank">W3Schools - CSS Tutorial</a></li>
+                    <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">MDN Web Docs - CSS</a></li>
+                </ul>
+            </section>
+            <section id="resources" class="glass" data-aos="fade-up" data-aos-delay="500">
+                <p>© 2025 IT - Secondary. Tất cả các quyền được bảo lưu.</p>
+            </section>
+        </main>
+    </div>
+
+    <div class="relative w-full h-16 sm:h-20 overflow-hidden mt-6 sm:mt-10">
+        <svg viewBox="0 0 500 150" preserveAspectRatio="none" class="w-full h-full">
+            <path d="M0.00,49.98 C150.00,-50.00 350.00,150.00 500.00,49.98 L500.00,150.00 L0.00,150.00 Z" style="fill: rgba(255,255,255,0.4); stroke: none;"></path>
+        </svg>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('menu');
+            menu.classList.toggle('show');
+        }
+
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.7.2/dist/vanilla-tilt.min.js"></script>
+    <script>
+        VanillaTilt.init(document.querySelectorAll(".glass"), {
+            max: 10,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.2
+        });
+    </script>
+</body>
+</html>

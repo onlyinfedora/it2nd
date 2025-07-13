@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Secondary | Khóa học - Lý Lớp 8</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        body {
+            background: linear-gradient(-45deg, #74ebd5, #42a5f5, #87CEFA, #1e88e5);
+            background-size: 400% 400%;
+            animation: gradientShift 5s ease infinite;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .nav-link:hover {
+            transform: scale(1.1);
+            transition: transform 0.3s ease-in-out;
+            color: #FFD700;
+        }
+
+        .card, .course-btn {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover, .course-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .logo-spin:hover {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(2deg); }
+            50% { transform: rotate(-2deg); }
+            75% { transform: rotate(2deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .glass {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .course-btn:active::after {
+            content: "";
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Menu toggle (giữ nguyên logic, chỉ chỉnh sửa CSS) */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                position: absolute;
+                top: 70px; /* Đảm bảo dưới header */
+                left: 0;
+                right: 0;
+                background-color: #2563eb;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                display: none;
+                z-index: 1001; /* Tăng z-index để hiển thị trên các phần tử khác */
+                padding: 10px 0;
+            }
+
+            nav a {
+                padding: 10px 0;
+                border-top: 1px solid #fff;
+            }
+
+            nav a:last-child {
+                border-bottom: 1px solid #fff;
+            }
+
+            nav.show {
+                display: flex;
+            }
+        }
+
+        /* Course cards */
+        .course-card {
+            width: 100%;
+            max-width: 700px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            margin: 10px auto;
+            transition: background-color 0.3s;
+        }
+
+        .course-card:hover {
+            background-color: #f1f1f1;
+        }
+
+        .course-card h3 {
+            font-size: 1rem;
+            margin: 0;
+            color: #1e88e5;
+        }
+
+        .course-card p {
+            flex: 1;
+            margin: 0 20px;
+            color: #444;
+            font-size: 0.95rem;
+        }
+
+        .course-card .btn {
+            background-color: #3b82f6;
+            color: white;
+            padding: 8px 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .course-card .btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .course-card {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 12px 16px;
+            }
+
+            .course-card p {
+                margin: 10px 0;
+            }
+
+            .course-card .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body class="relative text-gray-800">
+    <header class="bg-blue-700 text-white px-4 py-3 flex justify-between items-center shadow-lg w-full">
+        <div class="flex items-center space-x-3">
+            <a href="home.html" id="logo">
+                <img src="ITS.png" alt="logo" class="w-10 h-auto logo-spin">
+            </a>
+            <h1 class="text-2xl font-bold">IT - Secondary</h1>
+        </div>
+        <button class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars text-xl"></i>
+        </button>
+        <nav id="menu">
+            <a href="home.html" class="nav-link px-2 py-1">Trang chủ</a>
+            <a href="khoahoc.html" class="nav-link px-2 py-1">Khóa học</a>
+            <a href="AI.html" class="nav-link px-2 py-1">AI</a>
+            <a href="diendan.html" class="nav-link px-2 py-1">Diễn đàn</a>
+            <a href="phanhoi.html" class="nav-link px-2 py-1">Phản hồi</a>
+            <a href="lienhe.html" class="nav-link px-2 py-1">Liên hệ</a>
+        </nav>
+    </header>
+
+    <div class="flex flex-col md:flex-row p-4 sm:p-6 w-full max-w-6xl mx-auto">
+
+        <main class="w-full mx-auto max-w-4xl p-4 sm:p-6 space-y-6">
+            <section class="glass p-4 sm:p-6 rounded-2xl shadow-xl" data-aos="fade-up">
+                <h1 class="text-2xl sm:text-3xl font-bold text-blue-800 text-center mb-6">Khóa học - Lý Lớp 8</h1>
+                <div class="container">
+                    <!-- Bài 14 -->
+                    <div class="course-card card" data-aos="fade-up">
+                        <h3>Bài 14</h3>
+                        <p>Khối lượng riêng <i class="fas fa-weight-hanging"></i></p>
+                        <a href="/nd ly/b14.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 15 -->
+                    <div class="course-card card" data-aos="fade-up">
+                        <h3>Bài 15</h3>
+                        <p>Tác dụng của chất lỏng lên vật đặt trong nó <i class="fas fa-water"></i></p>
+                        <a href="/nd ly/b15.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 16 -->
+                    <div class="course-card card" data-aos="fade-up">
+                        <h3>Bài 16</h3>
+                        <p>Áp suất <i class="fas fa-tachometer-alt"></i></p>
+                        <a href="/nd ly/b16.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 17 -->
+                    <div class="course-card card" data-aos="fade-up">
+                        <h3>Bài 17</h3>
+                        <p>Áp suất chất lỏng và chất khí <i class="fas fa-gas-pump"></i></p>
+                        <a href="/nd ly/b17.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 18 -->
+                    <div class="course-card card" data-aos="fade-up">
+                        <h3>Bài 18</h3>
+                        <p>Lực có thể làm quay vật <i class="fas fa-sync-alt"></i></p>
+                        <a href="/nd ly/b18.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 19 -->
+                    <div class="course-card card" data-aos="fade-up">
+                        <h3>Bài 19</h3>
+                        <p>Đòn bẩy <i class="fas fa-balance-scale-left"></i></p>
+                        <a href="/nd ly/b19.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 20 -->
+                    <div class="course-card card" data-aos="fade-up">
+                        <h3>Bài 20</h3>
+                        <p>Sự nhiễm điện <i class="fas fa-bolt"></i></p>
+                        <a href="/nd ly/b20.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 21 -->
+                    <div class="course-card card" data-aos="fade-up">
+                        <h3>Bài 21</h3>
+                        <p>Mạch điện <i class="fas fa-project-diagram"></i></p>
+                        <a href="/nd ly/b21.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 22 -->
+                    <div class="course-card card" data-aos="fade-up">
+                        <h3>Bài 22</h3>
+                        <p>Tác dụng của dòng điện <i class="fas fa-plug"></i></p>
+                        <a href="/nd ly/b22.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 23 -->
+                    <div class="course-card card" data-aos="fade-up">
+                        <h3>Bài 23</h3>
+                        <p>Cường độ dòng điện và hiệu điện thế <i class="fas fa-charging-station"></i></p>
+                        <a href="/nd ly/b23.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 24 -->
+                    <div class="course-card card" data-aos="fade-up">
+                        <h3>Bài 24</h3>
+                        <p>Năng lượng nhiệt <i class="fas fa-fire"></i></p>
+                        <a href="/nd ly/b24.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 25 -->
+                    <div class="course-card card" data-aos="fade-up">
+                        <h3>Bài 25</h3>
+                        <p>Truyền năng lượng nhiệt <i class="fas fa-thermometer-half"></i></p>
+                        <a href="/nd ly/b25.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 26 -->
+                    <div class="course-card card" data-aos="fade-up">
+                        <h3>Bài 26</h3>
+                        <p>Sự nở vì nhiệt <i class="fas fa-expand-alt"></i></p>
+                        <a href="/nd ly/b26.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="relative w-full h-16 sm:h-20 overflow-hidden mt-6 sm:mt-10">
+        <svg viewBox="0 0 500 150" preserveAspectRatio="none" class="w-full h-full">
+            <path d="M0.00,49.98 C150.00,-50.00 350.00,150.00 500.00,49.98 L500.00,150.00 L0.00,150.00 Z" style="fill: rgba(255,255,255,0.4); stroke: none;"></path>
+        </svg>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('menu');
+            menu.classList.toggle('show');
+        }
+
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.7.2/dist/vanilla-tilt.min.js"></script>
+    <script>
+        VanillaTilt.init(document.querySelectorAll(".card, .course-btn"), {
+            max: 10,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.2
+        });
+    </script>
+</body>
+</html>

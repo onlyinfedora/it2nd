@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài Tập Trắc Nghiệm Hóa Học 8</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e8f5e9;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #2e7d32;
+    }
+    .quiz-container {
+      background: #fff;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .question h3 {
+      margin-bottom: 10px;
+    }
+    .answers label {
+      display: block;
+      margin-bottom: 5px;
+      cursor: pointer;
+    }
+    button {
+      padding: 12px 24px;
+      background-color: #2e7d32;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 10px 0;
+    }
+    button:hover {
+      background-color: #1b5e20;
+    }
+    .result {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    .correct {
+      background-color: #c8e6c9;
+      color: #1b5e20;
+    }
+    .wrong {
+      background-color: #ffcdd2;
+      color: #c62828;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Bài Tập Trắc Nghiệm Hóa Học 8</h1>
+<div class="quiz-container" id="quiz"></div>
+<button onclick="checkAnswers()">Nộp Bài</button>
+
+<script>
+  const quizData = [
+    {
+      question: "Câu 1. Nguyên tử được cấu tạo từ những hạt nào?",
+      answers: [
+        "Electron, proton, nơtron",
+        "Electron và proton",
+        "Proton và nơtron",
+        "Chỉ có electron"
+      ],
+      correct: 0
+    },
+    {
+      question: "Câu 2. Công thức hóa học của nước là gì?",
+      answers: [
+        "CO₂",
+        "H₂O",
+        "O₂",
+        "HCl"
+      ],
+      correct: 1
+    },
+    {
+      question: "Câu 3. Chất nào sau đây là đơn chất?",
+      answers: [
+        "Nước",
+        "Oxi",
+        "Muối ăn",
+        "Axit Sunfuric"
+      ],
+      correct: 1
+    },
+    {
+      question: "Câu 4. Phản ứng hóa học là quá trình",
+      answers: [
+        "Biến đổi chất này thành chất khác",
+        "Biến đổi nguyên tử thành nguyên tử khác",
+        "Phá vỡ phân tử thành nguyên tử",
+        "Biến đổi chất này thành chất khác mà không tạo ra chất mới"
+      ],
+      correct: 0
+    },
+    {
+      question: "Câu 5. Mol là lượng chất có chứa bao nhiêu nguyên tử hoặc phân tử?",
+      answers: [
+        "6,02 x 10²²",
+        "6,02 x 10²³",
+        "6,02 x 10²⁴",
+        "6,02 x 10²⁵"
+      ],
+      correct: 1
+    },
+    {
+      question: "Câu 6. Khí nào là thành phần chính của không khí?",
+      answers: [
+        "Oxi",
+        "Hiđro",
+        "Nitơ",
+        "Cacbonic"
+      ],
+      correct: 2
+    },
+    {
+      question: "Câu 7. Trong phân tử NH₃, nguyên tử Nitơ liên kết với mấy nguyên tử Hiđro?",
+      answers: [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      correct: 2
+    },
+    {
+      question: "Câu 8. Phản ứng hóa hợp là phản ứng trong đó",
+      answers: [
+        "Có nhiều chất phản ứng tạo ra một chất mới",
+        "Một chất phản ứng phân hủy thành nhiều chất",
+        "Có sự trao đổi thành phần giữa các chất",
+        "Có sự oxi hóa khử"
+      ],
+      correct: 0
+    },
+    {
+      question: "Câu 9. Chất nào sau đây dễ tan trong nước?",
+      answers: [
+        "Đường",
+        "Cát",
+        "Dầu ăn",
+        "Than đá"
+      ],
+      correct: 0
+    },
+    {
+      question: "Câu 10. Dung dịch nào dưới đây làm quỳ tím chuyển sang màu đỏ?",
+      answers: [
+        "Dung dịch NaOH",
+        "Dung dịch HCl",
+        "Nước muối",
+        "Nước cất"
+      ],
+      correct: 1
+    }
+  ];
+
+  const quizContainer = document.getElementById("quiz");
+
+  quizData.forEach((q, index) => {
+    const questionDiv = document.createElement("div");
+    questionDiv.classList.add("question");
+
+    const questionTitle = document.createElement("h3");
+    questionTitle.textContent = q.question;
+    questionDiv.appendChild(questionTitle);
+
+    const answersDiv = document.createElement("div");
+    answersDiv.classList.add("answers");
+
+    q.answers.forEach((ans, i) => {
+      const label = document.createElement("label");
+      label.innerHTML = `
+        <input type="radio" name="question${index}" value="${i}"> ${ans}
+      `;
+      answersDiv.appendChild(label);
+    });
+
+    questionDiv.appendChild(answersDiv);
+    quizContainer.appendChild(questionDiv);
+  });
+
+  function checkAnswers() {
+    const results = document.querySelectorAll(".result");
+    results.forEach(r => r.remove());
+
+    quizData.forEach((q, index) => {
+      const selected = document.querySelector(`input[name="question${index}"]:checked`);
+      const questionDiv = quizContainer.children[index];
+      let resultDiv = document.createElement("div");
+      resultDiv.classList.add("result");
+
+      if (selected) {
+        const answerIndex = parseInt(selected.value);
+        if (answerIndex === q.correct) {
+          resultDiv.textContent = "Đúng!";
+          resultDiv.classList.add("correct");
+        } else {
+          resultDiv.textContent = `Sai! Đáp án đúng là: ${q.answers[q.correct]}`;
+          resultDiv.classList.add("wrong");
+        }
+      } else {
+        resultDiv.textContent = `Bạn chưa chọn đáp án! Đáp án đúng là: ${q.answers[q.correct]}`;
+        resultDiv.classList.add("wrong");
+      }
+
+      questionDiv.appendChild(resultDiv);
+    });
+  }
+</script>
+
+</body>
+</html>

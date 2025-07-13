@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tự Luận Địa Lý</title>
+</head>
+<body>
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    background-color: #7bb3df;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #007bff;
+}
+
+.question {
+    margin-bottom: 20px;
+}
+
+button {
+    width: 100%;
+    text-align: left;
+    background-color: #000000;
+    color: white;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.content {
+    display: none;
+    padding: 10px 15px;
+    background: #f0f0f0;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #e9ecef;
+}
+
+</style>
+    <div class="container">
+        <h1>Tự Luận Địa Lý</h1>
+
+        <div class="question">
+            <button onclick="toggleContent('cau1')">Câu 1: Hoàn thành bảng thông tin về phạm vi các bộ phận vùng biển nước ta</button>
+            <div id="cau1" class="content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Các bộ phận vùng biển</th>
+                            <th>Phạm vi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Nội thủy</td>
+                            <td>Nội thủy là vùng nước tiếp giáp với bờ biển, ở phía trong đường cơ sở và là bộ phận lãnh thổ của Việt Nam</td>
+                        </tr>
+                        <tr>
+                            <td>Lãnh hải</td>
+                            <td>- Vùng biển có chiều rộng 12 hải lý tính từ đường cơ sở ra phía biển.
+                            <br>
+                                - Ranh giới của lãnh hải là biên giới quốc gia trên biển của Việt Nam.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Vùng tiếp giáp lãnh hải</td>
+                            <td>Là vùng biển tiếp liền và nằm ngoài lãnh hải Việt Nam có chiều rộng 12 hải lý tính từ ranh giới ngoài của lãnh hải.</td>
+                        </tr>
+                        <tr>
+                            <td>Vùng đặc quyền kinh tế</td>
+                            <td>Vùng biển tiếp liền và nằm ngoài lãnh hải hợp với lãnh hải thành một vùng có chiều rộng 200 hải lý tính từ đường cơ sở.</td>
+                        </tr>
+                        <tr>
+                            <td>Thềm lục địa</td>
+                            <td>Là đáy biển và lòng đất dưới đáy biển, tiếp liền và nằm ngoài lãnh hải Việt Nam, trên toàn bộ phần kéo dài tự nhiên của lãnh thổ đất liền, các đảo và quần đảo của Việt Nam cho đến mép ngoài của rìa lục địa.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+
+        <div class="question">
+            <button onclick="toggleContent('cau2')">Câu 2: Chứng minh rằng khí hậu vùng biển nước ta có tính chất nhiệt đới ẩm gió mùa?</button>
+            <div id="cau2" class="content">
+                <ul>
+                    <li>Tính chất nhiệt đới ẩm gió mùa</li>
+                    <li>Nhiệt độ trung bình năm khá cao, khoảng 26 độ C (tăng dần từ Bắc vào Nam)</li>
+                    <li>Lượng mưa trung bình năm 1100 - 1300 mm/năm</li>
+                    <li>Gió trên biển mạnh hơn trên đất liền (5-6m/s)</li>
+                    <li>Trung bình mỗi năm có 9 - 10 cơn bão xuất hiện phía Đông. Trong đó có 3 - 4 cơn bão trực tiếp đổ bộ vào đất liền Việt Nam</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="question">
+            <button onclick="toggleContent('cau3')">Câu 3: Chứng minh rằng tài nguyên sinh vật biển nước ra đa dạng và phong phú?</button>
+            <div id="cau3" class="content">
+                <ul>
+                    <p>Đa dạng và phong phú: </p> <br>
+                    <li>Thực vật: Có 600 loài rong biển, 400 loài tảo biển cùng nhiều loài cỏ biển có giá trị</li>
+                    <li>Động vật: Có 2000 loài cá, trong đó có nhiều loài có giá trị kinh tế như: cá nục, cá thu, cá chuồn,... hàng nghìn loài giáp xác (tôm, cua,..) và các loài nhuyễn thể (mực, ốc, trai, sò) hàng trăm nghìn loài chim biển,... và cùng nhiều loại có giá trị khác</li>
+                </ul>
+            </div>
+        </div>
+        <div class="question">
+            <button onclick="toggleContent('cau4')">Câu 4: Vùng biển Việt Nam là 1 phần của Biển Đông. Cho biết biển Việt Nam giáp với biển của những quốc gia nào? Nêu 2 quần đảo xa bờ trong vùng biển miền Trung nước ta?</button>
+            <div id="cau4" class="content">
+                <ul>
+                    <li>Các quốc gia giáp với biển Việt Nam là: Cam-pu-chia, Thái Lan, Ma-Lai-xi-a, Xin-ga-po, In-đô-nê-xi-a, Bru-nây, Phi-líp-pin và Trung Quốc</li>
+                    <li>Việt Nam có hai quần đảo xa bờ là: Hoàng Sa (thuộc thành phố Đà Nẵng) và Trường Sa (thuộc tỉnh Khánh Hoà)</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleContent(id) {
+    const element = document.getElementById(id);
+    if (element.style.display === "block") {
+        element.style.display = "none";
+    } else {
+        element.style.display = "block";
+    }
+}
+    </script>
+<div style="text-align: center; margin-top: 20px;">
+    <a href="home.html" style="
+        display: inline-block;
+        background-color: #091edd;
+        color: white;
+        padding: 12px 24px;
+        font-size: 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: background-color 0.3s;
+    " onmouseover="this.style.backgroundColor='#218838'" onmouseout="this.style.backgroundColor='#28a745'">
+         Quay về Trang Chủ
+    </a>
+</div>
+
+</body>
+</html>

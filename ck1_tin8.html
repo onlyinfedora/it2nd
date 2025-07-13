@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập trắc nghiệm cuối kì I</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        .question p {
+            font-size: 18px;
+            color: #444;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        button {
+            padding: 10px;
+            font-size: 16px;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        #submit-btn {
+            background-color: #007bff;
+            width: 100%;
+            font-size: 20px;
+            padding: 15px;
+        }
+
+        #submit-btn:hover {
+            background-color: #0056b3;
+        }
+
+        #restart-btn {
+            background-color: #28a745;
+            width: 48%;
+            font-size: 16px;
+        }
+
+        #restart-btn:hover {
+            background-color: #218838;
+        }
+
+        #exit-btn {
+            background-color: #dc3545;
+            width: 48%;
+            font-size: 16px;
+        }
+
+        #exit-btn:hover {
+            background-color: #c82333;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .correct {
+            color: green;
+        }
+
+        .incorrect {
+            color: red;
+        }
+
+        #timer {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bài tập trắc nghiệm cuối kì I</h1>
+    <div style="text-align:center">
+        <h4>Thời gian làm bài</h4>
+    </div>
+        <div id="timer">25:00</div>
+        <form id="quiz-form">
+            <!-- Câu hỏi trắc nghiệm -->
+            <div class="question">
+                <p>Câu 1. Ý tưởng đóng vai trò quan trò quan trọng trong lịch sử phát triển của máy tính</p>
+                <label><input type="radio" name="q1" value="a"> A. Công nghiệp hóa việc tính toán tự động</label>
+                <label><input type="radio" name="q1" value="b"> B. Cơ giới hóa việc tính toán tự động</label>
+                <label><input type="radio" name="q1" value="c"> C. Hiện đại hóa việc tính toán tự động</label>
+                <label><input type="radio" name="q1" value="d"> D. Công cụ hóa việc tính toán tự động</label>
+            </div>
+            <div class="question">
+                <p>Câu 2. Máy tính điện tử có mấy thế hệ</p>
+                <label><input type="radio" name="q2" value="a"> A. 3</label>
+                <label><input type="radio" name="q2" value="b"> B. 5</label>
+                <label><input type="radio" name="q2" value="c"> C. 4</label>
+                <label><input type="radio" name="q2" value="d"> D. 2</label>
+            </div>
+            <div class="question">
+                <p>Câu 3. Thành phần điện tử chính của máy tính ở thế hệ thứ 4 là?</p>
+                <label><input type="radio" name="q3" value="a"> A. Mạch tích hợp</label>
+                <label><input type="radio" name="q3" value="b"> B. Mạch tích hợp cỡ rất lớn</label>
+                <label><input type="radio" name="q3" value="c"> C. Bộ vi xử lí</label>
+                <label><input type="radio" name="q3" value="d"> D. Mạch tính hợp cỡ rất lớn và bộ vi xử lí</label>
+            </div>
+            <div class="question">
+                <p>Câu 4. Sự thay đổi mà máy tính mang lại trong lĩnh vực giáo dục là</p>
+                <label><input type="radio" name="q4" value="a"> A. Mua bán trực tuyến</label>
+                <label><input type="radio" name="q4" value="b"> B. Du lịch thực tế ảo</label>
+                <label><input type="radio" name="q4" value="c"> C. Dạy học trực tuyến</label>
+                <label><input type="radio" name="q4" value="d"> D. Xem phim, chơi game trực tuyến</label>
+            </div>
+            <div class="question">
+                <p>Câu 5. Cùng một bức ảnh, em hãy cho biết bức ảnh số lưu trên máy tính và bức ảnh giấy khác nhau như thế nào?</p>
+                <label><input type="radio" name="q5" value="a"> A. Ảnh số đẹp hơn ảnh giấy</label>
+                <label><input type="radio" name="q5" value="b"> B. Ảnh giấy đẹp hơn ảnh số</label>
+                <label><input type="radio" name="q5" value="c"> C. Ảnh số không tốn vật liệu và dễ dành nhân bản</label>
+                <label><input type="radio" name="q5" value="d"> D. Cả hai ảnh giống nhau</label>
+            </div>
+            <div class="question">
+                <p>Câu 6. Đâu không phải là đặc điểm của thông tin số?</p>
+                <label><input type="radio" name="q6" value="a"> A. Thông tin số có thể truy cập từ xa qua Internet</label>
+                <label><input type="radio" name="q6" value="b"> B. Thông tin số chỉ có thể truy cập ở khoảng cách gần</label>
+                <label><input type="radio" name="q6" value="c"> C. Thông tin số dễ dàng được nhân bản và chia sẻ</label>
+                <label><input type="radio" name="q6" value="d"> D. Thông tin số có thể được lan truyền tự động do nhiều thiết bị được đồng bộ với nhau</label>
+            </div>
+            <div class="question">
+                <p>Câu 7. Để xác định thông tin có đáng tin cậy hay không, em sẽ kiểm tra thông tin đó nhưu yhế nào?</p>
+                <label><input type="radio" name="q7" value="a"> A. Nếu số lượt like nhiều là thông tin đáng tin cậy</label>
+                <label><input type="radio" name="q7" value="b"> B. Nếu số lượt chia sẻ nhiều thì thông tin đáng tin cậy</label>
+                <label><input type="radio" name="q7" value="c"> C. Xem bình luận nếu nhiều người đồng tình thì thông tin đáng tin cậy</label>
+                <label><input type="radio" name="q7" value="d"> D. Xác định nguồn tin đó, nếu từ cơ quan có thẩm quyền thì là thông tin đáng tin cậy</label>
+            </div>
+            <div class="question">
+                <p>Câu 8. Trong Excel, địa chỉ nào tự động thay đổi khi sao chép công thức?</p>
+                <label><input type="radio" name="q8" value="a"> A. Địa chỉ tương đối</label>
+                <label><input type="radio" name="q8" value="b"> B. Địa chỉ chứa dữ liệu</label>
+                <label><input type="radio" name="q8" value="c"> C. Địa chỉ tuyệt đối</label>
+                <label><input type="radio" name="q8" value="d"> D. Địa chỉ của file đang làm việc</label>
+            </div>
+            <div class="question">
+                <p>Câu 9. Để giải quyết các yêu cầu của bài toán thực tế, chúng ta có thể sử dụng chức năng nào trong Excel</p>
+                <label><input type="radio" name="q9" value="a"> A. Sắp xếp và lọc dữ liệu</label>
+                <label><input type="radio" name="q9" value="b"> B. Lọc dữ liệu</label>
+                <label><input type="radio" name="q9" value="c"> C. Sắp xếp dữ liệu</label>
+                <label><input type="radio" name="q9" value="d"> D. Định dạng</label>
+            </div>
+            <div class="question">
+                <p>Câu 10. Nếu cần so sánh tỉ lệ % số học của mỗi nội dung Tin học trên tổng số học sinh được khảo sát, em sẽ dùng cách nào để thể hiện dữ liệu</p>
+                <label><input type="radio" name="q10" value="a"> A. Biểu đồ hình quạt tròn</label>
+                <label><input type="radio" name="q10" value="b"> B. Biều đồ cột</label>
+                <label><input type="radio" name="q10" value="c"> C. Biểu đồ đường thẳng</label>
+                <label><input type="radio" name="q10" value="d"> D. Đáp án khác</label>
+            </div>
+            <div class="question">
+                <p>Câu 11. Cách chuyển địa chỉ tương đối trong công thức thành địa chỉ tuyệt đối là:</p>
+                <label><input type="radio" name="q11" value="a"> A. nhấn phím S</label>
+                <label><input type="radio" name="q11" value="b"> B. nhấn phím F2</label>
+                <label><input type="radio" name="q11" value="c"> C. nhấn phím F4</label>
+                <label><input type="radio" name="q11" value="d"> D. Đáp án khác</label>
+            </div>
+            <div class="question">
+                <p>Câu 12. Giả sử trong ô C4 có công thức là C4=B4+C6. Công thức sẽ được điều chỉnh như thế nào nếu ta sao chép dữ liệu từ ô C4 và ô E6?</p>
+                <label><input type="radio" name="q12" value="a"> A. E6=D6+E8</label>
+                <label><input type="radio" name="q12" value="b"> B. E6=B4+C6</label>
+                <label><input type="radio" name="q12" value="c"> C. E6=C5+E8</label>
+                <label><input type="radio" name="q12" value="d"> D. E6=A2+C4</label>
+            </div>
+            <div class="question">
+                <p>Câu 13. Biết công thức tại ô C3 là C3=A3*$G$5. SAO CHÉP công thức đến ô E2. Khi đó ô E2 sẽ có công thức là:</p>
+                <label><input type="radio" name="q13" value="a"> A. =A3$I$3</label>
+                <label><input type="radio" name="q13" value="b"> B. =A3*$G$5</label>
+                <label><input type="radio" name="q13" value="c"> C. =$A$3*$G$5</label>
+                <label><input type="radio" name="q13" value="d"> D. =C2*$G$5</label>
+            </div>
+            <div class="question">
+                <p>Câu 14. Tình huống nào dưới đây cần sử dụng biểu đồ?</p>
+                <label><input type="radio" name="q14" value="a"> A. Khái niệm và chức năng cơ bản của máy tính</label>
+                <label><input type="radio" name="q14" value="b"> B. Thể hiện giá chứng khoán</label>
+                <label><input type="radio" name="q14" value="c"> C. Đặc trưng của máy tính</label>
+                <label><input type="radio" name="q14" value="d"> D. Cả ba đáp án đều đúng</label>
+            </div>
+            <div class="question">
+                <p>Câu 15. Khi muốn thêm 1 tiêu chi sắp xếp thì ta chọn lệnh nào dưới đây?</p>
+                <label><input type="radio" name="q15" value="a"> A. Add Level</label>
+                <label><input type="radio" name="q15" value="b"> B. Copy Level</label>
+                <label><input type="radio" name="q15" value="c"> C. Delete Level</label>
+                <label><input type="radio" name="q15" value="d"> D. Đáp án khác</label>
+            </div>
+            <div class="question">
+                <p>Câu 16. Việc sử dụng bảng mã nào sẽ không hoàn toàn đúng với thứ tự trong tiếng Việt</p>
+                <label><input type="radio" name="q16" value="a"> A. Telex</label>
+                <label><input type="radio" name="q16" value="b"> B. VNI</label>
+                <label><input type="radio" name="q16" value="c"> C. Unicode</label>
+                <label><input type="radio" name="q16" value="d"> D. Cả ba đáp án đều sai</label>
+            </div>
+            <div class="question">
+                <p>Câu 17. Công nghệ nào thay thế rơ le điện cơ?</p>
+                <label><input type="radio" name="q17" value="a"> A. Công nghệ cơ giới hóa</label>
+                <label><input type="radio" name="q17" value="b"> B. Công nghệ tự động hóa</label>
+                <label><input type="radio" name="q17" value="c"> C. Công nghệ đèn điện tử chân không</label>
+                <label><input type="radio" name="q17" value="d"> D. Công nghệ số</label>
+            </div>
+            <div class="question">
+                <p>Câu 18. Nhà toán học Babbage đã thiết kế máy tính đa năng tính toán tự động vào năm nào?</p>
+                <label><input type="radio" name="q18" value="a"> A. 1830</label>
+                <label><input type="radio" name="q18" value="b"> B. 1832</label>
+                <label><input type="radio" name="q18" value="c"> C. 1833</label>
+                <label><input type="radio" name="q18" value="d"> D. 1835</label>
+            </div>
+            <div class="question">
+                <p>Câu 19. Đâu là đặc điểm của máy tính điện - cơ đa năng?</p>
+                <label><input type="radio" name="q19" value="a"> A. Có thể hoạt động với sự can thiệp tối thiểu của con người</label>
+                <label><input type="radio" name="q19" value="b"> B. Thực hiện phép tính cộng mất gần 1s</label>
+                <label><input type="radio" name="q19" value="c"> C. Thực hiện phép tính nhân mất khoảng 6s</label>
+                <label><input type="radio" name="q19" value="d"> D. Tất cả các đáp án đều đúng</label>
+            </div>
+            <div class="question">
+                <p>Câu 20. Khi em đưa 1 bức ảnh lên trang cá nhân của mình trên MXH thì ai có quyền được xem?</p>
+                <label><input type="radio" name="q20" value="a"> A. Bạn bè ngoài đời của em</label>
+                <label><input type="radio" name="q20" value="b"> B. Những người có trong danh sách bạn bè trên MXH</label>
+                <label><input type="radio" name="q20" value="c"> C. Tất cả mọi người</label>
+                <label><input type="radio" name="q20" value="d"> D. Cả 3 đáp án đều sai</label>
+            </div>
+            <div class="question">
+                <p>Câu 21. Trong các nguồn thông tin được tìm kiếm dưới đây, đâu là nguồn thông tin đáng tin cậy?</p>
+                <label><input type="radio" name="q21" value="a"> A. Trang web bất kỳ</label>
+                <label><input type="radio" name="q21" value="b"> B. Mạng xã hội</label>
+                <label><input type="radio" name="q21" value="c"> C. Trang web của chính phủ</label>
+                <label><input type="radio" name="q21" value="d"> D. Youtube</label>
+            </div>
+            <div class="question">
+                <p>Câu 22. Trong các địa chỉ ô tính dưới đây, địa chỉ nào là địa chỉ tuyệt đối?</p>
+                <label><input type="radio" name="q22" value="a"> A. A5</label>
+                <label><input type="radio" name="q22" value="b"> B. $T$2</label>
+                <label><input type="radio" name="q22" value="c"> C. SC10</label>
+                <label><input type="radio" name="q22" value="d"> D. F$6$</label>
+            </div>
+            <div class="question">
+                <p>Câu 23. Để sắp xếp dữ liệu ở một cột theo thứ tự <b>TĂNG</b> dần em sử dụng lệnh nào</p>
+                <label><input type="radio" name="q23" value="a"> A. A to Z</label>
+                <label><input type="radio" name="q23" value="b"> B.	Z to A</label>
+                <label><input type="radio" name="q23" value="c"> C. Filter</label>
+                <label><input type="radio" name="q23" value="d"> D.	Đáp án khác</label>
+            </div>
+            <div class="question">
+                <p>Câu 24. Để lọc dữ liệu, bước đầu tiên ta</p>
+                <label><input type="radio" name="q24" value="a"> A. Chọn vùng dữ liệu cần lọc</label>
+                <label><input type="radio" name="q24" value="b"> B. Lưu bài đúng địa chỉ</label>
+                <label><input type="radio" name="q24" value="c"> C. Chọn thẻ lệnh Data</label>
+                <label><input type="radio" name="q24" value="d"> D. Định dạng văn bản cho đẹp mắt</label>
+            </div>
+            <div class="question">
+                <p>Câu 25. Để tạo biểu đồ đường thẳng ta chọn lệnh nào dưới đây?</p>
+                <label><input type="radio" name="q25" value="a"> A. Insert Pie</label>
+                <label><input type="radio" name="q25" value="b"> B. Insert Column or Bar Chart</label>
+                <label><input type="radio" name="q25" value="c"> C. Doughnut Chart</label>
+                <label><input type="radio" name="q25" value="d"> D. Insert Line or Area Chart</label>
+            </div>
+            <div class="question">
+                <p>Câu 26. Cách nhập kí hiệu $ cho địa chỉ tuyệt đối là?</p>
+                <label><input type="radio" name="q26" value="a"> A. Gõ kí hiệu $ từ bàn phím khi nhập địa chỉ ô</label>
+                <label><input type="radio" name="q26" value="b"> B. Sau khi nhập địa chỉ tương đối, nhấn F4 để chuyển thành địa chỉ tuyệt đối</label>
+                <label><input type="radio" name="q26" value="c"> C. Sau khi nhập địa chỉ tương đối, nhấn F2 để chuyển thành địa chỉ tuyệt đối</label>
+                <label><input type="radio" name="q26" value="d"> D. Thực hiện được theo cả 2 cách A và B</label>
+            </div>
+            <div class="question">
+                <p>Câu 27. Trong Excel, khi cần quan sát xu hướng tăng giảm của dữ liệu theo thời gian em sử dụng dạng biểu đồ nào?</p>
+                <label><input type="radio" name="q27" value="a"> A. Cột</label>
+                <label><input type="radio" name="q27" value="b"> B. Đoạn thẳng</label>
+                <label><input type="radio" name="q27" value="c"> C. Quạt tròn</label>
+                <label><input type="radio" name="q27" value="d"> D. Tất cả dạng trên</label>
+            </div>
+            <div class="question">
+                <p>Câu 28. Để bỏ lọc dữ liệu nhưng vẫn còn  trong chế độ lọc, ta chọn lệnh?</p>
+                <label><input type="radio" name="q28" value="a"> A. Select All</label>
+                <label><input type="radio" name="q28" value="b"> B. Filter</label>
+                <label><input type="radio" name="q28" value="c"> C. Sort</label>
+                <label><input type="radio" name="q28" value="d"> D. Đáp án khác</label>
+            </div>
+            <div class="question">
+                <p>Câu 29. Phát biểu nào dưới đây là sai về sắp xếp dữ lệu trong phần mềm bảng tính?</p>
+                <label><input type="radio" name="q29" value="a"> A. Có thể sắp xê theo dữ liệu ở một cột</label>
+                <label><input type="radio" name="q29" value="b"> B. Có thể sắp xếp theo dữ liệu ở nhiều cột</label>
+                <label><input type="radio" name="q29" value="c"> C. Chỉ có thể sắp xếp dữ lệu kiểu chữ</label>
+                <label><input type="radio" name="q29" value="d"> D. Có thể sắp xếp dữ liệu kí tự theo thứ tự trong bảng chữ cái</label>
+            </div>
+            <div class="question">
+                <p>Câu 30. Năm 1943, Howard Aiken đã chế tạo thành công?</p>
+                <label><input type="radio" name="q30" value="a"> A. Máy tính cơ giới hóa</label>
+                <label><input type="radio" name="q30" value="b"> B.	Máy tính cơ học Pascal</label>
+                <label><input type="radio" name="q30" value="c"> C. Máy tính điều khiển tuần tự tự động</label>
+                <label><input type="radio" name="q30" value="d"> D. Đáp án khác</label>
+            </div>
+
+        </form>
+        <div class="buttons">
+            <button id="restart-btn" type="button" onclick="restartQuiz()">Làm lại</button>
+            <button id="exit-btn"><a href="home.html">Về trang chủ</a></button>
+        </div>
+        <div style="text-align: center;">
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Nộp bài tập</button>
+        </div>
+        <div id="result"></div>
+    </div>
+    <style>
+        a {
+            color : white;
+            font-size: 15px;
+        }
+    </style>
+    <script>
+const answers = {
+        q1: 'b',
+        q2: 'b',
+        q3: 'd',
+        q4: 'c',
+        q5: 'c',
+        q6: 'b',
+        q7: 'd',
+        q8: 'a',
+        q9: 'a',
+        q10:'a',
+        q11:'c',
+        q12:'a',
+        q13:'d',
+        q14:'b',
+        q15:'a',
+        q16:'c',
+        q17:'c',
+        q18:'c',
+        q19:'d',
+        q20:'b',
+        q21:'c',
+        q22:'b',
+        q23:'a',
+        q24:'a',
+        q25:'d',
+        q26:'d',
+        q27:'b',
+        q28:'a',
+        q29:'c',
+        q30:'c'
+    };
+        let timer;
+        let timeLeft = 25 * 60; // 1 minute in seconds
+
+        function startTimer() {
+            timer = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    alert("Hết thời gian!");
+                    submitQuiz(); // Automatically submit quiz when time is up
+                } else {
+                    timeLeft--;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function submitQuiz() {
+            clearInterval(timer);
+            const form = document.getElementById('quiz-form');
+            const formData = new FormData(form);
+
+            for (const [question, answer] of Object.entries(answers)) {
+                const questionElement = document.querySelector(`[name="${question}"]`).closest('.question');
+                const selectedAnswer = formData.get(question);
+
+                if (selectedAnswer === answer) {
+                    questionElement.style.color = 'green';
+                } else if (selectedAnswer) {
+                    questionElement.style.color = 'red';
+                    const correctLabel = questionElement.querySelector(`input[value="${answer}"]`).closest('label');
+                    correctLabel.style.color = 'green';
+                }
+            }
+
+            document.getElementById('result').textContent = 'Bài tập đã nộp. Xem kết quả bên dưới.';
+            document.querySelector('.buttons').style.display = 'flex';
+        }
+
+        function restartQuiz() {
+            location.reload();
+        }
+
+        startTimer();
+    </script>
+</body>
+</html>

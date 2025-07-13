@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 7: Tính toán tự động trên trang tính</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.0/codemirror.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8ff;
+            display: flex;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column; 
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+        }
+
+        .left-section, .right-section {
+            padding: 10px;
+        }
+
+        .left-section {
+            background-color: #f7f7f7;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .lesson-content {
+            margin-bottom: 20px;
+        }
+
+        .lesson-content h2, .lesson-content h3 {
+            color: red; /* Làm nổi bật tiêu đề bằng màu đỏ */
+        }
+
+        .question-box {
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+        }
+
+        .right-section {
+            background-color: #f0f0f0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .editor-container {
+            margin-bottom: 20px;
+        }
+
+        .CodeMirror {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            height: 200px; /* Giảm chiều cao cho thiết bị di động */
+        }
+
+        button {
+            padding: 10px;
+            font-size: 16px;
+            color: #fff;
+            background-color: #007bff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin: 5px 0; /* Căn lề trên và dưới cho nút */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 100%; /* Đặt chiều rộng nút là 100% */
+        }
+
+        button:hover {
+            background-color: #0056b3;
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            background-color: #004085;
+            transform: translateY(2px);
+        }
+
+        .input-output-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .input-container, .output-container, .expected-output-container {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            background-color: #fff;
+            min-height: 100px;
+            white-space: pre-wrap;
+        }
+
+        select, textarea {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        #result-message {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .left-section, .right-section {
+                width: 100%;
+            }
+
+            .CodeMirror {
+                height: 150px; /* Giảm chiều cao cho thiết bị nhỏ hơn */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div style="text-align: left; margin-top: 20px;">
+    <a href="https://itsecondary.vercel.app/tin7.html" class="btn" style="background-color: #2ecc71;">Quay về khóa học</a>
+</div>
+    <div class="container">
+        <div class="left-section">
+            <div class="lesson-content">
+                <h2>Bài 7: Tính toán tự động trên trang tính</h2>
+                <h3>1. Kiểu dữ liệu trên bảng tính</h3>
+                <p>
+                    Dữ liệu trên bảng tính có thể là các kiểu dữ liệu sau: <br>
+                    - Số: Dữ liệu số có thể là số nguyên hoặc số thực. <br>
+                    - Văn bản: Dữ liệu văn bản là dữ liệu không phải là số. <br>
+                    - Ngày tháng: Dữ liệu ngày tháng là dữ liệu biểu diễn ngày tháng. <br>
+                    - Công thức: Công thức là một biểu thức tính toán dựa trên các giá trị khác. <br>
+                    - Công thức luôn bắt đầu bằng dấu "=", sau đó là biểu thức tính toán. <br>  
+                </p>
+                <h3>2. Công thức trong bảng tính</h3>
+                <p>
+                   Khi nhập công thức vào ô tính, nếu tính toán với giá trị các ô dữ liệu khác thì trong công thức cần ghi địa chỉ của ô dữ liệu tương ứng. <br>
+                   Phần mềm bảng tính sẽ <b>tự động tính toán</b> và cập nhật kết quả nếu có thay đổi
+                </p>
+                <h3>Sao chép ô tính chứa công thức</h3>
+                <p>
+                    Khi sao chép ô tính chứa công thức, phần mềm bảng tính sẽ tự động cập nhật lại địa chỉ ô dữ liệu trong công thức sao chép. <br>
+                    Chức năng tính toán tự động của phần mềm bảng tính còn được thể hiện khi sao chép công thức.
+                </p>
+            </div>
+        </div>
+    </div>
+    <button><a href="https://itsecondary.vercel.app/b1-16%20tin%207/b7.html">Làm bài tập ở đây</a></button>
+<style>
+    a {
+        appearance: none;   
+        color : rgb(255, 255, 255);
+        font-size: 20px;
+    }
+</style>
+    </body>
+    </body>
+</html>

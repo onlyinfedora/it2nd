@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài Tập Trắc Nghiệm Vật lý CK2</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .quiz-container {
+      background: #fff;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .question h3 {
+      margin-bottom: 10px;
+    }
+    .answers label {
+      display: block;
+      margin-bottom: 5px;
+      cursor: pointer;
+    }
+    button {
+      padding: 12px 24px;
+      background-color: #007BFF;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 10px 0;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .result {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    .correct {
+      background-color: #d4edda;
+      color: #155724;
+    }
+    .wrong {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Ôn tập Vật lý cuối kỳ 2</h1>
+<div class="quiz-container" id="quiz"></div>
+<button onclick="checkAnswers()">Nộp Bài</button>
+
+<script>
+    const quizData = [
+        {
+            question: "Câu 1: Năng lượng nhiệt của một vật là",
+            answers: [
+                "Tổng nhiệt lượng của các phân tử tạo nên vật.",
+                "Tổng động năng của các phân tử tạo nên vật.",
+                "Tổng thế năng của các phân tử tạo nên vật.",
+                "Nhiệt lượng của vật."
+            ],
+            correct: 1
+        },
+        {
+            question: "Câu 2: Cách nào sau đây không làm thay đổi nhiệt năng của một vật?",
+            answers: [
+                "Nung nóng một vật.",
+                "Cọ xát với vật khác.",
+                "Đặt vào môi trường có nhiệt độ cao hơn.",
+                "Đặt vào môi trường có nhiệt độ bằng với nhiệt độ vật."
+            ],
+            correct: 3
+        },
+        {
+            question: "Câu 3: Nội năng của một vật là",
+            answers: [
+                "Tổng động năng và thế năng của các phân tử tạo nên vật.",
+                "Tổng động năng của các phân tử tạo nên vật.",
+                "Tổng thế năng của các phân tử tạo nên vật.",
+                "Tổng động năng và thế năng của vật."
+            ],
+            correct: 0
+        },
+        {
+            question: "Câu 4: Khi chuyển động nhiệt của phân tử tạo nên vật nhanh lên thì đại lượng nào của vật không thay đổi?",
+            answers: [
+                "Nhiệt độ.",
+                "Khối lượng.",
+                "Động năng.",
+                "Nhiệt năng."
+            ],
+            correct: 1
+        },
+        {
+            question: "Câu 5: Nung nóng một cục sắt thả vào chậu nước lạnh, nước nóng lên, cục sắt nguội đi. Trong quá trình này có sự chuyển hóa năng lượng",
+            answers: [
+                "Từ cơ năng sang nhiệt năng.",
+                "Từ nhiệt năng sang nhiệt năng.",
+                "Từ cơ năng sang cơ năng.",
+                "Từ nhiệt năng sang cơ năng."
+            ],
+            correct: 1
+        },
+        {
+            question: "Câu 6: Đối lưu là sự truyền nhiệt bằng các dòng",
+            answers: [
+                "Chất lỏng hoặc chất khí.",
+                "Chất rắn.",
+                "Chất lỏng.",
+                "Chất khí."
+            ],
+            correct: 0
+        },
+        {
+            question: "Câu 7: Nguyên nhân gây hiệu ứng nhà kính: Năng lượng do các tia nhiệt của Mặt trời truyền từ ngoài vào bên trong nhà kính .............. năng lượng do các tia nhiệt từ bên trong nhà kính truyền ra ngoài.",
+            answers: [
+                "Nhỏ hơn.",
+                "Bằng.",
+                "Lớn hơn.",
+                "Lúc thì lớn hơn, lúc thì nhỏ hơn."
+            ],
+            correct: 2
+        },
+        {
+            question: "Câu 8: Trong những ngày rét, sờ vào kim loại ta thấy lạnh. Hình thức truyền nhiệt đã xảy ra là",
+            answers: [
+                "Đối lưu.",
+                "Dẫn nhiệt.",
+                "Bức xạ nhiệt.",
+                "Dẫn nhiệt và bức xạ nhiệt."
+            ],
+            correct: 1
+        },
+        {
+            question: "Câu 9: Ở xứ lạnh, tại sao người ta thường làm cửa sổ có hai hay ba lớp kính?",
+            answers: [
+                "Để giảm sự mất nhiệt trong nhà vì không khí giữa hai tấm kính cách nhiệt tốt.",
+                "Để tăng nhiệt độ trong nhà vì không khí giữa hai tấm kính dẫn nhiệt tốt.",
+                "Để tăng thêm bề dày của kính.",
+                "Để tránh gió lạnh thổi vào nhà."
+            ],
+            correct: 0
+        },
+        {
+            question: "Câu 10: Vào mùa đông áo bông giữ ấm được cơ thể, vì",
+            answers: [
+                "Bông xốp nên bên trong áo bông có chứa không khí, mà không khí dẫn nhiệt kém nên hạn chế sự dẫn nhiệt từ cơ thể ra bên ngoài.",
+                "Sợi bông dẫn nhiệt kém nên hạn chế sự truyền nhiệt từ không khí lạnh bên ngoài vào cơ thể.",
+                "Áo bông truyền cho cơ thể nhiều nhiệt lượng hơn áo thường.",
+                "Khi ta vận động các sợi bông cọ xát vào nhau làm tăng nhiệt độ bên trong áo bông."
+            ],
+            correct: 0
+        },
+        {
+            question: "Câu 11: Khi nút thủy tinh của một lọ thủy tinh bị kẹt, phải mở nút bằng cách",
+            answers: [
+                "Làm nóng nút.",
+                "Làm nóng cổ lọ.",
+                "Làm lạnh cổ lọ.",
+                "Làm lạnh đáy lọ."
+            ],
+            correct: 1
+        },
+        {
+            question: "Câu 12: Bánh xe đạp khi bơm căng, nếu để ngoài trưa nắng sẽ dễ bị nổ, vì nhiệt độ tăng lên làm cho",
+            answers: [
+                "Vỏ bánh xe co lại.",
+                "Ruột bánh xe nở ra.",
+                "Không khí trong ruột bánh xe co lại.",
+                "Không khí trong ruột bánh xe nở ra."
+            ],
+            correct: 3
+        },
+        {
+            question: "Câu 13: Hai cốc thủy tinh chồng lên nhau bị khít lại. Người ta làm cách nào để tách rời hai cốc thủy tinh?",
+            answers: [
+                "Ngâm cả hai cốc vào nước nóng.",
+                "Ngâm cốc dưới vào nước nóng, cốc trên thả nước đá vào.",
+                "Ngâm cả hai cốc vào nước lạnh.",
+                "Ngâm cốc dưới vào nước lạnh, cốc trên đổ nước nóng."
+            ],
+            correct: 1
+        },
+        {
+            question: "Câu 14: Sắp xếp các chất nở vì nhiệt theo thứ tự từ ít tới nhiều.",
+            answers: [
+                "Rắn, lỏng, khí.",
+                "Rắn, khí, lỏng.",
+                "Khí, lỏng, rắn.",
+                "Khí, rắn, lỏng."
+            ],
+            correct: 0
+        },
+        {
+            question: "Câu 15: Khi đặt bình cầu đựng nước vào nước nóng, người ta thấy mực chất lỏng trong ống thủy tinh lúc đầu tụt xuống một ít, sau đó mới dâng lên cao hơn mức ban đầu. Điều đó chứng tỏ:",
+            answers: [
+                "Thể tích của nước tăng nhiều hơn thể tích của bình.",
+                "Thể tích của nước tăng ít hơn thể tích của bình.",
+                "Thể tích của nước tăng, của bình không tăng.",
+                "Thể tích của bình tăng trước, của nước tăng sau và tăng nhiều hơn."
+            ],
+            correct: 3
+        },
+        {
+            question: "Câu 16: Dòng điện là:",
+            answers: [
+                "Dòng các điện tích dương chuyển động tự do.",
+                "Dòng các điện tích âm chuyển động tự do.",
+                "Dòng các điện tích dịch chuyển có hướng.",
+                "Dòng các nguyên tử chuyển động có hướng."
+            ],
+            correct: 2
+        },
+        {
+            question: "Câu 17: Không có dòng điện chạy qua vật nào dưới đây?",
+            answers: [
+                "Quạt điện đang quay liên tục.",
+                "Bóng đèn điện đang phát sáng.",
+                "Thước nhựa đang bị nhiễm điện.",
+                "Xe đạp điện đang chuyển động trên đường."
+            ],
+            correct: 2
+        },
+        {
+            question: "Câu 18: Một thanh thủy tinh sau khi cọ xát với một mảnh lụa thì thanh thủy tinh mang điện tích dương, nguyên nhân là do",
+            answers: [
+                "Thanh thủy tinh nhận thêm electron.",
+                "Thanh thủy tinh bị mất bớt electron.",
+                "Thanh thủy tinh bị mất bớt điện tích dương.",
+                "Thanh thủy tinh nhận thêm điện tích dương."
+            ],
+            correct: 1
+        },
+        {
+            question: "Câu 19: Sau một thời gian hoạt động, cánh quạt bị dính nhiều bụi vì:",
+            answers: [
+                "Cánh quạt cọ xát với không khí, bị nhiễm điện nên hút nhiều bụi.",
+                "Cánh quạt bị ẩm nên hút nhiều bụi.",
+                "Một số chất nhờn trong không khí đọng lại ở cánh quạt và hút nhiều bụi.",
+                "Bụi có chất keo nên bám vào cánh quạt."
+            ],
+            correct: 0
+        },
+        {
+            question: "Câu 20: Những ngày hanh khô, khi chải tóc khô bằng lược nhựa thì nhiều sợi tóc bị lược nhựa hút kéo thẳng ra vì:",
+            answers: [
+                "Khi chải lược nhựa chuyển động thẳng kéo sợi tóc thẳng ra.",
+                "Các sợi tóc trơn hơn và bị lược nhựa kéo thẳng ra.",
+                "Tóc đang rối, dùng lược nhựa chải thì tóc bị kéo thẳng ra.",
+                "Khi cọ xát với tóc, lược nhựa bị nhiễm điện nên nó hút và kéo các sợi tóc thẳng ra."
+            ],
+            correct: 3
+        },
+        {
+            question: "Câu 21: Bóng đèn nào có thể tiết kiệm điện năng lượng nhất?",
+            answers: [
+                "Đèn sợi đốt",
+                "Đèn huỳnh quang",
+                "Đèn halogen",
+                "Đèn LED"
+            ],
+            correct: 3
+        },
+        {
+            question: "Câu 22: Điền cụm từ thích hợp vào chỗ trống: Để mô tả mạch điện, người ta dùng ..............., dựa vào đó có thể biến được các thiết bị điện xuất hiện ở trong mạch điện.",
+            answers: [
+                "ký hiệu thiết bị điện",
+                "sơ đồ mạch điện",
+                "dây dẫn điện",
+                "nguồn điện"
+            ],
+            correct: 1
+        },
+        {
+            question: "Câu 23: Thiết bị điện nào không phải là thiết bị an toàn?",
+            answers: [
+                "cầu chì",
+                "điôt",
+                "rơle",
+                "cầu dao tự động"
+            ],
+            correct: 1
+        },
+    ];
+
+  const quizContainer = document.getElementById("quiz");
+
+  quizData.forEach((q, index) => {
+    const questionDiv = document.createElement("div");
+    questionDiv.classList.add("question");
+
+    const questionTitle = document.createElement("h3");
+  questionTitle.innerHTML = q.question; 
+  questionDiv.appendChild(questionTitle);
+
+    const answersDiv = document.createElement("div");
+    answersDiv.classList.add("answers");
+
+    q.answers.forEach((ans, i) => {
+      const label = document.createElement("label");
+      label.innerHTML = `
+        <input type="radio" name="question${index}" value="${i}"> ${ans}
+      `;
+      answersDiv.appendChild(label);
+    });
+
+    questionDiv.appendChild(answersDiv);
+    quizContainer.appendChild(questionDiv);
+  });
+
+  function checkAnswers() {
+    const results = document.querySelectorAll(".result");
+    results.forEach(r => r.remove());
+
+    quizData.forEach((q, index) => {
+      const selected = document.querySelector(`input[name="question${index}"]:checked`);
+      const questionDiv = quizContainer.children[index];
+      let resultDiv = document.createElement("div");
+      resultDiv.classList.add("result");
+
+      if (selected) {
+        const answerIndex = parseInt(selected.value);
+        if (answerIndex === q.correct) {
+          resultDiv.textContent = "Đúng!";
+          resultDiv.classList.add("correct");
+        } else {
+          resultDiv.textContent = `Sai! Đáp án đúng là: ${q.answers[q.correct]}`;
+          resultDiv.classList.add("wrong");
+        }
+      } else {
+        resultDiv.textContent = `Bạn chưa chọn đáp án! Đáp án đúng là: ${q.answers[q.correct]}`;
+        resultDiv.classList.add("wrong");
+      }
+
+      questionDiv.appendChild(resultDiv);
+    });
+  }
+</script>
+<div style="text-align: center; margin-top: 20px;">
+  <button onclick="window.print()" style="
+      background-color: #007bff;
+      color: white;
+      padding: 12px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-right: 10px;
+  ">
+      In bài
+  </button>
+
+  <a href="tluanly8.html" style="
+      display: inline-block;
+      background-color: #091edd;
+      color: white;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 0.3s;
+  " onmouseover="this.style.backgroundColor='#218838'" onmouseout="this.style.backgroundColor='#28a745'">
+       Xem phần tự luận
+  </a>
+</div>
+</body>
+</body>
+</html>

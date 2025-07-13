@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Secondary</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        body {
+            background: linear-gradient(-45deg, #74ebd5, #42a5f5, #87CEFA, #1e88e5);
+            background-size: 400% 400%;
+            animation: gradientShift 5s ease infinite;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .nav-link:hover {
+            transform: scale(1.1);
+            transition: transform 0.3s ease-in-out;
+            color: #FFD700;
+        }
+
+        .card, .course-card, .course-btn {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover, .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .course-btn:hover {
+            background-color: #2563EB;
+        }
+
+        .logo-spin:hover {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(2deg); }
+            50% { transform: rotate(-2deg); }
+            75% { transform: rotate(2deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .glass {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .course-btn:active::after {
+            content: "";
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .course-img {
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            border-radius: 8px;
+            height: 250px;
+            width: 100%;
+        }
+
+        .course-tag {
+            background-color: #2563EB;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            margin-right: 5px;
+        }
+
+        @media (max-width: 640px) {
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            .course-btn {
+                padding: 8px 16px;
+                font-size: 0.875rem;
+            }
+        }
+    </style>
+</head>
+<body class="relative text-gray-800">
+    <header class="bg-blue-700 text-white px-4 py-3 flex justify-between items-center shadow-lg">
+        <div class="flex items-center space-x-3">
+            <a href="home.html" id="logo">
+                <img src="ITS.png" alt="logo" class="w-10 h-auto logo-spin">
+            </a>
+            <h1 class="text-2xl font-bold">IT - Secondary</h1>
+        </div>
+        <button id="menu-toggle" class="block md:hidden text-white focus:outline-none">
+            <i class="fas fa-bars text-xl"></i>
+        </button>
+        <nav id="menu" class="hidden md:flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-4 text-sm sm:text-base w-full md:w-auto mt-3 md:mt-0">
+            <a href="home.html" class="nav-link px-2 py-1">Trang chủ</a>
+            <a href="khoahoc.html" class="nav-link px-2 py-1">Khóa học</a>
+            <a href="AI.html" class="nav-link px-2 py-1">AI</a>
+            <a href="diendan.html" class="nav-link px-2 py-1">Diễn đàn</a>
+            <a href="phanhoi.html" class="nav-link px-2 py-1">Phản hồi</a>
+            <a href="lienhe.html" class="nav-link px-2 py-1">Liên hệ</a>
+        </nav>
+    </header>
+
+    <div class="flex flex-col md:flex-row p-4 sm:p-6">
+
+        <main class="w-full mx-auto max-w-5xl p-4 sm:p-6 space-y-6">
+            <section class="glass p-4 sm:p-6 rounded-2xl shadow-xl" data-aos="fade-up">
+                <h1 class="text-2xl sm:text-3xl font-bold text-blue-800 text-center mb-6">Tài liệu học Tin học</h1>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+                    <!-- Học lập trình web -->
+                    <div class="course-card bg-white/90 p-3 sm:p-4 rounded-2xl shadow-lg glass" data-aos="fade-up" data-aos-delay="100">
+                        <img src="web.png" alt="Học lập trình web" class="course-img mb-4 rounded-lg">
+                        <h2 class="text-lg sm:text-xl font-bold text-blue-800 mb-2">Học lập trình web</h2>
+                        <p class="text-gray-700 text-sm sm:text-base mb-4">Tài liệu hướng dẫn xây dựng trang web từ cơ bản đến nâng cao bằng HTML, CSS, và JavaScript.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="course-tag bg-blue-600 text-white text-xs sm:text-sm px-2 py-1 rounded-full">Web</span>
+                            <a href="web.html" class="course-btn bg-blue-700 text-white text-xs sm:text-sm font-semibold py-2 sm:py-3 px-4 rounded-lg relative">Xem ngay</a>
+                        </div>
+                    </div>
+
+                    <!-- Học lập trình C++ -->
+                    <div class="course-card bg-white/90 p-3 sm:p-4 rounded-2xl shadow-lg glass" data-aos="fade-up" data-aos-delay="200">
+                        <img src="c++.png" alt="Học lập trình C++" class="course-img mb-4 rounded-lg">
+                        <h2 class="text-lg sm:text-xl font-bold text-blue-800 mb-2">Học lập trình C++</h2>
+                        <p class="text-gray-700 text-sm sm:text-base mb-4">Tài liệu về lập trình hướng đối tượng và các khái niệm nâng cao trong C++.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="course-tag bg-blue-600 text-white text-xs sm:text-sm px-2 py-1 rounded-full">C++</span>
+                            <a href="cpp.html" class="course-btn bg-blue-700 text-white text-xs sm:text-sm font-semibold py-2 sm:py-3 px-4 rounded-lg relative">Xem ngay</a>
+                        </div>
+                    </div>
+
+                    <!-- Học lập trình Python -->
+                    <div class="course-card bg-white/90 p-3 sm:p-4 rounded-2xl shadow-lg glass" data-aos="fade-up" data-aos-delay="300">
+                        <img src="python.png" alt="Học lập trình Python" class="course-img mb-4 rounded-lg">
+                        <h2 class="text-lg sm:text-xl font-bold text-blue-800 mb-2">Học lập trình Python</h2>
+                        <p class="text-gray-700 text-sm sm:text-base mb-4">Tài liệu Python từ cơ bản đến nâng cao, hướng dẫn phát triển ứng dụng và sử dụng thư viện.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="course-tag bg-blue-600 text-white text-xs sm:text-sm px-2 py-1 rounded-full">Python</span>
+                            <a href="py.html" class="course-btn bg-blue-700 text-white text-xs sm:text-sm font-semibold py-2 sm:py-3 px-4 rounded-lg relative">Xem ngay</a>
+                        </div>
+                    </div>
+                     <div class="course-card bg-white/90 p-3 sm:p-4 rounded-2xl shadow-lg glass" data-aos="fade-up" data-aos-delay="300">
+                        <img src="mosword.png" alt="Học MOS" class="course-img mb-4 rounded-lg">
+                        <h2 class="text-lg sm:text-xl font-bold text-blue-800 mb-2">Học MOS Word</h2>
+                        <p class="text-gray-700 text-sm sm:text-base mb-4">Tài liệu kèm học MOS Word với số điểm tuyệt đối 1000</p>
+                        <div class="flex justify-between items-center">
+                            <span class="course-tag bg-blue-600 text-white text-xs sm:text-sm px-2 py-1 rounded-full">Mos Word 2019</span>
+                            <a href="updating.html" class="course-btn bg-blue-700 text-white text-xs sm:text-sm font-semibold py-2 sm:py-3 px-4 rounded-lg relative">Xem ngay</a>
+                        </div>
+                    </div>
+                    <div class="course-card bg-white/90 p-3 sm:p-4 rounded-2xl shadow-lg glass" data-aos="fade-up" data-aos-delay="300">
+                        <img src="mosexcel.png" alt="Học MOS" class="course-img mb-4 rounded-lg">
+                        <h2 class="text-lg sm:text-xl font-bold text-blue-800 mb-2">Học MOS excel</h2>
+                        <p class="text-gray-700 text-sm sm:text-base mb-4">Tài liệu kèm học MOS Excel với số điểm tuyệt đối 1000</p>
+                        <div class="flex justify-between items-center">
+                            <span class="course-tag bg-blue-600 text-white text-xs sm:text-sm px-2 py-1 rounded-full">Mos Excel 2019</span>
+                            <a href="mos_excel.html" class="course-btn bg-blue-700 text-white text-xs sm:text-sm font-semibold py-2 sm:py-3 px-4 rounded-lg relative">Xem ngay</a>
+                        </div>
+                    </div>
+                    <div class="course-card bg-white/90 p-3 sm:p-4 rounded-2xl shadow-lg glass" data-aos="fade-up" data-aos-delay="300">
+                        <img src="mosppt.png" alt="Học MOS" class="course-img mb-4 rounded-lg">
+                        <h2 class="text-lg sm:text-xl font-bold text-blue-800 mb-2">Học MOS PPT</h2>
+                        <p class="text-gray-700 text-sm sm:text-base mb-4">Tài liệu kèm học MOS Powerpoint với số điểm tuyệt đối 1000</p>
+                        <div class="flex justify-between items-center">
+                            <span class="course-tag bg-blue-600 text-white text-xs sm:text-sm px-2 py-1 rounded-full">Mos PPT 2019</span>
+                            <a href="updating.html" class="course-btn bg-blue-700 text-white text-xs sm:text-sm font-semibold py-2 sm:py-3 px-4 rounded-lg relative">Xem ngay</a>
+                        </div>
+                    </div>
+                     <div class="course-card bg-white/90 p-3 sm:p-4 rounded-2xl shadow-lg glass" data-aos="fade-up" data-aos-delay="300">
+                        <img src="ic3lv1.png" alt="Học IC3" class="course-img mb-4 rounded-lg">
+                        <h2 class="text-lg sm:text-xl font-bold text-blue-800 mb-2">Học IC3 GS6 Level 1</h2>
+                        <p class="text-gray-700 text-sm sm:text-base mb-4">Tài liệu kèm phần kiểm tra kiến thức IC3 đầy đủ, giúp đạt chứng chỉ IC3 với số điểm tuyệt đối 1000</p>
+                        <div class="flex justify-between items-center">
+                            <span class="course-tag bg-blue-600 text-white text-xs sm:text-sm px-2 py-1 rounded-full">IC3 Level 1 - Test 1</span>
+                            <a href="ic3_lv1_t1.html" class="course-btn bg-blue-700 text-white text-xs sm:text-sm font-semibold py-2 sm:py-3 px-4 rounded-lg relative">Xem ngay</a>
+                        </div>
+                    </div>
+                    <div class="course-card bg-white/90 p-3 sm:p-4 rounded-2xl shadow-lg glass" data-aos="fade-up" data-aos-delay="300">
+                        <img src="ic3lv1.png" alt="Học IC3" class="course-img mb-4 rounded-lg">
+                        <h2 class="text-lg sm:text-xl font-bold text-blue-800 mb-2">Học IC3 GS6 Level 1</h2>
+                        <p class="text-gray-700 text-sm sm:text-base mb-4">Tài liệu kèm phần kiểm tra kiến thức IC3 đầy đủ, giúp đạt chứng chỉ IC3 với số điểm tuyệt đối 1000</p>
+                        <div class="flex justify-between items-center">
+                            <span class="course-tag bg-blue-600 text-white text-xs sm:text-sm px-2 py-1 rounded-full">IC3 Level 1 - Test 2</span>
+                            <a href="ic3_lv1_t2.html" class="course-btn bg-blue-700 text-white text-xs sm:text-sm font-semibold py-2 sm:py-3 px-4 rounded-lg relative">Xem ngay</a>
+                        </div>
+                    </div>
+                    <div class="course-card bg-white/90 p-3 sm:p-4 rounded-2xl shadow-lg glass" data-aos="fade-up" data-aos-delay="300">
+                        <img src="ic3lv2.png" alt="Học IC3" class="course-img mb-4 rounded-lg">
+                        <h2 class="text-lg sm:text-xl font-bold text-blue-800 mb-2">Học IC3 GS6 Level 2</h2>
+                        <p class="text-gray-700 text-sm sm:text-base mb-4">Tài liệu kèm phần kiểm tra kiến thức IC3 đầy đủ, giúp đạt chứng chỉ IC3 với số điểm tuyệt đối 1000</p>
+                        <div class="flex justify-between items-center">
+                            <span class="course-tag bg-blue-600 text-white text-xs sm:text-sm px-2 py-1 rounded-full">IC3 Level 2 - Test 1</span>
+                            <a href="updating.html" class="course-btn bg-blue-700 text-white text-xs sm:text-sm font-semibold py-2 sm:py-3 px-4 rounded-lg relative">Xem ngay</a>
+                        </div>
+                    </div>
+                    <div class="course-card bg-white/90 p-3 sm:p-4 rounded-2xl shadow-lg glass" data-aos="fade-up" data-aos-delay="300">
+                        <img src="ic3lv2.png" alt="Học IC3" class="course-img mb-4 rounded-lg">
+                        <h2 class="text-lg sm:text-xl font-bold text-blue-800 mb-2">Học IC3 GS6 Level 2</h2>
+                        <p class="text-gray-700 text-sm sm:text-base mb-4">Tài liệu kèm phần kiểm tra kiến thức IC3 đầy đủ, giúp đạt chứng chỉ IC3 với số điểm tuyệt đối 1000</p>
+                        <div class="flex justify-between items-center">
+                            <span class="course-tag bg-blue-600 text-white text-xs sm:text-sm px-2 py-1 rounded-full">IC3 Level 2 - Test 2</span>
+                            <a href="updating.html" class="course-btn bg-blue-700 text-white text-xs sm:text-sm font-semibold py-2 sm:py-3 px-4 rounded-lg relative">Xem ngay</a>
+                        </div>
+                    </div>
+                    <div class="course-card bg-white/90 p-3 sm:p-4 rounded-2xl shadow-lg glass" data-aos="fade-up" data-aos-delay="300">
+                        <img src="ic3lv3.png" alt="Học IC3" class="course-img mb-4 rounded-lg">
+                        <h2 class="text-lg sm:text-xl font-bold text-blue-800 mb-2">Học IC3 GS6 Level 3</h2>
+                        <p class="text-gray-700 text-sm sm:text-base mb-4">Tài liệu kèm phần kiểm tra kiến thức IC3 đầy đủ, giúp đạt chứng chỉ IC3 với số điểm tuyệt đối 1000</p>
+                        <div class="flex justify-between items-center">
+                            <span class="course-tag bg-blue-600 text-white text-xs sm:text-sm px-2 py-1 rounded-full">IC3 Level 3 - Test 1</span>
+                            <a href="updating.html" class="course-btn bg-blue-700 text-white text-xs sm:text-sm font-semibold py-2 sm:py-3 px-4 rounded-lg relative">Xem ngay</a>
+                        </div>
+                    </div>
+                    <div class="course-card bg-white/90 p-3 sm:p-4 rounded-2xl shadow-lg glass" data-aos="fade-up" data-aos-delay="300">
+                        <img src="ic3lv3.png" alt="Học IC3" class="course-img mb-4 rounded-lg">
+                        <h2 class="text-lg sm:text-xl font-bold text-blue-800 mb-2">Học IC3 GS6 Level 3</h2>
+                        <p class="text-gray-700 text-sm sm:text-base mb-4">Tài liệu kèm phần kiểm tra kiến thức IC3 đầy đủ, giúp đạt chứng chỉ IC3 với số điểm tuyệt đối 1000</p>
+                        <div class="flex justify-between items-center">
+                            <span class="course-tag bg-blue-600 text-white text-xs sm:text-sm px-2 py-1 rounded-full">IC3 Level 3 - Test 2</span>
+                            <a href="updating.html" class="course-btn bg-blue-700 text-white text-xs sm:text-sm font-semibold py-2 sm:py-3 px-4 rounded-lg relative">Xem ngay</a>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+    <a href="teacher.html" style="
+        display: inline-block;
+        background-color: #091edd;
+        color: white;
+        padding: 12px 24px;
+        font-size: 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: background-color 0.3s;
+    " onmouseover="this.style.backgroundColor='#218838'" onmouseout="this.style.backgroundColor='#28a745'">
+         Xem thông tin người dạy
+    </a>
+</div>
+            </section>
+        </main>
+    </div>
+    <div class="relative w-full h-16 sm:h-20 overflow-hidden mt-6 sm:mt-10" style="position: fixed; bottom: 0; left: 0; z-index: 50;">
+        <svg viewBox="0 0 500 150" preserveAspectRatio="none" class="w-full h-full">
+            <path d="M0.00,49.98 C150.00,-50.00 350.00,150.00 500.00,49.98 L500.00,150.00 L0.00,150.00 Z" style="fill: rgba(255,255,255,0.4); stroke: none;"></path>
+        </svg>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        document.getElementById('menu-toggle').addEventListener('click', () => {
+            const menu = document.getElementById('menu');
+            menu.classList.toggle('hidden');
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll('#menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    document.getElementById('menu').classList.add('hidden');
+                });
+            });
+        });
+
+        AOS.init({
+            duration: 600,
+            once: true
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.7.2/dist/vanilla-tilt.min.js"></script>
+    <script>
+        VanillaTilt.init(document.querySelectorAll(".card, .course-card, .course-btn"), {
+            max: 10,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.2
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tự Luận Vật Lý</title>
+</head>
+<body>
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    background-color: #7bb3df;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #007bff;
+}
+
+.question {
+    margin-bottom: 20px;
+}
+
+button {
+    width: 100%;
+    text-align: left;
+    background-color: #000000;
+    color: white;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.content {
+    display: none;
+    padding: 10px 15px;
+    background: #f0f0f0;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #e9ecef;
+}
+
+</style>
+    <div class="container">
+        <h1>Tự Luận Vật Lý</h1>
+
+        <div class="question">
+            <button onclick="toggleContent('cau1')">Câu 1: Tại sao nồi xoong thường làm bằng kim loại, còn bát đĩa thường là bằng sứ?</button>
+            <div id="cau1" class="content">
+                <ul>
+                    <li>Nồi xoong thường làm bằng kim loại vì kim loại dẫn nhiệt tốt, giúp truyền nhiệt nhanh làm chín thức ăn đều.</li>
+                    <li>Bát đĩa thường làm bằng sứ vì sứ dẫn nhiệt kém, giữ nhiệt lâu hơn, tránh làm bỏng tay khi cầm.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="question">
+            <h2>Câu 2. Hai quả cầu A và B được treo bằng hai sợi chỉ, khi đặt gần nhau chúng 
+                hút nhau làm cho phương của hai sợi chỉ bị lệch như hình vẽ. <br>
+                Hỏi hai quả cầu A và B có nhiễm điện hay không? Nếu có, hai quả cầu 
+                A và B nhiễm điện gì?</h2>
+            <img src="cau2tlly.png" alt="Hình ảnh câu 2">
+    
+            <div class="answer" id="answer-cau1">
+                <p><b>Đáp án:</b></p>
+                <p>Hai quả cầu có nhiễm điện vì chúng hút nhau Nếu 2 quả cầu hút nhau thì có thể: .</p>
+                <p>Một quả nhiễm điện dương, một quả nhiễm điện âm.</p>
+                <p>Một quả nhiễm điện, một quả không nhiễm điện. Điều kiện là khối lượng quả cầu nhỏ</p>
+            </div>
+        </div>
+    <script>
+        function toggleContent(id) {
+    const element = document.getElementById(id);
+    if (element.style.display === "block") {
+        element.style.display = "none";
+    } else {
+        element.style.display = "block";
+    }
+}
+    </script>
+<div style="text-align: center; margin-top: 20px;">
+    <a href="home.html" style="
+        display: inline-block;
+        background-color: #091edd;
+        color: white;
+        padding: 12px 24px;
+        font-size: 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: background-color 0.3s;
+    " onmouseover="this.style.backgroundColor='#218838'" onmouseout="this.style.backgroundColor='#28a745'">
+         Quay về Trang Chủ
+    </a>
+</div>
+
+</body>
+</html>

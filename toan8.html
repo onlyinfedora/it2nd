@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <title>Khóa học - Lớp 8</title>
+   <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+body {
+      background: linear-gradient(-45deg, #74ebd5, #42a5f5, #87CEFA, #1e88e5);
+      background-size: 400% 400%;
+      animation: gradientShift 5s ease infinite;
+   }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+        header {
+            background-color: #170fff;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        header img {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        header h1 {
+            margin: 0;
+            flex: 1;
+            line-height: 50px; /* Căn chữ h1 theo chiều dọc so với logo */
+            font-size: 1.5rem; /* Điều chỉnh kích thước chữ nếu cần */
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Responsive Navigation */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                position: absolute;
+                top: 70px;
+                right: 0;
+                background-color: #2196F3;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                display: none;
+            }
+
+            nav a {
+                padding: 10px 0;
+                border-top: 1px solid #fff;
+            }
+
+            nav a:last-child {
+                border-bottom: 1px solid #fff;
+            }
+
+            nav.show {
+                display: flex;
+            }
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+
+       .course-card {
+  width: 100%;
+  max-width: 700px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  margin: 10px auto;
+  transition: background-color 0.3s;
+}
+
+.course-card:hover {
+  background-color: #f1f1f1;
+}
+
+.course-card h3 {
+  font-size: 1rem;
+  margin: 0;
+  color: #1e88e5;
+}
+
+.course-card p {
+  flex: 1;
+  margin: 0 20px;
+  color: #444;
+  font-size: 0.95rem;
+}
+
+.course-card .btn {
+  background-color: #4caf50;
+  color: white;
+  padding: 8px 16px;
+  font-weight: bold;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+
+.course-card .btn:hover {
+  background-color: #2196f3;
+}
+        .quiz-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 10px;
+            background-color: #FF9800;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 5px;
+            width: 200px;
+        }
+
+        .quiz-btn:hover {
+            background-color: #FF5722;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="ITS.png" alt="Logo">
+        <h1>IT - Secondary</h1>
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        <nav id="menu">
+            <a href="home.html">Trang chủ</a>
+            <a href="khoahoc.html">Khóa học</a>
+            <a href="AI.html">AI</a>
+            <a href="diendan.html">Diễn đàn</a>
+            <a href="phanhoi.html">Phản hồi</a>
+            <a href="lienhe.html">Liên hệ</a>
+        </nav>
+    </header>
+<div class="container">
+    <div class="course-card">
+        <h3>Đơn thức và đa thức nhiều biến <i class="fas fa-infinity"></i></h3>
+        <a href="/nd toan/b1.html" class="btn">Học ngay</a>
+    </div>
+
+    <div class="course-card">
+        <h3>Các phép toán với đa thức nhiều biến <i class="fas fa-divide"></i></h3>
+        <a href="/nd toan/b2.html" class="btn">Học ngay</a>
+    </div>
+
+    <div class="course-card">
+        <h3>Hằng đẳng thức đáng nhớ <i class="fas fa-lightbulb"></i></h3>
+        <a href="/nd toan/b3.html" class="btn">Học ngay</a>
+    </div>
+
+    <div class="course-card">
+        <h3>Phân tích đa thức thành nhân tử <i class="fas fa-cut"></i></h3>
+        <a href="/nd toan/b4.html" class="btn">Học ngay</a>
+    </div>
+
+    <div class="course-card">
+        <h3>Hình chóp tam giác đều - Hình chóp tứ giác đều <i class="fas fa-pyramid"></i></h3>
+        <a href="/nd toan/b1c2.html" class="btn">Học ngay</a>
+    </div>
+
+    <div class="course-card">
+        <h3>Diện tích xung quanh và thể tích hình chóp <i class="fas fa-cube"></i></h3>
+        <a href="/nd toan/b2c2.html" class="btn">Học ngay</a>
+    </div>
+
+    <div class="course-card">
+        <h3>Định lí Pythagore <i class="fas fa-ruler-combined"></i></h3>
+        <a href="/nd toan/b1c3.html" class="btn">Học ngay</a>
+    </div>
+
+    <div class="course-card">
+        <h3>Tứ giác <i class="fas fa-shapes"></i></h3>
+        <a href="/nd toan/b2c3.html" class="btn">Học ngay</a>
+    </div>
+
+    <div class="course-card">
+        <h3>Hình thang - Hình thang cân <i class="fas fa-sort-amount-up-alt"></i></h3>
+        <a href="/nd toan/b3c3.html" class="btn">Học ngay</a>
+    </div>
+
+    <div class="course-card">
+        <h3>Hình bình hành - Hình thoi <i class="fas fa-draw-polygon"></i></h3>
+        <a href="/nd toan/b4c3.html" class="btn">Học ngay</a>
+    </div>
+
+    <div class="course-card">
+        <h3>Hình chữ nhật - Hình vuông <i class="fas fa-square-full"></i></h3>
+        <a href="/nd toan/b5c3.html" class="btn">Học ngay</a>
+    </div>
+</div>
+
+<script>
+    function toggleMenu() {
+        const menu = document.getElementById('menu');
+        menu.classList.toggle('show');
+    }
+</script>
+</body>
+</html>
