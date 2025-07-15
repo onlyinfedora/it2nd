@@ -1,270 +1,171 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
-  <title>Sign In | ITS</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
-    body {
-      background: linear-gradient(-45deg, #74ebd5, #42a5f5, #87CEFA, #1e88e5);
-      background-size: 400% 400%;
-      animation: gradientShift 5s ease infinite;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      height: 100vh;
-    }
-    @keyframes gradientShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-    .container {
-      background-color: #fff;
-      border-radius: 30px;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
-      position: relative;
-      overflow: hidden;
-      width: 768px;
-      max-width: 100%;
-      min-height: 480px;
-    }
-    .container form {
-      background-color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      padding: 0 40px;
-      height: 100%;
-    }
-    .container input {
-      background-color: #eee;
-      border: none;
-      margin: 8px 0;
-      padding: 10px 15px;
-      font-size: 13px;
-      border-radius: 8px;
-      width: 100%;
-      outline: none;
-    }
-    .container button {
-      background-color: #c439c4;
-      color: #fff;
-      font-size: 12px;
-      padding: 10px 45px;
-      border: 1px solid transparent;
-      border-radius: 8px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      margin-top: 10px;
-      cursor: pointer;
-    }
-    .form-container {
-      position: absolute;
-      top: 0;
-      height: 100%;
-      transition: all 0.6s ease-in-out;
-    }
-    .sign-in { left: 0; width: 50%; z-index: 2; }
-    .container.active .sign-in { transform: translateX(100%); }
-    .sign-up {
-      left: 0;
-      width: 50%;
-      opacity: 0;
-      z-index: 1;
-    }
-    .container.active .sign-up {
-      transform: translateX(100%);
-      opacity: 1;
-      z-index: 5;
-      animation: move 0.6s;
-    }
-    @keyframes move {
-      0%, 49.99% { opacity: 0; z-index: 1; }
-      50%, 100% { opacity: 1; z-index: 5; }
-    }
-    .toggle-container {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      width: 50%;
-      height: 100%;
-      overflow: hidden;
-      transition: all 0.6s ease-in-out;
-      border-radius: 150px 0 0 100px;
-      z-index: 1000;
-    }
-    .container.active .toggle-container {
-      transform: translateX(-100%);
-      border-radius: 0 150px 100px 0;
-    }
-    .toggle {
-      background: linear-gradient(to right,#FF00FF, #364cc5);
-      color: #fff;
-      position: relative;
-      left: -100%;
-      height: 100%;
-      width: 200%;
-      transform: translateX(0);
-      transition: all 0.6s ease-in-out;
-    }
-    .container.active .toggle {
-      transform: translateX(50%);
-    }
-    .toggle-panel {
-      position: absolute;
-      width: 50%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      padding: 0 30px;
-      text-align: center;
-      top: 0;
-      transition: all 0.6s ease-in-out;
-    }
-    .toggle-left { transform: translateX(-200%); }
-    .container.active .toggle-left { transform: translateX(0); }
-    .toggle-right { right: 0; transform: translateX(0); }
-    .container.active .toggle-right { transform: translateX(200%); }
-    .error-message {
-      color: red;
-      font-size: 12px;
-      margin-top: 5px;
-    }
-  </style>
-</head>
-<body>
-  <div class="container" id="container">
-    <div class="form-container sign-up">
-      <form id="signUpForm">
-        <h1>Đăng ký</h1>
-        <input type="text" id="displayName" placeholder="Tên của bạn">
-        <input type="email" id="emailSignUp" placeholder="Email">
-        <input type="password" id="passwordSignUp" placeholder="Mật khẩu">
-        <button type="submit">Đăng ký</button>
-        <div id="signUpError" class="error-message"></div>
-      </form>
-    </div>
-    <div class="form-container sign-in">
-      <form id="signInForm">
-        <h1>Đăng nhập</h1>
-        <input type="email" id="emailSignIn" placeholder="Email">
-        <input type="password" id="passwordSignIn" placeholder="Mật khẩu">
-        <button type="submit">Đăng nhập</button>
-        <div id="signInError" class="error-message"></div>
-        <div style="text-align: center; margin-top: 20px;">
-  <a href="home.html" style="
-      display: inline-block;
-      background-color: #091edd;
-      color: white;
-      padding: 12px 24px;
-      font-size: 16px;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: background-color 0.3s;
-  " onmouseover="this.style.backgroundColor='#218838'" onmouseout="this.style.backgroundColor='#28a745'">
-       Vào web với tư cách khách
-  </a>
-</div>
-      </form>
-    </div>
-    <div class="toggle-container">
-      <div class="toggle">
-        <div class="toggle-panel toggle-left">
-          <h1>Chào mừng trở lại!</h1>
-          <p>Đăng nhập để tiếp tục với ITS</p>
-          <button class="hidden" id="signIn">Đăng nhập</button>
-        </div>
-        <div class="toggle-panel toggle-right">
-          <h1>Xin chào, bạn mới!</h1>
-          <p>Điền thông tin để bắt đầu hành trình</p>
-          <button class="hidden" id="signUp">Đăng ký</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Firebase SDKs -->
+  <title>Dashboard | IT-Secondary</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
 
-  <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
-      authDomain: "it2nd-17d4b.firebaseapp.com",
-      databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com",
-      projectId: "it2nd-17d4b",
-      storageBucket: "it2nd-17d4b.appspot.com",
-      messagingSenderId: "846663701463",
-      appId: "1:846663701463:web:89e03045c949650b80f192"
-    };
-    firebase.initializeApp(firebaseConfig);
-    const auth = firebase.auth();
-    const db   = firebase.database();
+</head>
+<body class="bg-gray-100 font-sans">
+<!-- Header -->
+<header class="bg-blue-700 text-white shadow-md">
+  <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between">
+    <!-- Logo + Tên -->
+    <div class="flex items-center space-x-3">
+      <img src="ITS.png" alt="Logo" class="h-10 w-10 object-contain rounded" />
+      <span class="text-xl font-bold">IT - Secondary</span>
+    </div>
 
-    const container = document.getElementById('container');
-    const signUpButton = document.getElementById('signUp');
-    const signInButton = document.getElementById('signIn');
+    <!-- Nút Hamburger (ẩn trên desktop) -->
+    <button id="menuBtn" class="md:hidden text-white focus:outline-none text-2xl">
+      ☰
+    </button>
 
-    signUpButton.addEventListener('click', () => container.classList.add("active"));
-    signInButton.addEventListener('click', () => container.classList.remove("active"));
+    <!-- Menu (ẩn trên mobile) -->
+    <nav id="navMenu" class="hidden md:flex space-x-6 text-sm font-medium">
+      <a href="home.html" class="hover:underline">Trang chủ</a>
+      <a href="khoahoc.html" class="hover:underline">Khóa học</a>
+      <a href="AI.html" class="hover:underline">AI</a>
+      <a href="diendan.html" class="hover:underline">Diễn đàn</a>
+      <a href="phanhoi.html" class="hover:underline">Phản hồi</a>
+      <a href="lienhe.html" class="hover:underline">Liên hệ</a>
+    </nav>
+  </div>
 
-    document.getElementById('signUpForm').onsubmit = async function(e) {
+  <!-- Menu xổ xuống cho mobile -->
+  <div id="mobileMenu" class="md:hidden hidden px-4 pb-3 space-y-2 bg-blue-700 text-white text-sm font-medium">
+    <a href="home.html" class="block hover:underline">Trang chủ</a>
+    <a href="khoahoc.html" class="block hover:underline">Khóa học</a>
+    <a href="AI.html" class="block hover:underline">AI</a>
+    <a href="diendan.html" class="block hover:underline">Diễn đàn</a>
+    <a href="phanhoi.html" class="block hover:underline">Phản hồi</a>
+    <a href="lienhe.html" class="block hover:underline">Liên hệ</a>
+  </div>
+</header>
+
+<script>
+  const menuBtn = document.getElementById("menuBtn");
+  const mobileMenu = document.getElementById("mobileMenu");
+
+  menuBtn.addEventListener("click", () => {
+    mobileMenu.classList.toggle("hidden");
+  });
+</script>
+
+<div class="flex min-h-screen">
+  <!-- Sidebar -->
+  <div class="w-64 bg-white p-6 shadow-lg">
+ <div class="text-center mb-8 flex flex-col items-center">
+  <div class="w-20 h-20 rounded-full overflow-hidden border-2 border-blue-500">
+    <img id="avatarImage" src="ITS.png" alt="Avatar" class="w-full h-full object-cover" />
+  </div>
+  <h2 id="userName" class="font-semibold text-lg mt-2">Chào, ...</h2>
+  <p id="userEmail" class="text-sm text-gray-500">Email...</p>
+</div>
+
+    <ul class="space-y-4">
+      <li><a href="#" class="text-gray-700 hover:text-blue-700 font-medium">📘 Nhật ký học tập</a></li>
+      <li><a href="#" class="text-blue-700 font-semibold">⚙️ Cài đặt</a></li>
+      <li><a href="#" onclick="logout()" class="text-red-600 hover:underline">↩️ Đăng xuất</a></li>
+    </ul>
+  </div>
+
+  <!-- Main -->
+  <div class="flex-1 p-10">
+    <h1 class="text-2xl font-bold mb-6">Cài đặt</h1>
+    <form id="settingsForm" class="space-y-5 max-w-xl">
+      <div>
+        <label class="block mb-1 font-medium">Tên của bạn:</label>
+        <input type="text" id="name" class="w-full border border-gray-300 rounded px-3 py-2" />
+      </div>
+      <div>
+        <label class="block mb-1 font-medium">Email:</label>
+        <input type="email" id="email" class="w-full border border-gray-300 rounded px-3 py-2 bg-gray-100" disabled />
+      </div>
+      <div>
+        <label class="block mb-1 font-medium">Khối:</label>
+        <select id="grade" class="w-full border border-gray-300 rounded px-3 py-2">
+          <option value="">Chọn khối</option>
+          <option value="6">Khối 6</option>
+          <option value="7">Khối 7</option>
+          <option value="8">Khối 8</option>
+          <option value="9">Khối 9</option>
+        </select>
+      </div>
+      <button type="submit" class="bg-blue-700 text-white px-6 py-2 rounded hover:bg-blue-800">Lưu thông tin</button>
+    </form>
+  </div>
+</div>
+
+<!-- Font Awesome -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+<script>
+  // Firebase cấu hình
+  const firebaseConfig = {
+    apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
+    authDomain: "it2nd-17d4b.firebaseapp.com",
+    databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com",
+    projectId: "it2nd-17d4b"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.database();
+
+  // Tải thông tin người dùng
+  auth.onAuthStateChanged(user => {
+    
+    if (!user) {
+    document.getElementById("userName").innerText = "Chào, Khách!";
+    document.getElementById("userEmail").innerText = "Chưa đăng nhập";
+    return;
+  }
+
+    const uid = user.uid;
+    document.getElementById("userEmail").innerText = user.email;
+    document.getElementById("email").value = user.email;
+
+    db.ref("rankings/" + uid).once("value").then(snapshot => {
+      const data = snapshot.val();
+      if (data) {
+      if (data.avatar) {
+  avatarImage.src = data.avatar;
+}
+
+        document.getElementById("name").value = data.name || "";
+        document.getElementById("userName").innerText = "Chào, " + data.name + "!";
+        document.getElementById("grade").value = data.grade || "";
+      }
+    });
+    const storage = firebase.storage();
+
+
+
+    // Lưu thông tin khi submit
+    document.getElementById("settingsForm").addEventListener("submit", e => {
       e.preventDefault();
-      const email = document.getElementById('emailSignUp').value.trim();
-      const password = document.getElementById('passwordSignUp').value;
-      const name = document.getElementById('displayName').value.trim();
-      const errorDiv = document.getElementById('signUpError');
+      const name = document.getElementById("name").value.trim();
+      const grade = document.getElementById("grade").value;
 
-      if (!email || !password || !name) {
-        errorDiv.textContent = 'Vui lòng nhập đầy đủ thông tin';
-        return;
-      }
+      db.ref("rankings/" + uid).update({
+        name: name,
+        grade: grade,
+        timestamp: Date.now()
+      }).then(() => alert("Đã lưu thông tin thành công!"));
+    });
+  });
 
-      try {
-        const cred = await auth.createUserWithEmailAndPassword(email, password);
-        const uid = cred.user.uid;
-        await db.ref('rankings/' + uid).set({ name, score: 0, timestamp: Date.now() });
-        container.classList.remove("active");
-        errorDiv.textContent = 'Đăng ký thành công! Vui lòng đăng nhập';
-      } catch (err) {
-        errorDiv.textContent = err.message;
-      }
-    };
-
-    document.getElementById('signInForm').onsubmit = async function(e) {
-      e.preventDefault();
-      const email = document.getElementById('emailSignIn').value.trim();
-      const password = document.getElementById('passwordSignIn').value;
-      const errorDiv = document.getElementById('signInError');
-
-      if (!email || !password) {
-        errorDiv.textContent = 'Vui lòng nhập email và mật khẩu';
-        return;
-      }
-
-      try {
-        const cred = await auth.signInWithEmailAndPassword(email, password);
-        const uid = cred.user.uid;
-        const snap = await db.ref('rankings/' + uid).once('value');
-        let current = snap.exists() ? (snap.val().score || 0) : 0;
-        await db.ref('rankings/' + uid).update({ score: current + 5, timestamp: Date.now() });
-        const name = snap.exists() ? snap.val().name : email.split('@')[0];
-        localStorage.setItem('playerName', name);
-        window.location.href = 'home.html';
-      } catch (err) {
-        errorDiv.textContent = err.message;
-      }
-    };
-  </script>
+  // Đăng xuất
+  function logout() {
+    auth.signOut().then(() => {
+      window.location.href = "index.html";
+    });
+  }
+</script>
 </body>
 </html>
