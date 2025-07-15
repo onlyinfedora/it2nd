@@ -1,4 +1,4 @@
-
+<!-- ✅ ĐÃ SỬA login.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -162,30 +162,19 @@
         <button type="submit">Đăng nhập</button>
         <div id="signInError" class="error-message"></div>
         <div style="text-align: center; margin-top: 20px;">
-  <a href="#" onclick="guestAccess()" style="
-  <a href="home.html" style="
-      display: inline-block;
-      background-color: #091edd;
-      color: white;
-      padding: 12px 24px;
-      font-size: 16px;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: background-color 0.3s;
-  " onmouseover="this.style.backgroundColor='#218838'" onmouseout="this.style.backgroundColor='#28a745'">
-       Vào web với tư cách khách
-</a>
-
-<script>
-  function guestAccess() {
-    firebase.auth().signOut().then(() => {
-      window.location.href = "home.html";
-    });
-  }
-</script>
-
-  </a>
-</div>
+          <a href="home.html" onclick="guestAccess()" style="
+            display: inline-block;
+            background-color: #091edd;
+            color: white;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+          " onmouseover="this.style.backgroundColor='#218838'" onmouseout="this.style.backgroundColor='#091edd'">
+            Vào web với tư cách khách
+          </a>
+        </div>
       </form>
     </div>
     <div class="toggle-container">
@@ -254,83 +243,6 @@
     };
 
     document.getElementById('signInForm').onsubmit = async function(e) {
-  e.preventDefault();
-  const email = document.getElementById('emailSignIn').value.trim();
-  const password = document.getElementById('passwordSignIn').value;
-  const errorDiv = document.getElementById('signInError');
-
-  if (!email || !password) {
-    errorDiv.textContent = 'Vui lòng nhập email và mật khẩu';
-    return;
-  }
-
-  try {
-    const cred = await auth.signInWithEmailAndPassword(email, password);
-    const uid = cred.user.uid;
-    const isAdmin = email === "adminits@gmail.com";
-
-    // Ghi số lần truy cập và trạng thái online
-    const userRef = db.ref('rankings/' + uid);
-   const snap = await db.ref('rankings/' + uid).once('value');
-const userData = snap.val();
-
-if (!userData) {
-  if (isAdmin) {
-    await userRef.set({
-      name: "Admin",
-      email: email,
-      score: 1,
-      timestamp: Date.now(),
-      status: "online"
-    });
-
-    const newSnap = await userRef.once('value'); // ✅ đọc lại
-    userData = newSnap.val(); // ✅ cập nhật lại
-  } else {
-    errorDiv.textContent = "Tài khoản đã bị xóa hoặc không tồn tại.";
-    await auth.signOut();
-    return;
-  }
-}
-
-
-if (userData?.disabled === true && !isAdmin) {
-  errorDiv.textContent = "Tài khoản của bạn đã bị tạm dừng bởi quản trị viên.";
-  await auth.signOut();
-  return;
-}
-
-
-    let current = snap.exists() ? (snap.val().score || 0) : 0;
-
-    await userRef.update({
-      score: current + 1,
-      timestamp: Date.now(),
-      status: "online"
-    });
-
-    if (isAdmin) {
-  localStorage.removeItem('playerName');
-  localStorage.removeItem('currentUID');
-  window.location.href = "admin.html";
-} else {
-  localStorage.setItem('playerName', userData.name || email.split('@')[0]);
-  localStorage.setItem('currentUID', uid); // 👈 THÊM VÀO ĐÂY
-  window.location.href = "home.html";
-}
-
-  } catch (err) {
-    errorDiv.textContent = err.message;
-  }
-};
-function logout() {
-  auth.signOut().then(() => {
-    localStorage.removeItem("playerName");
-    localStorage.removeItem("currentUID");
-    window.location.href = "index.html";
-  });
-}
-
       e.preventDefault();
       const email = document.getElementById('emailSignIn').value.trim();
       const password = document.getElementById('passwordSignIn').value;
@@ -345,15 +257,61 @@ function logout() {
         const cred = await auth.signInWithEmailAndPassword(email, password);
         const uid = cred.user.uid;
         const snap = await db.ref('rankings/' + uid).once('value');
-        let current = snap.exists() ? (snap.val().score || 0) : 0;
-        await db.ref('rankings/' + uid).update({ score: current + 5, timestamp: Date.now() });
-        const name = snap.exists() ? snap.val().name : email.split('@')[0];
-        localStorage.setItem('playerName', name);
-        window.location.href = 'home.html';
+        let userData = snap.val();
+        const isAdmin = email === "adminits@gmail.com";
+
+        if (!userData) {
+          if (isAdmin) {
+            await db.ref('rankings/' + uid).set({
+              name: "Admin",
+              email: email,
+              score: 1,
+              timestamp: Date.now(),
+              status: "online"
+            });
+            const newSnap = await db.ref('rankings/' + uid).once('value');
+            userData = newSnap.val();
+          } else {
+            errorDiv.textContent = "Tài khoản đã bị xóa hoặc không tồn tại.";
+            await auth.signOut();
+            return;
+          }
+        }
+
+        if (userData?.disabled && !isAdmin) {
+          errorDiv.textContent = "Tài khoản của bạn đã bị tạm dừng bởi quản trị viên.";
+          await auth.signOut();
+          return;
+        }
+
+        const current = userData?.score || 0;
+        await db.ref('rankings/' + uid).update({
+          score: current + 1,
+          timestamp: Date.now(),
+          status: "online"
+        });
+
+        if (isAdmin) {
+          localStorage.removeItem('playerName');
+          localStorage.removeItem('currentUID');
+          window.location.href = "admin.html";
+        } else {
+          localStorage.setItem('playerName', userData.name || email.split('@')[0]);
+          localStorage.setItem('currentUID', uid);
+          window.location.href = "home.html";
+        }
       } catch (err) {
         errorDiv.textContent = err.message;
       }
     };
+
+    function guestAccess() {
+      firebase.auth().signOut().then(() => {
+        localStorage.removeItem("playerName");
+        localStorage.removeItem("currentUID");
+        window.location.href = "home.html";
+      });
+    }
   </script>
 </body>
 </html>
