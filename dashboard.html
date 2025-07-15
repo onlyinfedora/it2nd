@@ -8,25 +8,17 @@
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
-
 </head>
 <body class="bg-gray-100 font-sans">
+
 <!-- Header -->
 <header class="bg-blue-700 text-white shadow-md">
   <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between">
-    <!-- Logo + Tên -->
     <div class="flex items-center space-x-3">
       <img src="ITS.png" alt="Logo" class="h-10 w-10 object-contain rounded" />
       <span class="text-xl font-bold">IT - Secondary</span>
     </div>
-
-    <!-- Nút Hamburger (ẩn trên desktop) -->
-    <button id="menuBtn" class="md:hidden text-white focus:outline-none text-2xl">
-      ☰
-    </button>
-
-    <!-- Menu (ẩn trên mobile) -->
+    <button id="menuBtn" class="md:hidden text-white focus:outline-none text-2xl">☰</button>
     <nav id="navMenu" class="hidden md:flex space-x-6 text-sm font-medium">
       <a href="home.html" class="hover:underline">Trang chủ</a>
       <a href="khoahoc.html" class="hover:underline">Khóa học</a>
@@ -36,8 +28,6 @@
       <a href="lienhe.html" class="hover:underline">Liên hệ</a>
     </nav>
   </div>
-
-  <!-- Menu xổ xuống cho mobile -->
   <div id="mobileMenu" class="md:hidden hidden px-4 pb-3 space-y-2 bg-blue-700 text-white text-sm font-medium">
     <a href="home.html" class="block hover:underline">Trang chủ</a>
     <a href="khoahoc.html" class="block hover:underline">Khóa học</a>
@@ -49,33 +39,31 @@
 </header>
 
 <script>
-  const menuBtn = document.getElementById("menuBtn");
-  const mobileMenu = document.getElementById("mobileMenu");
-
-  menuBtn.addEventListener("click", () => {
-    mobileMenu.classList.toggle("hidden");
+  document.getElementById("menuBtn").addEventListener("click", () => {
+    document.getElementById("mobileMenu").classList.toggle("hidden");
   });
 </script>
 
 <div class="flex min-h-screen">
   <!-- Sidebar -->
   <div class="w-64 bg-white p-6 shadow-lg">
- <div class="text-center mb-8 flex flex-col items-center">
-  <div class="w-20 h-20 rounded-full overflow-hidden border-2 border-blue-500">
-    <img id="avatarImage" src="ITS.png" alt="Avatar" class="w-full h-full object-cover" />
-  </div>
-  <h2 id="userName" class="font-semibold text-lg mt-2">Chào, ...</h2>
-  <p id="userEmail" class="text-sm text-gray-500">Email...</p>
-</div>
+    <div class="text-center mb-8 flex flex-col items-center">
+      <div class="w-20 h-20 rounded-full overflow-hidden border-2 border-blue-500">
+        <img id="avatarImage" src="ITS.png" alt="Avatar" class="w-full h-full object-cover" />
+      </div>
+      <h2 id="userName" class="font-semibold text-lg mt-2">Chào, ...</h2>
+      <p id="userEmail" class="text-sm text-gray-500">Email...</p>
+    </div>
 
     <ul class="space-y-4">
       <li><a href="#" class="text-gray-700 hover:text-blue-700 font-medium">📘 Nhật ký học tập</a></li>
       <li><a href="#" class="text-blue-700 font-semibold">⚙️ Cài đặt</a></li>
+      <li><a href="login.html" onclick="logout()" class="text-blue-600 hover:underline">↩️ Đăng nhập</a></li>
       <li><a href="#" onclick="logout()" class="text-red-600 hover:underline">↩️ Đăng xuất</a></li>
     </ul>
   </div>
 
-  <!-- Main -->
+  <!-- Main Content -->
   <div class="flex-1 p-10">
     <h1 class="text-2xl font-bold mb-6">Cài đặt</h1>
     <form id="settingsForm" class="space-y-5 max-w-xl">
@@ -102,11 +90,7 @@
   </div>
 </div>
 
-<!-- Font Awesome -->
-<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
-
 <script>
-  // Firebase cấu hình
   const firebaseConfig = {
     apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
     authDomain: "it2nd-17d4b.firebaseapp.com",
@@ -117,55 +101,46 @@
   const auth = firebase.auth();
   const db = firebase.database();
 
-  // Tải thông tin người dùng
-  auth.onAuthStateChanged(user => {
-    
-    if (!user) {
+  const uid = localStorage.getItem("currentUID");
+
+  if (!uid) {
     document.getElementById("userName").innerText = "Chào, Khách!";
     document.getElementById("userEmail").innerText = "Chưa đăng nhập";
-    return;
-  }
-
-    const uid = user.uid;
-    document.getElementById("userEmail").innerText = user.email;
-    document.getElementById("email").value = user.email;
-
+  } else {
     db.ref("rankings/" + uid).once("value").then(snapshot => {
       const data = snapshot.val();
       if (data) {
-      if (data.avatar) {
-  avatarImage.src = data.avatar;
-}
-
+        if (data.avatar) {
+          document.getElementById("avatarImage").src = data.avatar;
+        }
+        document.getElementById("userName").innerText = "Chào, " + (data.name || "Người dùng") + "!";
+        document.getElementById("userEmail").innerText = data.email || "Không rõ";
         document.getElementById("name").value = data.name || "";
-        document.getElementById("userName").innerText = "Chào, " + data.name + "!";
+        document.getElementById("email").value = data.email || "";
         document.getElementById("grade").value = data.grade || "";
       }
     });
-    const storage = firebase.storage();
 
-
-
-    // Lưu thông tin khi submit
     document.getElementById("settingsForm").addEventListener("submit", e => {
       e.preventDefault();
       const name = document.getElementById("name").value.trim();
       const grade = document.getElementById("grade").value;
-
       db.ref("rankings/" + uid).update({
         name: name,
         grade: grade,
         timestamp: Date.now()
       }).then(() => alert("Đã lưu thông tin thành công!"));
     });
-  });
+  }
 
-  // Đăng xuất
   function logout() {
     auth.signOut().then(() => {
+      localStorage.removeItem("playerName");
+      localStorage.removeItem("currentUID");
       window.location.href = "index.html";
     });
   }
 </script>
+
 </body>
 </html>
