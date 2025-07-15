@@ -10,6 +10,7 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<<<<<<< HEAD
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
         import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js"; 
@@ -30,6 +31,11 @@
         </script>
     <style>
         body {
+=======
+    <style>
+        body {
+            /* Combined background from khoahoc.html and home.html */
+>>>>>>> 2954ff8 (gay)
             background: linear-gradient(-45deg, #74ebd5, #42a5f5, #87CEFA, #1e88e5);
             background-size: 400% 400%;
             animation: gradientShift 5s ease infinite;
@@ -37,9 +43,15 @@
             margin: 0;
             padding: 0;
             min-height: 100vh;
+<<<<<<< HEAD
             display: flex;
             flex-direction: column;
             color: #2d3748;
+=======
+            display: flex; /* Ensure body takes full height for sticky footer */
+            flex-direction: column;
+            color: #2d3748; /* Changed default text color to a darker tone for better contrast on lighter glass */
+>>>>>>> 2954ff8 (gay)
         }
 
         @keyframes gradientShift {
@@ -57,15 +69,24 @@
             max-width: 800px;
             margin: 20px auto;
             padding: 20px;
+<<<<<<< HEAD
             flex-grow: 1;
+=======
+            flex-grow: 1; /* Allow container to grow and push footer down */
+>>>>>>> 2954ff8 (gay)
         }
 
         .glass {
             backdrop-filter: blur(10px);
+<<<<<<< HEAD
+=======
+            /* Changed to match home.html and khoahoc.html */
+>>>>>>> 2954ff8 (gay)
             background-color: rgba(255, 255, 255, 0.3);
             border: 1px solid rgba(255, 255, 255, 0.4);
             border-radius: 8px;
             padding: 20px;
+<<<<<<< HEAD
             margin-bottom: 20px;
             color: #2d3748;
         }
@@ -76,6 +97,20 @@
             color: #FFD700;
         }
 
+=======
+            margin-bottom: 20px; /* Added margin for spacing between glass sections */
+            color: #2d3748; /* Text inside glass needs to be dark */
+        }
+
+        /* Nav link hover effects from home.html */
+        .nav-link:hover {
+            transform: scale(1.1);
+            transition: transform 0.3s ease-in-out;
+            color: #FFD700; /* Gold color for hover */
+        }
+
+        /* Logo spin effect from home.html */
+>>>>>>> 2954ff8 (gay)
         .logo-spin:hover {
             animation: shake 0.5s;
         }
@@ -91,6 +126,7 @@
         .typing-area {
             min-height: 100px;
             padding: 15px;
+<<<<<<< HEAD
             border: 1px solid #4a5568;
             border-radius: 4px;
             margin-top: 10px;
@@ -101,6 +137,18 @@
             cursor: text;
             background-color: rgba(255, 255, 255, 0.6);
             color: #2d3748;
+=======
+            border: 1px solid #4a5568; /* Retained dark border for typing contrast */
+            border-radius: 4px;
+            margin-top: 10px;
+            position: relative;
+            font-size: 1.2em;
+            user-select: none;
+            outline: none; /* Remove outline on focus */
+            cursor: text; /* Indicate it's an input area */
+            background-color: rgba(255, 255, 255, 0.6); /* Slightly more opaque background for typing area */
+            color: #2d3748; /* Darker text for typing area */
+>>>>>>> 2954ff8 (gay)
         }
         .cursor {
             border-left: 2px solid #68d391;
@@ -113,19 +161,32 @@
         @keyframes blink {
             50% { border-color: transparent; }
         }
+<<<<<<< HEAD
         .correct { color: #28a745; }
         .incorrect { color: #dc3545; }
         .current-char {
             background-color: rgba(104, 211, 145, 0.4);
+=======
+        .correct { color: #28a745; } /* Darker green for contrast on light background */
+        .incorrect { color: #dc3545; } /* Darker red for contrast on light background */
+        .current-char {
+            background-color: rgba(104, 211, 145, 0.4); /* Highlight with more opacity */
+>>>>>>> 2954ff8 (gay)
             border-radius: 2px;
             padding: 0 1px;
         }
         .result {
             margin-top: 10px;
             padding: 10px;
+<<<<<<< HEAD
             background-color: rgba(255, 255, 255, 0.6);
             border-radius: 4px;
             color: #2d3748;
+=======
+            background-color: rgba(255, 255, 255, 0.6); /* Lighter background for result */
+            border-radius: 4px;
+            color: #2d3748; /* Darker text for result */
+>>>>>>> 2954ff8 (gay)
         }
         .keyboard-guide {
             margin-top: 20px;
@@ -135,15 +196,25 @@
             display: inline-block;
             padding: 5px 10px;
             margin: 2px;
+<<<<<<< HEAD
             background-color: rgba(0, 0, 0, 0.1);
             border-radius: 4px;
             color: #2d3748;
+=======
+            background-color: rgba(0, 0, 0, 0.1); /* Lighter key background */
+            border-radius: 4px;
+            color: #2d3748; /* Darker key text */
+>>>>>>> 2954ff8 (gay)
         }
         .score-board {
             margin-top: 10px;
             text-align: center;
             font-size: 1.1em;
+<<<<<<< HEAD
             color: #2d3748;
+=======
+            color: #2d3748; /* Darker score text */
+>>>>>>> 2954ff8 (gay)
         }
         @media (max-width: 768px) {
             .menu-toggle {
@@ -151,7 +222,11 @@
                 background: none;
                 border: none;
                 font-size: 24px;
+<<<<<<< HEAD
                 color: white;
+=======
+                color: white; /* Still white for menu icon */
+>>>>>>> 2954ff8 (gay)
                 cursor: pointer;
             }
             nav {
@@ -159,7 +234,11 @@
                 top: 70px;
                 left: 0;
                 right: 0;
+<<<<<<< HEAD
                 background-color: #2d3748;
+=======
+                background-color: #2d3748; /* Darker background for mobile menu */
+>>>>>>> 2954ff8 (gay)
                 flex-direction: column;
                 width: 100%;
                 text-align: center;
@@ -170,7 +249,11 @@
             nav a {
                 padding: 10px 0;
                 border-top: 1px solid #4a5568;
+<<<<<<< HEAD
                 color: #e2e8f0;
+=======
+                color: #e2e8f0; /* Lighter text for mobile menu items */
+>>>>>>> 2954ff8 (gay)
             }
             nav a:last-child {
                 border-bottom: 1px solid #4a5568;
@@ -180,8 +263,14 @@
             }
         }
 
+<<<<<<< HEAD
         #mobile-block-modal {
             display: none;
+=======
+        /* Mobile Block Modal */
+        #mobile-block-modal {
+            display: none; /* Hidden by default */
+>>>>>>> 2954ff8 (gay)
             position: fixed;
             left: 0;
             top: 0;
@@ -273,7 +362,11 @@
     .course-card {
       transition: all 0.4s ease;
       cursor: pointer;
+<<<<<<< HEAD
       min-height: 20px;
+=======
+      min-height: 220px;
+>>>>>>> 2954ff8 (gay)
       overflow: hidden;
     }
 
@@ -292,12 +385,32 @@
     </div>
 
     <header class="bg-blue-700 text-white px-6 py-4 flex justify-between items-center shadow-lg">
+<<<<<<< HEAD
         <div class="flex items-center space-x-4">
         <a href="home.html" id="logo">
             <img src="ITS.png" alt="Logo" class="w-12 h-auto logo-spin">
         </a>
         <h1 class="text-3xl font-bold">IT - Secondary</h1>
         </div>
+=======
+    <div class="flex items-center space-x-4">
+      <a href="home.html" id="logo">
+        <img src="ITS.png" alt="Logo" class="w-12 h-auto logo-spin">
+      </a>
+      <h1 class="text-3xl font-bold">IT - Secondary</h1>
+    </div>
+    <button id="menu-toggle" class="block md:hidden text-white focus:outline-none">
+      <i class="fas fa-bars"></i>
+    </button>
+    <nav id="menu" class="hidden md:flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-6 text-lg w-full md:w-auto mt-4 md:mt-0">
+      <a href="home.html" class="nav-link">Trang chủ</a>
+      <a href="khoahoc.html" class="nav-link">Khóa học</a>
+      <a href="AI.html" class="nav-link">AI</a>
+      <a href="diendan.html" class="nav-link">Diễn đàn</a>
+      <a href="phanhoi.html" class="nav-link">Phản hồi</a>
+      <a href="lienhe.html" class="nav-link">Liên hệ</a>
+    </nav>
+>>>>>>> 2954ff8 (gay)
   </header>
 
     <div class="flex flex-col md:flex-row p-4">
@@ -305,17 +418,27 @@
             <div class="glass p-6 rounded-xl shadow-xl text-center" data-aos="fade-up">
                 <h2 class="text-3xl font-bold mb-4">Thực Hành Gõ Phím 10 Ngón</h2>
                 <p class="mb-4">Gõ các ký tự hiển thị. Đúng sẽ màu xanh, sai sẽ màu đỏ. Hoàn thành 10 ký tự để tiếp tục!</p>
+<<<<<<< HEAD
                 
+=======
+            </div>
+
+            <div class="glass p-6 rounded-xl shadow-xl text-center" data-aos="fade-up">
+>>>>>>> 2954ff8 (gay)
                 <div class="typing-area" id="typingText">
                     <span id="textContent"></span><span id="cursor" class="cursor"></span>
                 </div>
                 <div class="result" id="result">Hãy bắt đầu gõ...</div>
+<<<<<<< HEAD
                 <div class="score-board">
                     <span id="totalScoreDisplay">Tổng điểm: 0</span> | <span id="roundScoreDisplay">Điểm vòng: 0</span>
                 </div>
                 <button onclick="location.href='ranking.html'" class="text-blue-700 hover:underline text-sm font-medium"><i class="fas fa-trophy"></i> Bảng xếp hạng</button>
                 <br>
                 <button onclick="location.href='home.html'" class="text-blue-700 hover:underline text-sm font-medium"><i class="fa-solid fa-house"></i> Home</button>
+=======
+                <div class="score-board" id="scoreBoard">Level: 1 | Điểm: 0/100</div>
+>>>>>>> 2954ff8 (gay)
             </div>
 
             <div class="glass p-6 rounded-xl shadow-xl text-center" data-aos="fade-up">
@@ -323,7 +446,10 @@
                 <p>Tay trái: <span class="key">A</span> (út), <span class="key">S</span> (nhẫn), <span class="key">D</span> (giữa), <span class="key">F</span> (chỉ số)</p>
                 <p>Tay phải: <span class="key">J</span> (chỉ số), <span class="key">K</span> (giữa), <span class="key">L</span> (nhẫn), <span class="key">;</span> (út)</p>
                 <p>Đặt ngón tay cái trên phím Space. Gõ chậm và đúng vị trí!</p>
+<<<<<<< HEAD
                 <div id="keyboardGuideLevel" class="mt-4"></div>
+=======
+>>>>>>> 2954ff8 (gay)
             </div>
         </main>
     </div>
@@ -337,6 +463,7 @@
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.7.2/dist/vanilla-tilt.min.js"></script>
     <script>
+<<<<<<< HEAD
         function checkMobileDevice() {
             const isMobile = /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || (window.innerWidth <= 768);
             
@@ -363,11 +490,49 @@
         window.addEventListener('load', checkMobileDevice);
         window.addEventListener('resize', checkMobileDevice);
 
+=======
+        // Check for mobile device on load
+        function checkMobileDevice() {
+            // A simple check for common mobile user agents and screen width
+            const isMobile = /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || (window.innerWidth <= 768);
+            
+            const mobileBlockModal = document.getElementById('mobile-block-modal');
+            const mainContent = document.querySelector('body > *:not(#mobile-block-modal)');
+
+            if (isMobile) {
+                mobileBlockModal.style.display = 'flex';
+                // Hide all other content
+                Array.from(mainContent).forEach(el => {
+                    if (el !== mobileBlockModal) {
+                        el.style.display = 'none';
+                    }
+                });
+                // Optional: Prevent scrolling
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileBlockModal.style.display = 'none';
+                // Show all other content
+                Array.from(mainContent).forEach(el => {
+                    if (el !== mobileBlockModal) {
+                        el.style.display = ''; // Reset display property
+                    }
+                });
+                document.body.style.overflow = ''; // Reset overflow
+            }
+        }
+
+        // Run check on page load and resize
+        window.addEventListener('load', checkMobileDevice);
+        window.addEventListener('resize', checkMobileDevice);
+
+
+>>>>>>> 2954ff8 (gay)
         function toggleMenu() {
             const menu = document.getElementById('menu');
             menu.classList.toggle('show');
         }
 
+<<<<<<< HEAD
         const baseKeys = ['a', 's', 'd', 'f', 'j', 'k', 'l', ';', ' '];
         const topRowKeys = ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p', '[', ']', ' '];
         const bottomRowKeys = ['z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.', '/', ' '];
@@ -456,6 +621,21 @@
             }
 
             currentExercise = Array(10).fill().map(() => availableKeys[Math.floor(Math.random() * availableKeys.length)]);
+=======
+        const keys = ['a', 's', 'd', 'f', 'j', 'k', 'l', ';', ' '];
+        let currentTextContainer = document.getElementById('textContent');
+        let typingArea = document.getElementById('typingText');
+        let cursor = document.getElementById('cursor');
+        let result = document.getElementById('result');
+        let scoreBoard = document.getElementById('scoreBoard');
+        let level = 1;
+        let score = 0;
+        let currentExercise = [];
+        let currentIndex = 0;
+
+        function generateExercise() {
+            currentExercise = Array(10).fill().map(() => keys[Math.floor(Math.random() * keys.length)]);
+>>>>>>> 2954ff8 (gay)
             
             currentTextContainer.innerHTML = '';
             currentExercise.forEach((char, index) => {
@@ -466,6 +646,7 @@
             });
             
             currentIndex = 0;
+<<<<<<< HEAD
             roundScore = 0;
             updateCursorPosition();
             highlightCurrentChar();
@@ -478,6 +659,18 @@
         function updateScoreBoard() {
             totalScoreDisplay.innerHTML = `Tổng điểm: ${totalScore}`;
             roundScoreDisplay.innerHTML = `Điểm vòng: ${roundScore}`;
+=======
+            updateCursorPosition();
+            highlightCurrentChar();
+            result.innerHTML = "Hãy bắt đầu gõ...";
+            result.style.color = '#2d3748'; // Set to dark for light background
+            score = 0;
+            updateScoreBoard();
+        }
+
+        function updateScoreBoard() {
+            scoreBoard.innerHTML = `Level: ${level} | Điểm: ${score}/100`;
+>>>>>>> 2954ff8 (gay)
         }
 
         function updateCursorPosition() {
@@ -502,6 +695,7 @@
         }
 
         document.addEventListener('keydown', (event) => {
+<<<<<<< HEAD
             const mobileBlockModal = document.getElementById('mobile-block-modal');
             if (mobileBlockModal.style.display === 'flex') {
                 event.preventDefault();
@@ -522,16 +716,37 @@
                     currentIndex--;
                     const charSpan = document.getElementById(`char-${currentIndex}`);
                     charSpan.classList.remove('correct', 'incorrect'); 
+=======
+            // Only allow typing if the mobile block modal is not active
+            const mobileBlockModal = document.getElementById('mobile-block-modal');
+            if (mobileBlockModal.style.display === 'flex') {
+                event.preventDefault(); // Block all key input if modal is active
+                return;
+            }
+
+            if (keys.includes(event.key) || event.key === 'Backspace') {
+                event.preventDefault();
+            }
+
+            if (event.key === 'Backspace') {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    const charSpan = document.getElementById(`char-${currentIndex}`);
+                    charSpan.className = '';
+>>>>>>> 2954ff8 (gay)
                     updateCursorPosition();
                     highlightCurrentChar();
                 }
                 return;
             }
+<<<<<<< HEAD
             
             if (!allAvailableKeys.includes(event.key.toLowerCase())) {
                 return;
             }
 
+=======
+>>>>>>> 2954ff8 (gay)
 
             if (currentIndex >= currentExercise.length) {
                 return;
@@ -540,6 +755,7 @@
             const expectedChar = currentExercise[currentIndex];
             const typedChar = event.key.toLowerCase();
 
+<<<<<<< HEAD
             const charSpan = document.getElementById(`char-${currentIndex}`);
 
             if (typedChar === expectedChar) {
@@ -584,6 +800,44 @@
                 }
             } else {
                 highlightCurrentChar();
+=======
+            if (keys.includes(typedChar)) {
+                const charSpan = document.getElementById(`char-${currentIndex}`);
+
+                if (typedChar === expectedChar) {
+                    charSpan.classList.add('correct');
+                    charSpan.classList.remove('incorrect');
+                    score += 10;
+                } else {
+                    charSpan.classList.add('incorrect');
+                    charSpan.classList.remove('correct');
+                    score = Math.max(0, score - 5);
+                }
+
+                currentIndex++;
+                updateScoreBoard();
+                updateCursorPosition();
+
+                if (currentIndex === currentExercise.length) {
+                    result.innerHTML = `Hoàn thành! Điểm: ${score}`;
+                    result.style.color = '#28a745'; // Darker green for result
+                    if (score >= 80) {
+                        level++;
+                        score = 0;
+                        setTimeout(() => {
+                            result.innerHTML = `Chúc mừng! Lên Level ${level}!`;
+                            setTimeout(generateExercise, 1500);
+                        }, 1000);
+                    } else {
+                        setTimeout(() => {
+                            result.innerHTML = `Hãy thử lại!`;
+                            setTimeout(generateExercise, 1500);
+                        }, 1000);
+                    }
+                } else {
+                    highlightCurrentChar();
+                }
+>>>>>>> 2954ff8 (gay)
             }
         });
 
@@ -592,6 +846,7 @@
             once: true
         });
 
+<<<<<<< HEAD
         loadTotalScore(); 
         generateExercise();
         updateScoreBoard();
@@ -600,3 +855,11 @@
 </body>
 </html>
 
+=======
+        // Initialize game on load
+        generateExercise();
+        updateScoreBoard();
+    </script>
+</body>
+</html>
+>>>>>>> 2954ff8 (gay)

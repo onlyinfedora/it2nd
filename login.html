@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 
+=======
+>>>>>>> 2954ff8 (gay)
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -162,7 +165,11 @@
         <button type="submit">Đăng nhập</button>
         <div id="signInError" class="error-message"></div>
         <div style="text-align: center; margin-top: 20px;">
+<<<<<<< HEAD
   <a href="#" onclick="guestAccess()" style="
+=======
+  <a href="home.html" style="
+>>>>>>> 2954ff8 (gay)
       display: inline-block;
       background-color: #091edd;
       color: white;
@@ -173,6 +180,7 @@
       transition: background-color 0.3s;
   " onmouseover="this.style.backgroundColor='#218838'" onmouseout="this.style.backgroundColor='#28a745'">
        Vào web với tư cách khách
+<<<<<<< HEAD
 </a>
 
 <script>
@@ -183,6 +191,9 @@
   }
 </script>
 
+=======
+  </a>
+>>>>>>> 2954ff8 (gay)
 </div>
       </form>
     </div>
@@ -252,6 +263,7 @@
     };
 
     document.getElementById('signInForm').onsubmit = async function(e) {
+<<<<<<< HEAD
   e.preventDefault();
   const email = document.getElementById('emailSignIn').value.trim();
   const password = document.getElementById('passwordSignIn').value;
@@ -329,6 +341,31 @@ function logout() {
   });
 }
 
+=======
+      e.preventDefault();
+      const email = document.getElementById('emailSignIn').value.trim();
+      const password = document.getElementById('passwordSignIn').value;
+      const errorDiv = document.getElementById('signInError');
+
+      if (!email || !password) {
+        errorDiv.textContent = 'Vui lòng nhập email và mật khẩu';
+        return;
+      }
+
+      try {
+        const cred = await auth.signInWithEmailAndPassword(email, password);
+        const uid = cred.user.uid;
+        const snap = await db.ref('rankings/' + uid).once('value');
+        let current = snap.exists() ? (snap.val().score || 0) : 0;
+        await db.ref('rankings/' + uid).update({ score: current + 5, timestamp: Date.now() });
+        const name = snap.exists() ? snap.val().name : email.split('@')[0];
+        localStorage.setItem('playerName', name);
+        window.location.href = 'home.html';
+      } catch (err) {
+        errorDiv.textContent = err.message;
+      }
+    };
+>>>>>>> 2954ff8 (gay)
   </script>
 </body>
 </html>
