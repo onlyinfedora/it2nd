@@ -21,6 +21,10 @@
   <main class="p-6">
     <h2 class="text-2xl font-semibold mb-4">Danh sách người dùng</h2>
     <div class="overflow-auto">
+      <div class="mb-4">
+  <input type="text" id="searchInput" placeholder="Tìm kiếm theo tên..." class="px-4 py-2 border rounded w-full max-w-md" />
+</div>
+
       <table class="min-w-full bg-white shadow rounded-lg">
         <thead>
           <tr class="bg-gray-200 text-gray-700">
@@ -52,50 +56,74 @@
         return;
       }
 
-      db.ref("rankings").once("value").then(snapshot => {
-        const data = snapshot.val();
-        const table = document.getElementById("userTable");
-        table.innerHTML = "";
+      let allUsers = {};
 
-        for (const uid in data) {
-          const user = data[uid];
-          const tr = document.createElement("tr");
+function renderUsers(filter = "") {
+  const table = document.getElementById("userTable");
+  table.innerHTML = "";
 
-          tr.innerHTML = `
-            <td class='border px-4 py-2'>${user.name || "-"}</td>
-            <td class='border px-4 py-2'>${user.status || "offline"}</td>
-            <td class='border px-4 py-2'>${user.score || 0}</td>
-            <td class='border px-4 py-2 space-x-2'>
-              <button onclick="toggleUser('${uid}', ${user.disabled ? false : true})" class="px-2 py-1 bg-yellow-400 text-white rounded">${user.disabled ? "Bỏ tạm dừng" : "Tạm dừng"}</button>
-              <button onclick="deleteUser('${uid}')" class="px-2 py-1 bg-red-500 text-white rounded">Xóa</button>
-            </td>
-          `;
+  for (const uid in allUsers) {
+    const user = allUsers[uid];
+    if (user.deleted) continue; // ✅ Bỏ qua tài khoản bị xóa
 
-          table.appendChild(tr);
-        }
-      });
+    const name = (user.name || "").toLowerCase();
+    if (!name.includes(filter.toLowerCase())) continue;
+
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td class='border px-4 py-2'>${user.name || "Tài khoản khách"}</td>
+      <td class='border px-4 py-2'>${user.status || "offline"}</td>
+      <td class='border px-4 py-2'>${user.score || 0}</td>
+      <td class='border px-4 py-2 space-x-2'>
+        <button onclick="toggleUser('${uid}', ${user.disabled ? false : true})" class="px-2 py-1 bg-yellow-400 text-white rounded">${user.disabled ? "Bỏ tạm dừng" : "Tạm dừng"}</button>
+        <button onclick="deleteUser('${uid}')" class="px-2 py-1 bg-red-500 text-white rounded">Xóa</button>
+      </td>
+    `;
+    table.appendChild(tr);
+  }
+}
+
+
+db.ref("rankings").on("value", snapshot => {
+  allUsers = snapshot.val() || {};
+  renderUsers(); // Hiển thị toàn bộ ban đầu
+});
+
+document.getElementById("searchInput").addEventListener("input", function() {
+  const keyword = this.value.trim();
+  renderUsers(keyword);
+});
+
     });
 
     function toggleUser(uid, disable) {
-      db.ref("rankings/" + uid).update({ disabled: disable });
-    }
+  db.ref("rankings/" + uid).update({ disabled: disable }).then(() => {
+    allUsers[uid].disabled = disable;
+    renderUsers(document.getElementById("searchInput").value.trim());
+  });
+}
 
-    function deleteUser(uid) {
-      if (confirm("Bạn có chắc muốn xóa tài khoản này không?")) {
-        db.ref("rankings/" + uid).remove();
-      }
-    }
+  function deleteUser(uid) {
+  if (confirm("Bạn có chắc muốn xóa tài khoản này không?")) {
+    db.ref("rankings/" + uid).update({ deleted: true }).then(() => {
+      delete allUsers[uid];
+      renderUsers(document.getElementById("searchInput").value.trim());
+    });
+  }
+}
+
+
     function logout() {
   const user = firebase.auth().currentUser;
   if (user) {
     db.ref("rankings/" + user.uid).update({ status: "offline" }).finally(() => {
       auth.signOut().then(() => {
-        window.location.href = "login.html";
+        window.location.href = "index.html";
       });
     });
   } else {
     auth.signOut().then(() => {
-      window.location.href = "login.html";
+      window.location.href = "index.html";
     });
   }
 }
