@@ -172,6 +172,7 @@
       <li><a href="testkt.html" class="flex items-center gap-2 hover:text-blue-500"><i class="fas fa-book"></i> Test kiến thức</a></li>
       <li><a href="AI.html" class="flex items-center gap-2 hover:text-blue-500"><i class="fas fa-comments"></i> Chatbot</a></li>
       <li><a href="tailieu.html" class="flex items-center gap-2 hover:text-blue-500"><i class="fas fa-file-alt"></i> Tài Liệu</a></li>
+      <li><a href="#" onclick="logout()" class="flex items-center gap-2 hover:text-red-500"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a></li>
       <script>
         function logout() {
           localStorage.removeItem("isLoggedIn");
@@ -583,10 +584,16 @@
   firebase.initializeApp(firebaseConfig);
 
   firebase.auth().onAuthStateChanged(user => {
-    if (!user) {
-      window.location.href = "index.html"; // Nếu chưa đăng nhập thì quay lại
-    }
-  });
+  if (!user) {
+    // Cho phép vào với tư cách khách → không redirect
+    console.log("Đang truy cập với tư cách khách");
+    // Bạn có thể set tên mặc định ở đây nếu muốn:
+    // document.getElementById("userName").innerText = "Khách";
+  } else {
+    console.log("Người dùng đã đăng nhập:", user.email);
+  }
+});
+
 
   function logout() {
     firebase.auth().signOut().then(() => {
