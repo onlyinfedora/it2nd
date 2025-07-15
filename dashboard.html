@@ -69,7 +69,7 @@
 </div>
 
     <ul class="space-y-4">
-      <li><a href="updating.html" class="text-gray-700 hover:text-blue-700 font-medium">📘 Nhật ký học tập</a></li>
+      <li><a href="#" class="text-gray-700 hover:text-blue-700 font-medium">📘 Nhật ký học tập</a></li>
       <li><a href="#" class="text-blue-700 font-semibold">⚙️ Cài đặt</a></li>
       <li><a href="#" onclick="logout()" class="text-red-600 hover:underline">↩️ Đăng xuất</a></li>
     </ul>
@@ -120,7 +120,11 @@
   // Tải thông tin người dùng
   auth.onAuthStateChanged(user => {
     
-    if (!user) return window.location.href = "login.html";
+    if (!user) {
+    document.getElementById("userName").innerText = "Chào, Khách!";
+    document.getElementById("userEmail").innerText = "Chưa đăng nhập";
+    return;
+  }
 
     const uid = user.uid;
     document.getElementById("userEmail").innerText = user.email;
