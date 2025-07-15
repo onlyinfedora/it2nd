@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nhật ký học tập</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans">
+
+  <div class="max-w-4xl mx-auto p-6">
+    <h1 class="text-2xl font-bold mb-6">📘 Nhật ký học tập</h1>
+    <div id="logList" class="space-y-4 text-sm text-gray-600">
+      <p>Đang tải dữ liệu...</p>
+    </div>
+  </div>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
+      authDomain: "it2nd-17d4b.firebaseapp.com",
+      databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com",
+      projectId: "it2nd-17d4b"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.database();
+
+    auth.onAuthStateChanged(user => {
+      if (!user) return location.href = "login.html";
+
+      const uid = user.uid;
+      db.ref("logs/" + uid).once("value").then(snapshot => {
+        const data = snapshot.val();
+        const container = document.getElementById("logList");
+        container.innerHTML = "";
+
+        if (!data) {
+          container.innerHTML = "<p class='text-gray-500'>Bạn chưa học bài nào.</p>";
+          return;
+        }
+
+        // Chuyển object thành mảng và sắp xếp theo thời gian giảm dần
+        const logs = Object.entries(data).sort((a, b) => b[1].lastAccess - a[1].lastAccess);
+
+        logs.forEach(([encodedPath, info]) => {
+          const path = decodeURIComponent(encodedPath);
+          const date = new Date(info.lastAccess);
+          const timeStr = date.toLocaleString("vi-VN");
+
+          const logItem = document.createElement("div");
+          logItem.className = "bg-white shadow rounded p-4 flex justify-between items-center";
+
+          logItem.innerHTML = `
+            <div>
+              <h2 class="font-semibold text-lg">${info.name}</h2>
+              <p class="text-sm text-gray-500">Lần học gần nhất: ${timeStr}</p>
+              <p class="text-sm text-gray-500">Trạng thái: ${info.status || "chưa rõ"}</p>
+            </div>
+            <a href="${path}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 text-sm">Học tiếp</a>
+          `;
+
+          container.appendChild(logItem);
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -246,6 +246,38 @@
   </style>
 </head>
 <body>
+  <!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
+    authDomain: "it2nd-17d4b.firebaseapp.com",
+    databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com",
+    projectId: "it2nd-17d4b"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.database();
+
+  const id = location.pathname.split("/").pop().split(".")[0];  // "b1" từ "b1.html"
+  const name = document.querySelector("h1")?.innerText || "Không rõ bài";
+  const now = Date.now();
+
+  auth.onAuthStateChanged(user => {
+    if (!user) return;
+    const uid = user.uid;
+
+    db.ref("logs/" + uid + "/" + id).set({
+      name: name,
+      lastAccess: now,
+      status: "in-progress"
+    });
+  });
+</script>
+
   <header class="main-header">
     <div class="header-left">
       <span class="title">IT - Secondary</span>
