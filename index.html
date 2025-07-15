@@ -111,6 +111,24 @@
   <footer>
     &copy; 2025 IT-Secondary. Thiết kế bởi Thái Doãn Triết và nhóm phát triển.
   </footer>
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
+    authDomain: "it2nd-17d4b.firebaseapp.com",
+    projectId: "it2nd-17d4b"
+  };
+  firebase.initializeApp(firebaseConfig);
+
+  firebase.auth().onAuthStateChanged(user => {
+    if (user) {
+      window.location.href = "home.html"; // Nếu đã login thì chuyển luôn
+    }
+  });
+</script>
 
 </body>
 </html>
