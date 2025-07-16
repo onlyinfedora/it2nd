@@ -100,22 +100,36 @@
   if (!uid) {
     document.getElementById("userName").innerText = "Chào, Khách!";
   } else {
+    const avatarEl = document.getElementById("avatarImage");
+    const userNameEl = document.getElementById("userName");
+    const nameInput = document.getElementById("name");
+    const gradeInput = document.getElementById("grade");
+
     db.ref("rankings/" + uid).once("value").then(snapshot => {
-      const data = snapshot.val();
-      if (data) {
-        if (data.avatar) {
-          document.getElementById("avatarImage").src = data.avatar;
-        }
-        document.getElementById("userName").innerText = "Chào, " + (data.name || "Người dùng") + "!";
-        document.getElementById("name").value = data.name || "";
-        document.getElementById("grade").value = data.grade || "";
+      let data = snapshot.val();
+
+      // ✅ Nếu chưa có dữ liệu thì tạo mới
+      if (!data) {
+        data = {
+          name: "Admin",
+          grade: "",
+          avatar: "ITS.png",
+          createdAt: Date.now()
+        };
+        db.ref("rankings/" + uid).set(data);
       }
+
+      avatarEl.src = data.avatar || "ITS.png";
+      userNameEl.innerText = "Chào, " + (data.name || "Người dùng") + "!";
+      nameInput.value = data.name || "";
+      gradeInput.value = data.grade || "";
     });
 
     document.getElementById("settingsForm").addEventListener("submit", e => {
       e.preventDefault();
-      const name = document.getElementById("name").value.trim();
-      const grade = document.getElementById("grade").value;
+      const name = nameInput.value.trim();
+      const grade = gradeInput.value;
+
       db.ref("rankings/" + uid).update({
         name: name,
         grade: grade,
