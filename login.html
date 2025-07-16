@@ -162,7 +162,7 @@
         <button type="submit">Đăng nhập</button>
         <div id="signInError" class="error-message"></div>
         <div style="text-align: center; margin-top: 20px;">
-          <a href="home.html" onclick="guestAccess()" style="
+          <a href="javascript:void(0)" onclick="guestAccess()" style="
             display: inline-block;
             background-color: #091edd;
             color: white;
@@ -172,9 +172,28 @@
             text-decoration: none;
             transition: background-color 0.3s;
           " onmouseover="this.style.backgroundColor='#218838'" onmouseout="this.style.backgroundColor='#091edd'">
-            Vào web với tư cách khách
+            Vào web với tư cách khách <br>
           </a>
         </div>
+        <button type="button" 
+          style="
+            background-color: #00ff2a;
+            color: #333;
+            border: none;
+            padding: 10px 24px;
+            font-size: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            cursor: default;
+            transition: background-color 0.3s;
+          " 
+          onmouseover="this.style.backgroundColor='#00ff2a';" 
+          onmouseout="this.style.backgroundColor='#00ff2a7';"
+          title="Bạn nên đăng nhập để không bị giới hạn tính năng"
+          disabled
+        >
+          ⚠️ Bạn nên đăng nhập để không bị giới hạn tính năng
+        </button>
       </form>
     </div>
     <div class="toggle-container">
@@ -313,12 +332,16 @@
   };
 
   function guestAccess() {
+    const confirmGuest = confirm("Nếu bạn không đăng nhập thì sẽ không có Bài tập.\nBạn có muốn tiếp tục?");
+    if (!confirmGuest) return;
     firebase.auth().signOut().then(() => {
       localStorage.removeItem("playerName");
       localStorage.removeItem("currentUID");
       window.location.href = "home.html";
     });
   }
-</script>
-</body>
-</html>
+  </script>
+</body></body>
+
+
+</html></html>
