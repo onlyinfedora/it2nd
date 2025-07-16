@@ -38,103 +38,103 @@
     </div>
   </main>
 
-  <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
-      authDomain: "it2nd-17d4b.firebaseapp.com",
-      databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com",
-      projectId: "it2nd-17d4b"
-    };
-    firebase.initializeApp(firebaseConfig);
-    const auth = firebase.auth();
-    const db = firebase.database();
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
+    authDomain: "it2nd-17d4b.firebaseapp.com",
+    databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com",
+    projectId: "it2nd-17d4b"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.database();
 
-    auth.onAuthStateChanged(user => {
-      if (!user || user.email !== "adminits@gmail.com") {
-        window.location.href = "login.html";
-        return;
-      }
+  let allUsers = {}; // 🟢 Khai báo bên ngoài để dùng lại
 
-      let allUsers = {};
+  auth.onAuthStateChanged(user => {
+    if (!user || user.email !== "adminits@gmail.com") {
+      window.location.href = "login.html";
+      return;
+    } else {
+      // ✅ Lưu UID và tên admin vào localStorage
+      localStorage.setItem("playerName", "Admin");
+      localStorage.setItem("currentUID", user.uid);
+    }
 
-      function renderUsers(filter = "") {
-        const table = document.getElementById("userTable");
-        table.innerHTML = "";
+    function renderUsers(filter = "") {
+      const table = document.getElementById("userTable");
+      table.innerHTML = "";
 
-        for (const uid in allUsers) {
-          const user = allUsers[uid];
-          if (user.deleted) continue;
+      for (const uid in allUsers) {
+        const user = allUsers[uid];
+        if (user.deleted) continue;
 
-          const name = (user.name || "").toLowerCase();
-          if (!name.includes(filter.toLowerCase())) continue;
+        const name = (user.name || "").toLowerCase();
+        if (!name.includes(filter.toLowerCase())) continue;
 
-          // Tự động tạo createdAt nếu chưa có
-          if (!user.createdAt) {
-            user.createdAt = Date.now();
-            db.ref("rankings/" + uid).update({ createdAt: user.createdAt });
-          }
-
-          const date = new Date(user.createdAt);
-          const formattedDate = date.toLocaleString('vi-VN', {
-            day: '2-digit', month: '2-digit', year: 'numeric',
-            hour: '2-digit', minute: '2-digit'
-          });
-
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td class='border px-4 py-2'>${user.name || "Tài khoản khách"}</td>
-            <td class='border px-4 py-2'>${formattedDate}</td>
-            <td class='border px-4 py-2'>${user.score || 0}</td>
-            <td class='border px-4 py-2 space-x-2'>
-              <button onclick="toggleUser('${uid}', ${user.disabled ? false : true})" class="px-2 py-1 bg-yellow-400 text-white rounded">
-                ${user.disabled ? "Bỏ tạm dừng" : "Tạm dừng"}
-              </button>
-              <button onclick="deleteUser('${uid}')" class="px-2 py-1 bg-red-500 text-white rounded">Xóa</button>
-            </td>
-          `;
-          table.appendChild(tr);
+        // Tự động tạo createdAt nếu chưa có
+        if (!user.createdAt) {
+          user.createdAt = Date.now();
+          db.ref("rankings/" + uid).update({ createdAt: user.createdAt });
         }
+
+        const date = new Date(user.createdAt);
+        const formattedDate = date.toLocaleString('vi-VN', {
+          day: '2-digit', month: '2-digit', year: 'numeric',
+          hour: '2-digit', minute: '2-digit'
+        });
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class='border px-4 py-2'>${user.name || "Tài khoản khách"}</td>
+          <td class='border px-4 py-2'>${formattedDate}</td>
+          <td class='border px-4 py-2'>${user.score || 0}</td>
+          <td class='border px-4 py-2 space-x-2'>
+            <button onclick="toggleUser('${uid}', ${user.disabled ? false : true})" class="px-2 py-1 bg-yellow-400 text-white rounded">
+              ${user.disabled ? "Bỏ tạm dừng" : "Tạm dừng"}
+            </button>
+            <button onclick="deleteUser('${uid}')" class="px-2 py-1 bg-red-500 text-white rounded">Xóa</button>
+          </td>
+        `;
+        table.appendChild(tr);
       }
+    }
 
-      db.ref("rankings").on("value", snapshot => {
-        allUsers = snapshot.val() || {};
-        renderUsers();
-      });
-
-      document.getElementById("searchInput").addEventListener("input", function () {
-        const keyword = this.value.trim();
-        renderUsers(keyword);
-      });
+    db.ref("rankings").on("value", snapshot => {
+      allUsers = snapshot.val() || {};
+      renderUsers();
     });
 
-    function toggleUser(uid, disable) {
-      db.ref("rankings/" + uid).update({ disabled: disable }).then(() => {
-        allUsers[uid].disabled = disable;
+    document.getElementById("searchInput").addEventListener("input", function () {
+      const keyword = this.value.trim();
+      renderUsers(keyword);
+    });
+  });
+
+  function toggleUser(uid, disable) {
+    db.ref("rankings/" + uid).update({ disabled: disable }).then(() => {
+      allUsers[uid].disabled = disable;
+      renderUsers(document.getElementById("searchInput").value.trim());
+    });
+  }
+
+  function deleteUser(uid) {
+    if (confirm("Bạn có chắc muốn xóa tài khoản này không?")) {
+      db.ref("rankings/" + uid).update({ deleted: true }).then(() => {
+        delete allUsers[uid];
         renderUsers(document.getElementById("searchInput").value.trim());
       });
     }
+  }
 
-    function deleteUser(uid) {
-      if (confirm("Bạn có chắc muốn xóa tài khoản này không?")) {
-        db.ref("rankings/" + uid).update({ deleted: true }).then(() => {
-          delete allUsers[uid];
-          renderUsers(document.getElementById("searchInput").value.trim());
-        });
-      }
-    }
+  function logout() {
+    auth.signOut().then(() => {
+      localStorage.removeItem("playerName");
+      localStorage.removeItem("currentUID");
+      window.location.href = "index.html";
+    });
+  }
+</script>
 
-    function logout() {
-      const user = firebase.auth().currentUser;
-      if (user) {
-        auth.signOut().then(() => {
-          window.location.href = "index.html";
-        });
-      } else {
-        auth.signOut().then(() => {
-          window.location.href = "index.html";
-        });
-      }
-    }
-  </script>
 </body>
 </html>
