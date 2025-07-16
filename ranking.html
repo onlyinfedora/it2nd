@@ -231,6 +231,12 @@
         <main class="w-full mx-auto max-w-4xl p-4 sm:p-6 space-y-6">
             <section class="glass p-4 sm:p-6 rounded-2xl shadow-xl" data-aos="fade-up">
                 <h1 class="text-2xl sm:text-3xl font-bold text-blue-800 text-center mb-6">Bảng xếp hạng</h1>
+                <div class="flex justify-center gap-6 mb-10" id="top3-container">
+  <div class="flex-1 max-w-xs text-center bg-yellow-400 rounded-2xl p-4 shadow-lg text-white" id="top1"></div>
+  <div class="flex-1 max-w-xs text-center bg-gray-300 rounded-2xl p-4 shadow-lg text-white" id="top2"></div>
+  <div class="flex-1 max-w-xs text-center bg-orange-400 rounded-2xl p-4 shadow-lg text-white" id="top3"></div>
+</div>
+
                 <table data-aos="fade-up" data-aos-delay="100" style="margin: 40px auto;">
                     <thead>
                         <tr>
@@ -271,35 +277,55 @@
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
 
-        window.onload = () => {  
-            const scoresRef = ref(db, 'scores');
-            onValue(scoresRef, (snapshot) => {
-                const data = snapshot.val();
-                const rankingList = document.getElementById('rankingList');
-                rankingList.innerHTML = '';
+        window.onload = () => {
+    const scoresRef = ref(db, 'scores');
+    onValue(scoresRef, (snapshot) => {
+        const data = snapshot.val();
+        const rankingList = document.getElementById('rankingList');
+        rankingList.innerHTML = '';
 
-                if (data) {
-                    const scoresArr = Object.values(data);
-                    scoresArr.sort((a, b) => b.score - a.score);
+        const top1 = document.getElementById('top1');
+        const top2 = document.getElementById('top2');
+        const top3 = document.getElementById('top3');
 
-                    scoresArr.forEach((item, idx) => {
-                        const tr = document.createElement('tr');
-                        if (idx === 0) tr.classList.add('gold');
-                        else if (idx === 1) tr.classList.add('silver');
-                        else if (idx === 2) tr.classList.add('bronze');
+        if (data) {
+            const scoresArr = Object.values(data);
+            scoresArr.sort((a, b) => b.score - a.score);
 
-                        tr.innerHTML = `
-                            <td>${idx + 1}</td>
-                            <td>${item.name}</td>
-                            <td>${item.score}</td>
-                        `;
-                        rankingList.appendChild(tr);
-                    });
-                } else {
-                    rankingList.innerHTML = '<tr><td colspan="3">Chưa có điểm nào</td></tr>';
-                }
+            // Hiển thị TOP 1 2 3
+            const top = scoresArr.slice(0, 3);
+            [top1, top2, top3].forEach((el, idx) => {
+    if (top[idx]) {
+        el.innerHTML = `
+            <img src="${top[idx].avatar || 'ITS.png'}" class="w-16 h-16 mx-auto rounded-full mb-2 border-4 border-white" />
+            <h2 class="text-lg font-bold">
+                ${idx === 0 ? '🥇' : idx === 1 ? '🥈' : '🥉'} ${top[idx].name}
+            </h2>
+            <p class="text-2xl font-semibold">${top[idx].score}</p>
+            ${top[idx].count && top[idx].count > 0 ? `<p class="text-sm text-white/80 mt-1">${top[idx].count} lần nói</p>` : ''}
+        `;
+    } else {
+        el.innerHTML = '';
+    }
+});
+
+
+            // Hiển thị các người còn lại trong bảng
+            scoresArr.slice(3).forEach((item, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${idx + 4}</td>
+                    <td>${item.name}</td>
+                    <td>${item.score}</td>
+                `;
+                rankingList.appendChild(tr);
             });
-        };
+        } else {
+            rankingList.innerHTML = '<tr><td colspan="3">Chưa có điểm nào</td></tr>';
+        }
+    });
+};
+
 
         // Menu toggle
         function debounce(func, wait) {
