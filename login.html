@@ -199,119 +199,126 @@
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 
   <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
-      authDomain: "it2nd-17d4b.firebaseapp.com",
-      databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com",
-      projectId: "it2nd-17d4b",
-      storageBucket: "it2nd-17d4b.appspot.com",
-      messagingSenderId: "846663701463",
-      appId: "1:846663701463:web:89e03045c949650b80f192"
-    };
-    firebase.initializeApp(firebaseConfig);
-    const auth = firebase.auth();
-    const db   = firebase.database();
+  const firebaseConfig = {
+    apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
+    authDomain: "it2nd-17d4b.firebaseapp.com",
+    databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com",
+    projectId: "it2nd-17d4b",
+    storageBucket: "it2nd-17d4b.appspot.com",
+    messagingSenderId: "846663701463",
+    appId: "1:846663701463:web:89e03045c949650b80f192"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db   = firebase.database();
 
-    const container = document.getElementById('container');
-    const signUpButton = document.getElementById('signUp');
-    const signInButton = document.getElementById('signIn');
+  const container = document.getElementById('container');
+  const signUpButton = document.getElementById('signUp');
+  const signInButton = document.getElementById('signIn');
 
-    signUpButton.addEventListener('click', () => container.classList.add("active"));
-    signInButton.addEventListener('click', () => container.classList.remove("active"));
+  signUpButton.addEventListener('click', () => container.classList.add("active"));
+  signInButton.addEventListener('click', () => container.classList.remove("active"));
 
-    document.getElementById('signUpForm').onsubmit = async function(e) {
-      e.preventDefault();
-      const email = document.getElementById('emailSignUp').value.trim();
-      const password = document.getElementById('passwordSignUp').value;
-      const name = document.getElementById('displayName').value.trim();
-      const errorDiv = document.getElementById('signUpError');
+  document.getElementById('signUpForm').onsubmit = async function(e) {
+    e.preventDefault();
+    const email = document.getElementById('emailSignUp').value.trim();
+    const password = document.getElementById('passwordSignUp').value;
+    const name = document.getElementById('displayName').value.trim();
+    const errorDiv = document.getElementById('signUpError');
 
-      if (!email || !password || !name) {
-        errorDiv.textContent = 'Vui lòng nhập đầy đủ thông tin';
-        return;
-      }
+    if (!email || !password || !name) {
+      errorDiv.textContent = 'Vui lòng nhập đầy đủ thông tin';
+      return;
+    }
 
-      try {
-        const cred = await auth.createUserWithEmailAndPassword(email, password);
-        const uid = cred.user.uid;
-        await db.ref('rankings/' + uid).set({ name, score: 0, timestamp: Date.now() });
-        container.classList.remove("active");
-        errorDiv.textContent = 'Đăng ký thành công! Vui lòng đăng nhập';
-      } catch (err) {
-        errorDiv.textContent = err.message;
-      }
-    };
+    try {
+      const cred = await auth.createUserWithEmailAndPassword(email, password);
+      const uid = cred.user.uid;
+      await db.ref('rankings/' + uid).update({
+        name,
+        score: 0,
+        timestamp: Date.now()
+      });
+      container.classList.remove("active");
+      errorDiv.textContent = 'Đăng ký thành công! Vui lòng đăng nhập';
+    } catch (err) {
+      errorDiv.textContent = err.message;
+    }
+  };
 
-    document.getElementById('signInForm').onsubmit = async function(e) {
-      e.preventDefault();
-      const email = document.getElementById('emailSignIn').value.trim();
-      const password = document.getElementById('passwordSignIn').value;
-      const errorDiv = document.getElementById('signInError');
+  document.getElementById('signInForm').onsubmit = async function(e) {
+    e.preventDefault();
+    const email = document.getElementById('emailSignIn').value.trim();
+    const password = document.getElementById('passwordSignIn').value;
+    const errorDiv = document.getElementById('signInError');
 
-      if (!email || !password) {
-        errorDiv.textContent = 'Vui lòng nhập email và mật khẩu';
-        return;
-      }
+    if (!email || !password) {
+      errorDiv.textContent = 'Vui lòng nhập email và mật khẩu';
+      return;
+    }
 
-      try {
-        const cred = await auth.signInWithEmailAndPassword(email, password);
-        const uid = cred.user.uid;
-        const snap = await db.ref('rankings/' + uid).once('value');
-        let userData = snap.val();
-        const isAdmin = email === "adminits@gmail.com";
+    try {
+      const cred = await auth.signInWithEmailAndPassword(email, password);
+      const uid = cred.user.uid;
+      const isAdmin = email === "adminits@gmail.com";
+      const snap = await db.ref('rankings/' + uid).once('value');
+      let userData = snap.val();
 
-        if (!userData) {
-          if (isAdmin) {
-            await db.ref('rankings/' + uid).set({
-              name: "Admin",
-              email: email,
-              score: 1,
-              timestamp: Date.now(),
-              status: "online"
-            });
-            const newSnap = await db.ref('rankings/' + uid).once('value');
-            userData = newSnap.val();
-          } else {
-            errorDiv.textContent = "Tài khoản đã bị xóa hoặc không tồn tại.";
-            await auth.signOut();
-            return;
-          }
-        }
-
-        if (userData?.disabled && !isAdmin) {
-          errorDiv.textContent = "Tài khoản của bạn đã bị tạm dừng bởi quản trị viên.";
+      if (!userData) {
+        if (isAdmin) {
+          await db.ref('rankings/' + uid).update({
+            name: "Admin",
+            email: email,
+            timestamp: Date.now()
+          });
+          const newSnap = await db.ref('rankings/' + uid).once('value');
+          userData = newSnap.val();
+        } else {
+          errorDiv.textContent = "Tài khoản đã bị xóa hoặc không tồn tại.";
           await auth.signOut();
           return;
         }
-
-        const current = userData?.score || 0;
-        await db.ref('rankings/' + uid).update({
-          score: current + 1,
-          timestamp: Date.now(),
-          status: "online"
-        });
-
-        if (isAdmin) {
-          localStorage.removeItem('playerName');
-          localStorage.removeItem('currentUID');
-          window.location.href = "admin.html";
-        } else {
-          localStorage.setItem('playerName', userData.name || email.split('@')[0]);
-          localStorage.setItem('currentUID', uid);
-          window.location.href = "home.html";
-        }
-      } catch (err) {
-        errorDiv.textContent = err.message;
       }
-    };
 
-    function guestAccess() {
-      firebase.auth().signOut().then(() => {
-        localStorage.removeItem("playerName");
-        localStorage.removeItem("currentUID");
-        window.location.href = "home.html";
+      if (userData?.deleted && !isAdmin) {
+        errorDiv.textContent = "Tài khoản này đã bị xóa.";
+        await auth.signOut();
+        return;
+      }
+
+      if (userData?.disabled && !isAdmin) {
+        errorDiv.textContent = "Tài khoản của bạn đã bị tạm dừng bởi quản trị viên.";
+        await auth.signOut();
+        return;
+      }
+
+      const current = userData?.score || 0;
+      await db.ref('rankings/' + uid).update({
+        score: current + 1,
+        timestamp: Date.now()
       });
+
+      if (isAdmin) {
+        localStorage.removeItem('playerName');
+        localStorage.removeItem('currentUID');
+        window.location.href = "admin.html";
+      } else {
+        localStorage.setItem('playerName', userData.name || email.split('@')[0]);
+        localStorage.setItem('currentUID', uid);
+        window.location.href = "home.html";
+      }
+    } catch (err) {
+      errorDiv.textContent = err.message;
     }
-  </script>
+  };
+
+  function guestAccess() {
+    firebase.auth().signOut().then(() => {
+      localStorage.removeItem("playerName");
+      localStorage.removeItem("currentUID");
+      window.location.href = "home.html";
+    });
+  }
+</script>
 </body>
 </html>

@@ -96,22 +96,20 @@
   const db = firebase.database();
 
   const uid = localStorage.getItem("currentUID");
+  const avatarEl = document.getElementById("avatarImage");
+  const userNameEl = document.getElementById("userName");
+  const nameInput = document.getElementById("name");
+  const gradeInput = document.getElementById("grade");
 
   if (!uid) {
-    document.getElementById("userName").innerText = "Chào, Khách!";
+    userNameEl.innerText = "Chào, Khách!";
   } else {
-    const avatarEl = document.getElementById("avatarImage");
-    const userNameEl = document.getElementById("userName");
-    const nameInput = document.getElementById("name");
-    const gradeInput = document.getElementById("grade");
-
     db.ref("rankings/" + uid).once("value").then(snapshot => {
       let data = snapshot.val();
 
-      // ✅ Nếu chưa có dữ liệu thì tạo mới
       if (!data) {
         data = {
-          name: "Admin",
+          name: "Người dùng",
           grade: "",
           avatar: "ITS.png",
           createdAt: Date.now()
@@ -129,6 +127,15 @@
       e.preventDefault();
       const name = nameInput.value.trim();
       const grade = gradeInput.value;
+
+      if (!name) {
+        alert("Vui lòng nhập tên.");
+        return;
+      }
+      if (!grade) {
+        alert("Vui lòng chọn khối.");
+        return;
+      }
 
       db.ref("rankings/" + uid).update({
         name: name,
