@@ -133,46 +133,47 @@
 
         /* Course cards */
         .course-card {
-            width: 200px;
+            width: 100%;
+            max-width: 700px;
             background: rgba(255, 255, 255, 0.95);
-            border-radius: 20px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            overflow: hidden;
-            text-align: center;
-            transition: transform 0.3s ease;
-        }
-
-        .course-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .course-card h3 {
-            background-color: #003c8f;
-            color: white;
-            padding: 15px;
-            margin: 0;
-            font-size: 1.2rem;
-        }
-
-        .course-card p {
-            padding: 15px;
-            color: #555;
-            margin: 0;
-            min-height: 60px;
-        }
-
-        .btn {
-            display: block;
-            background-color: #3b82f6;
-            color: white;
-            padding: 12px;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 0 0 20px 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            margin: 10px auto;
             transition: background-color 0.3s;
         }
 
-        .btn:hover {
+        .course-card:hover {
+            background-color: #f1f1f1;
+        }
+
+        .course-card h3 {
+            font-size: 1rem;
+            margin: 0;
+            color: #1e88e5;
+        }
+
+        .course-card p {
+            flex: 1;
+            margin: 0 20px;
+            color: #444;
+            font-size: 0.95rem;
+        }
+
+        .course-card .btn {
+            background-color: #3b82f6;
+            color: white;
+            padding: 8px 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .course-card .btn:hover {
             background-color: #1d4ed8;
         }
 
@@ -183,8 +184,18 @@
             }
 
             .course-card {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 12px 16px;
+            }
+
+            .course-card p {
+                margin: 10px 0;
+            }
+
+            .course-card .btn {
                 width: 100%;
-                max-width: 200px;
+                text-align: center;
             }
         }
     </style>
@@ -211,15 +222,119 @@
     </header>
 
     <div class="flex flex-col md:flex-row p-4 sm:p-6 w-full max-w-6xl mx-auto">
+
         <main class="w-full mx-auto max-w-4xl p-4 sm:p-6 space-y-6">
             <section class="glass p-4 sm:p-6 rounded-2xl shadow-xl" data-aos="fade-up">
-                <h1 class="text-2xl sm:text-3xl font-bold text-blue-800 text-center mb-6">Khóa học - Lớp 9</h1>
-                <p style="text-align: center;">Đang cập nhật...</p>
+                <h1 class="text-2xl sm:text-3xl font-bold text-blue-800 text-center mb-6">Tin học - Lớp 9</h1>
+                <div class="container">
+                    <!-- Bài 1 -->
+                    <div class="course-card card" data-aos="fade-up" data-aos-delay="100">
+                        <h3>Bài 1</h3>
+                        <p>Thế giới kĩ thuật số <i class="fas fa-plug"></i></p>
+                        <a href="/nd tin 9/b1.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 2 -->
+                    <div class="course-card card" data-aos="fade-up" data-aos-delay="200">
+                        <h3>Bài 2</h3>
+                        <p>Thông tin giải quyết trong vấn đề <i class="fas fa-save"></i></p>
+                        <a href="/nd tin 9/b2.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 3 -->
+                    <div class="course-card card" data-aos="fade-up" data-aos-delay="300">
+                        <h3>Bài 3</h3>
+                        <p>Thực hành: Đánh giá chất lượng thông tin <i class="fas fa-folder-open"></i></p>
+                        <a href="/nd tin 9/b3.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 4 -->
+                    <div class="course-card card" data-aos="fade-up" data-aos-delay="400">
+                        <h3>Bài 4</h3>
+                        <p>Một số vấn đề pháp lí về sử dụng dịch vụ Internet <i class="fas fa-share-alt"></i></p>
+                        <a href="/nd tin 9/b4.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 5 -->
+                    <div class="course-card card" data-aos="fade-up" data-aos-delay="500">
+                        <h3>Bài 5</h3>
+                        <p>Tìm hiểu phần mềm mô phỏng <i class="fas fa-user-shield"></i></p>
+                        <a href="/nd tin 9/b5.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 6 -->
+                    <div class="course-card card" data-aos="fade-up" data-aos-delay="600">
+                        <h3>Bài 6</h3>
+                        <p>Thực hành: Khai thác phần mềm mô phỏng <i class="fas fa-table"></i></p>
+                        <a href="/nd tin 9/b6.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 7 -->
+                    <div class="course-card card" data-aos="fade-up" data-aos-delay="700">
+                        <h3>Bài 7</h3>
+                        <p>Trình bày thông tin trong trao đổi và hợp tác <i class="fas fa-calculator"></i></p>
+                        <a href="/nd tin 9/b7.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 8 -->
+                    <div class="course-card card" data-aos="fade-up" data-aos-delay="800">
+                        <h3>Bài 8</h3>
+                        <p>Thực hành: Sử dụng công cụ trực quan trình bày thông tin trong trao đổi và hợp tác <i class="fas fa-tools"></i></p>
+                        <a href="/nd tin 9/b8.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 9 -->
+                    <div class="course-card card" data-aos="fade-up" data-aos-delay="900">
+                        <h3>Bài 9</h3>
+                        <p>Sử dụng công cụ xác thực dữ liệu <i class="fas fa-border-all"></i></p>
+                        <a href="/nd tin 9/b9.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 10 -->
+                    <div class="course-card card" data-aos="fade-up" data-aos-delay="1000">
+                        <h3>Bài 10</h3>
+                        <p>Sử dụng hàm COUNTIF <i class="fas fa-check-double"></i></p>
+                        <a href="/nd tin 9/b10.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 11 -->
+                    <div class="course-card card" data-aos="fade-up" data-aos-delay="1100">
+                        <h3>Bài 11</h3>
+                        <p>Sử dụng hàm SUMIF <i class="fas fa-slideshare"></i></p>
+                        <a href="/nd tin 9/b11.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 12 -->
+                    <div class="course-card card" data-aos="fade-up" data-aos-delay="1200">
+                        <h3>Bài 12</h3>
+                        <p>Sử dụng hàm IF <i class="fas fa-paint-brush"></i></p>
+                        <a href="/nd tin 9/b12.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 13 -->
+                    <div class="course-card card" data-aos="fade-up" data-aos-delay="1300">
+                        <h3>Bài 13</h3>
+                        <p>Hoàn thiện bảng tính quản lí tài chính gia đình <i class="fas fa-tasks"></i></p>
+                        <a href="/nd tin 9/b13.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 14 -->
+                    <div class="course-card card" data-aos="fade-up" data-aos-delay="1400">
+                        <h3>Bài 14</h3>
+                        <p>Giải quyết vấn đề <i class="fas fa-search"></i></p>
+                        <a href="/nd tin 9/b14.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 15 -->
+                    <div class="course-card card" data-aos="fade-up" data-aos-delay="1500">
+                        <h3>Bài 15</h3>
+                        <p>Bài toán tin học <i class="fas fa-search-plus"></i></p>
+                        <a href="/nd tin 9/b15.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 16 -->
+                    <div class="course-card card" data-aos="fade-up" data-aos-delay="1600">
+                        <h3>Bài 16</h3>
+                        <p>Thực hành Lập chương trình máy tính <i class="fas fa-sort-amount-up-alt"></i></p>
+                        <a href="/nd tin 9/b16.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                    <!-- Bài 17 -->
+                     <div class="course-card card" data-aos="fade-up" data-aos-delay="1600">
+                        <h3>Bài 17</h3>
+                        <p>Tin học và thế giới nghề nghiệp <i class="fas fa-sort-amount-up-alt"></i></p>
+                        <a href="/nd tin 9/b17.html" class="btn course-btn">Học ngay</a>
+                    </div>
+                </div>
             </section>
         </main>
     </div>
 
-    <div class="relative w-full h-16 sm:h-20 overflow-hidden mt-6 sm:mt-10" style="position: fixed; bottom: 0; left: 0; z-index: 50;">
+    <div class="relative w-full h-16 sm:h-20 overflow-hidden mt-6 sm:mt-10">
         <svg viewBox="0 0 500 150" preserveAspectRatio="none" class="w-full h-full">
             <path d="M0.00,49.98 C150.00,-50.00 350.00,150.00 500.00,49.98 L500.00,150.00 L0.00,150.00 Z" style="fill: rgba(255,255,255,0.4); stroke: none;"></path>
         </svg>
