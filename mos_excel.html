@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -27,22 +25,6 @@
   <button class="bg-white text-green-700 font-semibold px-4 py-1 rounded">Trang chủ</button>
 </a>
 
-  <div class="h-96 bg-white flex items-center justify-center border-b">
-<img id="task-image" src="" alt="Ảnh minh họa task" class="max-h-full max-w-full object-contain" />
-  </div>
-
-  <!-- Thanh thông tin -->
-  <div class="bg-green-700 text-white p-2 flex justify-between items-center px-4">
- <div class="h-96 sm:h-64 bg-white flex items-center justify-center border-b">
-  <img id="task-image" src="" alt="Ảnh minh họa task" class="max-h-full max-w-full object-contain" />
-</div>
-
-  <!-- Thanh thông tin -->
-<div class="bg-green-700 text-white p-2 flex flex-col sm:flex-row sm:justify-between items-center gap-2 px-4">
-    <a href="home.html">
-  <button class="bg-white text-green-700 font-semibold px-4 py-1 rounded">Trang chủ</button>
-</a>
-
     <div class="text-xl font-semibold">Project <span id="current-project">1</span> - Task <span id="current-task">1</span></div>
     <div class="space-x-2">
       <button onclick="nextProject()" class="bg-white text-green-700 font-semibold px-4 py-1 rounded">Next Project</button>
@@ -60,20 +42,20 @@
   </div>
 
   <div id="tasks-container" class="bg-white p-4 max-w-4xl mx-auto rounded shadow mt-4 w-full">
-<div id="solution-wrapper" class="mb-4">
-  <div class="solution-item" id="solution-1-1">
-    <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-  <div id="tasks-container" class="bg-white p-4 max-w-4xl mx-auto rounded shadow mt-4">
-<div id="solution-wrapper" class="mb-4">
-  <div class="solution-item" id="solution-1-1">
-    <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
-  <div id="tasks-container" class="bg-white p-4 max-w-4xl mx-auto rounded shadow mt-4 w-full">
-<div id="solution-wrapper" class="mb-4">
+  <!-- Task -->
+  <div class="task-item" id="task-1-1">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 1 - Task 1</h3>
+    <p class="mb-2">Trên trang tính Exam Bookings, thiết lập cấu hình để chỉ những ô A7:I146 là vùng in.</p>
+    <a href="Excel - Project 01.xlsx" download>
+  <button>Bấm vào đây để tải project 1 để tự thực hành</button>
+  </div>
+</div>
+  <!-- Solution -->
   <div class="solution-item" id="solution-1-1">
     <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
       <strong>Hướng dẫn Project 1 - Task 1:</strong>
       <ul class="list-disc ml-5 mt-2 text-sm">
-        <li>HÃY TẢI FILE VỀ THỰC HÀNH</li>
         <li>Bước 1: Chọn vùng ô A7:I146</li>
         <li>Bước 2: Trên thanh Ribbon, vào phần Page Layout</li>
         <li>Bước 3: Xổ phần Print Area</li>
@@ -81,10 +63,15 @@
       </ul>
     </div>
   </div>
-
+  <!-- Task -->
+  <div class="task-item" id="task-1-2">
+    <div class="bg-white border rounded p-4">
+      <h3 class="font-bold mb-2">Project 1 - Task 2</h3>
+      <p class="mb-2">Trên Trang tính Weekly Summary, lọc bảng dữ liệu để chỉ hiển thị những kì thi (exams) với Certiport ID là 9003992</p>
+    </div>
+  </div>
+  <!-- Solution -->
   <div class="solution-item" id="solution-1-2">
-    <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-    <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
     <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
       <strong>Hướng dẫn Project 1 - Task 2:</strong>
       <ul class="list-disc ml-5 mt-2 text-sm">
@@ -95,10 +82,15 @@
       </ul>
     </div>
   </div>
-
+  <!-- Task -->
+  <div class="task-item" id="task-1-3">
+    <div class="bg-white border rounded p-4">
+        <h3 class="font-bold mb-2">Project 1 - Task 3</h3>
+        <p class="mb-2">Trên trang tính Suppliers, trong cột Discount, sử dụng hàm để hiển thị Yes nếu Quantity in Stock lớn hơn 6000. Ngược lại để No</p>
+    </div>
+  </div>
+  <!-- Solution -->
   <div class="solution-item" id="solution-1-3">
-    <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-    <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
     <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
       <strong>Hướng dẫn Project 1 - Task 3:</strong>
       <ul class="list-disc ml-5 mt-2 text-sm">
@@ -111,10 +103,15 @@
       </ul>
     </div>
   </div>
-
+  <!-- Task -->
+  <div class="task-item" id="task-1-4">
+    <div class="bg-white border rounded p-4">
+        <h3 class="font-bold mb-2">Project 1 - Task 4</h3>
+        <p class="mb-2">Trên trang tính Suppliers, sắp xếp bảng theo Toy Category từ A đến Z, sau đó Suppiler Name từ A đến Z</p>
+    </div>
+  </div>
+  <!-- Solution -->
   <div class="solution-item" id="solution-1-4">
-    <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-    <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
     <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
       <strong>Hướng dẫn Project 1 - Task 4:</strong>
       <ul class="list-disc ml-5 mt-2 text-sm">
@@ -124,10 +121,15 @@
       </ul>
     </div>
   </div>
-
+  <!-- Task -->
+  <div class="task-item" id="task-1-5">
+    <div class="bg-white border rounded p-4">
+        <h3 class="font-bold mb-2">Project 1 - Task 5</h3>
+        <p class="mb-2">Trên trang tính Customers, trong cột Email Address, sử dụng hàm để tạo địa chỉ mail cho mỗi người ở cột Fist Name và "@itsecondary.com"</p>
+    </div>
+  </div>
+  <!-- Solution -->
   <div class="solution-item" id="solution-1-5">
-    <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-    <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
     <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
       <strong>Hướng dẫn Project 1 - Task 5:</strong>
       <ul class="list-disc ml-5 mt-2 text-sm">
@@ -138,10 +140,15 @@
       </ul>
     </div>
   </div>
-
+  <!-- Task -->
+  <div class="task-item" id="task-1-6">
+    <div class="bg-white border rounded p-4">
+        <h3 class="font-bold mb-2">Project 1 - Task 6</h3>
+        <p class="mb-2">Trên trang tính Exam Bookings, cấu hình tùy chọn kiểu báng dảng để tự động tô bóng cho mỗi dòng khác nhau của bảng</p>
+    </div>
+  </div>
+  <!-- Solution -->
   <div class="solution-item" id="solution-1-6">
-    <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-    <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
     <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
       <strong>Hướng dẫn Project 1 - Task 6:</strong>
       <ul class="list-disc ml-5 mt-2 text-sm">
@@ -151,10 +158,15 @@
     </ul>
     </div>
   </div>
-
+  <!-- Task -->
+  <div class="task-item" id="task-1-7">
+    <div class="bg-white border rounded p-4">
+        <h3 class="font-bold mb-2">Project 1 - Task 7</h3>
+        <p class="mb-2">Trên trang tính Exam Bookings, di chuyển biểu đồ thành 1 trang tính biểu độ với tên là "Fee Chart"</p>
+    </div>
+  </div>
+  <!-- Solution -->
   <div class="solution-item" id="solution-1-7">
-    <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-    <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
     <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
       <strong>Hướng dẫn Project 1 - Task 7:</strong>
       <ul class="list-disc ml-5 mt-2 text-sm">
@@ -163,10 +175,15 @@
       </ul>
     </div>
   </div>
-
+  <!-- Task -->
+  <div class="task-item" id="task-1-8">
+    <div class="bg-white border rounded p-4">
+        <h3 class="font-bold mb-2">Project 1 - Task 8</h3>
+        <p class="mb-2">Xóa tất cả định dạng có điều kiện trên trang Suppliers</p>
+    </div>
+  </div>
+  <!-- Solution -->
   <div class="solution-item" id="solution-1-8">
-    <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-    <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
     <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
       <strong>Hướng dẫn Project 1 - Task 8:</strong>
       <ul class="list-disc ml-5 mt-2 text-sm">
@@ -175,9 +192,18 @@
       </ul>
     </div>
   </div>
+  <div class="task-item" id="task-2-1">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 2 - Task 1</h3>
+    <p class="mb-2">Trên trang tính Instructors, ở ô A1, nhập dữ liệu từ tập tin văn bản Instructor.csv trong thư mục Dowload. Sử dụng dòng đầu tiên làm tiêu đề</p>
+    <a href="Excel - Project 02.xlsx" download>
+  <button>Bấm vào đây để tải project 2 để tự thực hành</button>
+  <h2> </h2>
+  <a href="Instructor.csv" download>
+  <button>Bấm vào đây để tải file Instructor để tự thực hành</button>
+  </div>
+</div>
     <div class="solution-item" id="solution-2-1">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
         <strong>Hướng dẫn Project 2 - Task 1:</strong>
         <ul class="list-disc ml-5 mt-2 text-sm">
@@ -192,9 +218,13 @@
         </ul>
         </div>
     </div>
+    <div class="task-item" id="task-2-2">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 2 - Task 2</h3>
+    <p class="mb-2">Trên trang tính Bank Deposits, điều chỉnh độ rộng của các cột B:G là 12</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-2-2">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 2 - Task 2:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -203,10 +233,15 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-2-3">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 2 - Task 3</h3>
+    <p class="mb-2">Trên trang tính Enrollment, trong vùng ô E3:E6, chèn Column Sparklines để so sánh giá trị của học kỳ cũ, hiện tại và tiếp theo cho mỗi địa điểm kiểm tra</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-2-3">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
+
             <strong>Hướng dẫn Project 2 - Task 3:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
                 <li>Bước 1: Bấm vào ô đầu tiên của cột Column Sparklines</li>
@@ -216,10 +251,15 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-2-4">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 2 - Task 4</h3>
+    <p class="mb-2">Trên trang tính Enrollment, cố định dòng 1 và 2 để tiêu đề và cột bên trái được hiển thị khi cuộn</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-2-4">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
+
             <strong>Hướng dẫn Project 2 - Task 4:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
                 <li>Bước 1: Để hàng 1, 2 giữ nguyên ta chọn hàng nguyên hàng số 3</li>
@@ -227,9 +267,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-2-5">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 2 - Task 5</h3>
+    <p class="mb-2">Trên trang tính Figure, trong ô L10, nhập 1 công thức để tính tổng các giá trị các vùng Total1, Total2, Total3. Sử dụng tên vùng thay vì tham chiếu ô hoặc giá trị</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-2-5">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 2 - Task 5:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -238,9 +282,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-2-6">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 2 - Task 6</h3>
+    <p class="mb-2">Trên trang tính Figure, thêm văn bản thay thế Alt text có nội dung "Yearly Revenue" vào biểu đồ</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-2-6">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 2 - Task 6:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -250,9 +298,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-2-7">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 2 - Task 7</h3>
+    <p class="mb-2">Trên trang tính Car Inventory, trong cột Price, sử dụng định dạng có điều kiện để áp dụng định dạng 3 Traffic Lights (Unrimmed) vào các giá trị</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-2-7">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 2 - Task 7:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -262,9 +314,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-2-8">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 2 - Task 8</h3>
+    <p class="mb-2">Trên trang tính Enrollment, áp dụng kiểu dáng White, Table Styles Medium 1 vào bảng</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-2-8">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 2 - Task 8:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -273,9 +329,16 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-3-1">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 3 - Task 1</h3>
+    <p class="mb-2">Di chuyển đến vùng Convertible và xóa nội dung của các ô đã chọn</p>
+    <a href="Excel - Project 03.xlsx" download>
+      <button>Bấm vào đây để tải file project 3 để tự thực hành</button>
+    </a>
+  </div>
+</div>
     <div class="solution-item" id="solution-3-1">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 3 - Task 1:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -284,9 +347,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-3-2">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 3 - Task 2</h3>
+    <p class="mb-2">Trên trang tính Suppliers, trong các ô F2:G11, định dạng các ô để số có 2 chữ số thập phân</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-3-2">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 3 - Task 2:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -295,9 +362,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-3-3">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 3 - Task 3</h3>
+    <p class="mb-2">Trên trang tính "Informatics Exam", xóa dòng trong bảng mà chứa dữ liệu IELTS. Không thay đổi bất kỳ nội dung bên ngoài bảng</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-3-3">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 3 - Task 3:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -306,9 +377,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-3-4">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 3 - Task 4</h3>
+    <p class="mb-2">Trên trang tính "Gmextrix Account", trong cột "Monthly Average", sử dụng hàm để tính số lượng trung bình cho mỗi kỳ thi từ tháng 1 đến tháng 4</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-3-4">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 3 - Task 4:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -318,9 +393,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-3-5">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 3 - Task 5</h3>
+    <p class="mb-2">Sửa đổi biểu đồ để hiển thị "Account" như là tiêu đề trục dọc chính (Primary Vertical Axis Title)</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-3-5">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 3 - Task 5:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -332,9 +411,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-3-6">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 3 - Task 6</h3>
+    <p class="mb-2">Trên trang tính "Used Car Sales", căn chỉnh lề trái cho văn bản trong ô A2</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-3-6">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 3 - Task 6:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -343,9 +426,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-3-7">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 3 - Task 7</h3>
+    <p class="mb-2">Sao chép công thức trong ô I6 đến cuối cột trong bảng</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-3-7">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 3 - Task 7:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -354,9 +441,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-3-8">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 3 - Task 8</h3>
+    <p class="mb-2">Trên trang tính Suppliers, trong ô L2 sử dụng hàm để hiển thị con số cao nhất từ cột Stock Value</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-3-8">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 3 - Task 8:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -365,9 +456,16 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-4-1">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 4 - Task 1</h3>
+    <p class="mb-2">Trên trang tính "Demographics", với biểu đồ "Toy Category", hoán đổi dữ liệu giữa các trục</p>
+    <a href="Excel - Project 04.xlsx" download>
+      <button>Bấm vào đây để tải file project 4 để tự thực hành</button>
+    </a>
+  </div>
+</div>
     <div class="solution-item" id="solution-4-1">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 4 - Task 1:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -376,9 +474,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-4-2">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 4 - Task 2</h3>
+    <p class="mb-2">Sao chép định dạng tiêu đề chính và phụ của trang tính Used Car Sales và áp dụng nó vào tiêu đề chính và phụ của trang tính New Car Sales</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-4-2">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 4 - Task 2:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -387,9 +489,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-4-3">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 4 - Task 3</h3>
+    <p class="mb-2">Trên trang tính biểu đồ Informatics Exam, xóa chú thích Legend, và hiển thị dữ liệu (data labels) ở phía trên mỗi cột</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-4-3">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 4 - Task 3:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -399,9 +505,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-4-4">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 4 - Task 4</h3>
+    <p class="mb-2">Trên trang tính New Car Sales, chuyển bảng về thành vùng ô bình thường, không xóa định dạng</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-4-4">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 4 - Task 4:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -411,9 +521,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-4-5">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 4 - Task 5</h3>
+    <p class="mb-2">Trên trang tính Report, tạo biểu đồ Clustered Column để hiển thị Quantity cho tất cả các tháng, với tháng làm nhãn trục ngang, đặt biểu đồ nằm dưới bảng. Kích thước và vị trí chính xác không quan trọng</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-4-5">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 4 - Task 5:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -423,9 +537,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-4-6">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 4 - Task 6</h3>
+    <p class="mb-2">Trên trang tính Demographics, trong cột "TCC", sử dụng hàm để hiển thị 2 ký tự đầu của Category từ cột B</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-4-6">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 4 - Task 6:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -436,9 +554,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-4-7">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 4 - Task 7</h3>
+    <p class="mb-2">Trong ô B10 của trang tính Report, trong cột Customer chèn hàm để nối Lastname với Firstnam, phân cách bởi dấu phẩy và khoảng trắng. Ví dụ: Akkers, Leah</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-4-7">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 4 - Task 7:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -449,9 +571,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-4-8">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 4 - Task 8</h3>
+    <p class="mb-2">Chèn số trang ở giữa của tiêu đề chân trang trên trang tính Demographics, sử dụng định dạng Page 1 of</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-4-8">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 4 - Task 8:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -460,9 +586,16 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-5-1">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 5 - Task 1</h3>
+    <p class="mb-2">Trên trang tính Figure, thêm link: https://itsecondary.vercel.app/ vào hình ảnh mã QR</p>
+    <a href="Excel - Project 05.xlsx" download>
+      <button>Bấm vào đây để tải file project 5 để tự thực hành</button>
+    </a>
+  </div>
+</div>
     <div class="solution-item" id="solution-5-1">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 5 - Task 1:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -472,9 +605,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-5-2">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 5 - Task 2</h3>
+    <p class="mb-2">Trên trang tính Informatics đặt tên bảng là Informatics</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-5-2">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 5 - Task 2:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -484,9 +621,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-5-3">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 5 - Task 3</h3>
+    <p class="mb-2">Trên trang tính Figure, đối với biểu đồ Revenue over the year, hiển thị dữ liệu không có chú giải (data table without legend keys)</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-5-3">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 5 - Task 3</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -496,9 +637,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-5-4">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 5 - Task 4</h3>
+    <p class="mb-2">Trên trang tính Sales by Exam, hãy xóa chức năng bảng. Giữ nguyên font chữ và định dạng ô</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-5-4">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 5 - Task 4:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -507,9 +652,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-5-5">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 5 - Task 5</h3>
+    <p class="mb-2">Trên trang tính Informatics, trong cột Total, hãy nhập công thức cộng giá trị trong cột Quantity với giá trị trong cột Fee. Sử dụng tên vùng trong công thức thay vì tham chiếu ô hoặc giá trị</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-5-5">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 5 - Task 5:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -518,9 +667,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-5-6">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 5 - Task 6</h3>
+    <p class="mb-2">Trên trang tính Informatics, hãy định cấu hình các tùy chọn kiểu bảng để tự động tô bóng cho mỗi hàng khác nhau trong bảng</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-5-6">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 5 - Task 6:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -529,9 +682,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-5-7">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 5 - Task 7</h3>
+    <p class="mb-2">Trên trang tính Figure, gộp theo chiều ngang (merge across) của các ô K3:L3, Thực hiện tương tự cho các cô K11:L11, K19:L19</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-5-7">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 5 - Task 7:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -541,9 +698,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-5-8">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 5 - Task 8</h3>
+    <p class="mb-2">Trên bảng tính Figure, áp dụng heading 4 cho K3, K11, K19 và kiểu style Explanatory Text cho K4:L4, K12:L12, K20:L20</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-5-8">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 5 - Task 8:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -552,9 +713,16 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-6-1">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 6 - Task 1</h3>
+    <p class="mb-2">Trên trang tính Computing Fundamentals, áp dụng màu Colorful Palette 2 cho biểu đồ</p>
+    <a href="Excel - Project 06.xlsx" download>
+      <button>Bấm vào đây để tải file project 6 để tự thực hành</button>
+    </a>
+  </div>
+</div>
     <div class="solution-item" id="solution-6-1">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 6 - Task 1:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -563,9 +731,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-6-2">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 6 - Task 2</h3>
+    <p class="mb-2">Trên trang tính Key Applications, trong ô F32, hãy sử dụng hàm để đếm số sinh viên không có kết quả Powerpoint</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-6-2">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 6 - Task 2:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -574,9 +746,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-6-3">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 6 - Task 3</h3>
+    <p class="mb-2">Sử dụng tính năng Formar Painter để sao chép định dạng từ ô A32 sang các ô A35:A37</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-6-3">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 6 - Task 3:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -585,9 +761,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-6-4">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 6 - Task 4</h3>
+    <p class="mb-2">Thêm từ "Triet-hocmosfree" vào thuộc tính Title của tài liệu</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-6-4">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 6 - Task 4:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -596,9 +776,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-6-5">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 6 - Task 5</h3>
+    <p class="mb-2">Trên trang tính Living Online, định dạng vùng dữ liệu A1:A30 dưới dạng bảng có tiêu đề. Áp dụng Orange, Table Style Medium 7</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-6-5">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 6 - Task 5:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -608,20 +792,27 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-6-6">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 6 - Task 6</h3>
+    <p class="mb-2">Trên trang tính Computing Fundamentals, hãy sửa đổi độ rộng cột của các cột từ B đến J thành 15.22</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-6-6">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 6 - Task 6:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
-                <li>Bước 1: Vào trang tính sau đó chọn vùng B:J</li>
-                <li>Bước 2: Chuột phải chọn Column Width rồi sửa thành 15.22</li>
+                <li>Bước 1: Vào trang tính Computing Fundamentals, hãy sửa đổi độ rộng cột của các cột từ B đến J thành 15.22</li>
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-6-7">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 6 - Task 7</h3>
+    <p class="mb-2">Định dạng ô chứa nội dung Backup and Restore để tự động xuống hàng</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-6-7">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 6 - Task 7:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -630,31 +821,44 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-6-8">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 6 - Task 8</h3>
+    <p class="mb-2">Di chuyển biểu đồ trên trang tính Living Online sang 1 trang tính mới có tên Living Online Chart</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-6-8">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 6 - Task 8:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
-                <li>Bước 1: Đến biểu đồ trên trang tính Living Online, chọn đủ biểu đồ</li>
-                <li>Bước 2: Chuột phải, chọn Move Chart, rồi chọn New Sheet rồi nhập "Living Online Chart" rồi ok</li>
+                <li>Bước 1: Di chuyển biểu đồ trên trang tính Living Online sang 1 trang tính mới có tên Living Online Chart</li>
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-7-1">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 7 - Task 1</h3>
+    <p class="mb-2">Trên trang tính Sales by Excam, hiển thị công thức thay vì giá trị</p>
+    <a href="Excel - Project 07.xlsx" download>
+      <button>Bấm vào đây để tải file project 7 để tự thực hành</button>
+    </a>
+  </div>
+</div>
     <div class="solution-item" id="solution-7-1">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 7 - Task 1:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
-                <li>Bước 1: Vào trang tính Sales by Exam</li>
-                <li>Bước 2: Trên thanh Ribbon, chọn Formulas, trong đó chọn Show Formulas</li>
+                <li>Bước 1: Vào trang tính Sales by Excam, hiển thị công thức thay vì giá trị</li>
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-7-2">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 7 - Task 2</h3>
+    <p class="mb-2">Trên trang tính Invoice, di chuyển các ô E8:F23 để căn chỉnh chính xác bằng các xóa các ô E7:F7</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-7-2">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 7 - Task 2:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -663,9 +867,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-7-3">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 7 - Task 3</h3>
+    <p class="mb-2">Trên trang tính Subscribe Results, áp dụng Style 7 và màu Monchromatic Palette 6 cho biểu đồ</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-7-3">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 7 - Task 3:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -674,9 +882,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-7-4">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 7 - Task 4</h3>
+    <p class="mb-2">Xóa các thuộc tính ẩn và thông tin cá nhân ra khỏi sổ tính. Không xóa bất kỳ nội dung nào khác</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-7-4">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 7 - Task 4:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -687,9 +899,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-7-5">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 7 - Task 5</h3>
+    <p class="mb-2">Trên trang tính Excam History, trong cột Total Notice, sử dụng hàm để hiển thị "Low" nếu Total Levels nhỏ hơn 15%. Ngược lại hãy để trống</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-7-5">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 7 - Task 5:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -699,9 +915,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-7-6">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 7 - Task 6</h3>
+    <p class="mb-2">Trên trang tính Lecturers, áp dụng kiểu màu cho vùng A3:B7 bằng chức năng Format as Table</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-7-6">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 7 - Task 6:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -710,9 +930,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-7-7">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 7 - Task 7</h3>
+    <p class="mb-2">Trong cột Total Notice, sử dụng hàm IF để hiển thị "Low" nếu Total Levels nhỏ hơn 15%, ngược lại để trống. Sao chép công thức xuống các ô còn lại</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-7-7">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 7 - Task 7:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -725,9 +949,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-7-8">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 7 - Task 8</h3>
+    <p class="mb-2">Ở trang tính Subscribe Results, đặt tên cho vùng A3:B7 thành Registration</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-7-8">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 7 - Task 8:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -737,9 +965,16 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-8-1">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 8 - Task 1</h3>
+    <p class="mb-2">Trên bảng tính Forecast, trong cột Quater 2, hãy nhập công thức nhân giá trị trong cột Quater 1 với phạm vi được đặt tên là "Q2_Increase". Sử dụng tên dải ô trong công thức thay vì tham chiếu ô hoặc giá trị</p>
+    <a href="Excel - Project 08.xlsx" download>
+      <button>Bấm vào đây để tải file project 8 để tự thực hành</button>
+    </a>
+  </div>
+</div>
     <div class="solution-item" id="solution-8-1">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 8 - Task 1:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -750,9 +985,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-8-2">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 8 - Task 2</h3>
+    <p class="mb-2">Trên trang tính Suppliers, hãy xóa hàng của bảng chứa dữ liệu Wooden Toys. Không thay đổi bất kì nội dung nào khác</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-8-2">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 8 - Task 2:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -762,9 +1001,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-8-3">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 8 - Task 3</h3>
+    <p class="mb-2">Trên trang tính First half of the year. Hãy thay đổi căn chỉnh theo chiều ngang của các tên Test site thành Left(indent). Đặt thụt lề Indent là 1</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-8-3">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 8 - Task 3:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -774,9 +1017,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-8-4">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 8 - Task 4</h3>
+    <p class="mb-2">Trên trang tính First half of the year, trong các ô J4:J11, hãy chèn các biểu đồ thu nhỏ Win/Loss Sparklines để so sánh các giá trị từ Tháng 1 đến tháng 6</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-8-4">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 8 - Task 4:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -787,9 +1034,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-8-5">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 8 - Task 5</h3>
+    <p class="mb-2">Trên trang tính First half of the year, hãy thêm Total Row vào hàng. Cấu hình Total Row để hiển thị số lượng new policies cho mỗi tháng và đối với tổng 6 tháng</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-8-5">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 8 - Task 5:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -799,9 +1050,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-8-6">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 8 - Task 6</h3>
+    <p class="mb-2">Trong cột Inactive, hãy sử dụng hàm để đếm số tháng không có chính mới theo Test Site</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-8-6">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 8 - Task 6:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -812,9 +1067,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-8-7">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 8 - Task 7</h3>
+    <p class="mb-2">Trên trang tính Top Toys Category, hãy thực hiện sắp xếp dữ liệu theo Toys (A to Z), sau đó Total Sales theo (Lớn nhất đến nhỏ nhất)</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-8-7">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 8 - Task 7:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -825,9 +1084,13 @@
             </ul>
         </div>
     </div>
+    <div class="task-item" id="task-8-8">
+  <div class="bg-white border rounded p-4">
+    <h3 class="font-bold mb-2">Project 8 - Task 8</h3>
+    <p class="mb-2">Trên trang tính Last half of the year, thay đổi các thành phần hiển thị trên biểu đồ bảng bằng cách thay đổi bố cục biểu đồ thành Layout 3</p>
+  </div>
+</div>
     <div class="solution-item" id="solution-8-8">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
-        <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300">
         <div class="bg-yellow-100 text-yellow-900 p-3 rounded border border-yellow-300 text-sm sm:text-base">
             <strong>Hướng dẫn Project 8 - Task 8:</strong>
             <ul class="list-disc ml-5 mt-2 text-sm">
@@ -839,426 +1102,7 @@
     </div>
   </div>
 </div>
-
-      </script>
-    </div>
-<div class="task-item" id="task-1-1">
-  <div class="bg-white border rounded p-4">
-    <h3 class="font-bold mb-2">Project 1 - Task 1</h3>
-    <a href="Excel - Project 01.xlsx" download>
-  <button>Bấm vào đây để tải project 1 để tự thực hành</button>
-    <p class="mb-2">Trên trang tính Exam Bookings, thiết lập cấu hình để chỉ những ô A7:I146 là vùng in.</p>
-  </div>
-</div>
-
-  
-<div class="task-item" id="task-1-2">
-  <div class="bg-white border rounded p-4">
-    <h3 class="font-bold mb-2">Project 1 - Task 2</h3>
-    <p class="mb-2">Trên Trang tính Weekly Summary, lọc bảng dữ liệu để chỉ hiển thị những kì thi (exams) với Certiport ID là 9003992</p>
-  </div>
-
-</div>
-<div class="task-item" id="task-1-3">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 1 - Task 3</h3>
-        <p class="mb-2">Trên trang tính Suppliers, trong cột Discount, sử dụng hàm để hiển thị Yes nếu Quantity in Stock lớn hơn 6000. Ngược lại để No</p>
-    </div>
-</div>
-<div class="task-item" id="task-1-4">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 1 - Task 4</h3>
-        <p class="mb-2">Trên trang tính Suppliers, sắp xếp bảng theo Toy Category từ A đến Z, sau đó Suppiler Name từ A đến Z</p>
-    </div>
-</div>
-<div class="task-item" id="task-1-5">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 1 - Task 5</h3>
-        <p class="mb-2">Trên trang tính Customers, trong cột Email Address, sử dụng hàm để tạo địa chỉ mail cho mỗi người ở cột Fist Name và "@itsecondary.com"</p>
-    </div>
-</div>
-<div class="task-item" id="task-1-6">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 1 - Task 6</h3>
-        <p class="mb-2">Trên trang tính Exam Bookings, cấu hình tùy chọn kiểu báng dảng để tự động tô bóng cho mỗi dòng khác nhau của bảng</p>
-    </div>
-</div>
-<div class="task-item" id="task-1-7">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 1 - Task 7</h3>
-        <p class="mb-2">Trên trang tính Exam Bookings, di chuyển biểu đồ thành 1 trang tính biểu độ với tên là "Fee Chart"</p>
-    </div>
-</div>
-<div class="task-item" id="task-1-8">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 1 - Task 8</h3>
-        <p class="mb-2">Xóa tất cả định dạng có điều kiện trên trang Suppliers</p>
-    </div>
-</div>
-<div class="task-item" id="task-2-1">
-  <div class="bg-white border rounded p-4">
-    <h3 class="font-bold mb-2">Project 2 - Task 1</h3>
-    <p class="mb-2">Trên trang tính Instructors, ở ô A1, nhập dữ liệu từ tập tin văn bản Instructor.csv trong thư mục Dowload. Sử dụng dòng đầu tiên làm tiêu đề</p>
-    <a href="Excel - Project 02.xlsx" download>
-  <button>Bấm vào đây để tải file project 2 để tự thực hành</button>
-  <br>
-  <h2> </h2>
-    <a href="Instructor.csv" download>
-  <button>Bấm vào đây để tải Instructors.csv tại đây</button>
-</a>
-  </div>
-</div>
-<div class="task-item" id="task-2-2">
-  <div class="bg-white border rounded p-4">
-    <h3 class="font-bold mb-2">Project 2 - Task 2</h3>
-    <p class="mb-2">Trên trang tính Bank Deposits, điều chỉnh độ rộng của các cột B:G là 12</p>
-  </div>
-</div>
-<div class="task-item" id="task-2-3">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 2 - Task 3</h3>
-        <p class="mb-2">Trên trang tính Enrollment, trong vùng ô E3:E6, chèn Column Sparklines để so sánh giá trị của học kỳ cũ, hiện tại và tiếp theo cho mỗi địa điểm kiểm tra</p>
-    </div>
-</div>
-<div class="task-item" id="task-2-4">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 2 - Task 4</h3>
-        <p class="mb-2">Trên trang tính Enrollment, cố định dòng 1 và 2 để tiêu đề và cột bên trái được hiển thị khi cuộn</p>
-    </div>
-</div>
-<div class="task-item" id="task-2-5">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 2 - Task 5</h3>
-        <p class="mb-2">Trên trang tính Figure, trong ô L10, nhập 1 công thức để tính tổng các giá trị các vùng Total1, Total2, Total3. Sử dụng tên vùng thay vì tham chiếu ô hoặc giá trị</p>
-    </div>
-</div>
-<div class="task-item" id="task-2-6">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 2 - Task 6</h3>
-        <p class="mb-2">Trên trang tính Figure, thêm văn bản thay thế Alt text có nội dung "Yearly Revenue" vào biểu đồ</p>
-    </div>
-</div>
-<div class="task-item" id="task-2-7">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 2 - Task 7</h3>
-        <p class="mb-2">Trên trang tính Car Inventory, trong cột Price, sử dụng định dạng có điều kiện để áp dụng định dạng 3 Traffic Lights (Unrimmed) vào các giá trị</p>
-    </div>
-</div>
-<div class="task-item" id="task-2-8">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 2 - Task 8</h3>
-        <p class="mb-2">Trên trang tính Enrollment, áp dụng kiểu dáng White, Table Styles Medium 1 vào bảng</p>
-    </div>
-</div>
-<div class="task-item" id="task-3-1">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 3 - Task 1</h3>
-        <a href="Excel - Project 03.xlsx" download>
-  <button>Bấm vào đây để tải file project 3 để tự thực hành</button>
-        <p class="mb-2">Di chuyển đến vùng Convertible và xóa nội dung của các ô đã chọn</p>
-    </div>
-</div>
-<div class="task-item" id="task-3-2">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 3 - Task 2</h3>
-        <p class="mb-2">Trên trang tính Suppliers, trong các ô F2:G11, định dạng các ô để số có 2 chữ số thập phân</p>
-    </div>
-</div>
-<div class="task-item" id="task-3-3">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 3 - Task 3</h3>
-        <p class="mb-2">Trên trang tính "Informatics Exam", xóa dòng trong bảng mà chứa dữ liệu IELTS. Không thay đổi bất kỳ nội dung bên ngoài bảng</p>
-    </div>
-</div>
-<div class="task-item" id="task-3-4">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 3 - Task 4</h3>
-        <p class="mb-2">Trên trang tính "Gmextrix Account", trong cột "Monthly Average", sử dụng hàm để tính số lượng trung bình cho mỗi kỳ thi từ tháng 1 đến tháng 4</p>
-    </div>
-</div>
-<div class="task-item" id="task-3-5">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 3 - Task 5</h3>
-        <p class="mb-2">Sửa đổi biểu đồ để hiển thị "Account" như là tiêu đề trục dọc chính (Primary Vertical Axis Title)</p>
-    </div>
-</div>
-<div class="task-item" id="task-3-6">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 3 - Task 6</h3>
-        <p class="mb-2">Trên trang tính "Used Car Sales", căn chỉnh lề trái cho văn bản trong ô A2</p>
-    </div>
-</div>
-<div class="task-item" id="task-3-7">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 3 - Task 7</h3>
-        <p class="mb-2">Sao chép công thức trong ô I6 đến cuối cột trong bảng</p>
-    </div>
-</div>
-<div class="task-item" id="task-3-8">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 3 - Task 8</h3>
-        <p class="mb-2">Trên trang tính Suppliers, trong ô L2 sử dụng hàm để hiển thị con số cao nhất từ cột Stock Value</p>
-    </div>
-</div>
-<div class="task-item" id="task-4-1">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 4 - Task 1</h3>
-        <a href="Excel - Project 04.xlsx" download>
-  <button>Bấm vào đây để tải file project 4 để tự thực hành</button>
-        <p class="mb-2">Trên trang tính "Demographics", với biểu đồ "Toy Category", hoán đổi dữ liệu giữa các trục</p>
-    </div>
-</div>
-<div class="task-item" id="task-4-2">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 4 - Task 2</h3>
-        <p class="mb-2">Sao chép định dạng tiêu đề chính và phụ của trang tính Used Car Sales và áp dụng nó vào tiêu đề chính và phụ của trang tính New Car Sales</p>
-    </div>
-</div>
-<div class="task-item" id="task-4-3">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 4 - Task 3</h3>
-        <p class="mb-2">Trên trang tính biểu đồ Informatics Exam, xóa chú thích Legend, và hiển thị dữ liệu (data labels) ở phía trên mỗi cột</p>
-    </div>
-</div>
-<div class="task-item" id="task-4-4">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 4 - Task 4</h3>
-        <p class="mb-2">Trên trang tính New Car Sales, chuyển bảng về thành vùng ô bình thường, không xóa định dạng</p>
-    </div>
-</div>
-<div class="task-item" id="task-4-5">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 4 - Task 5</h3>
-        <p class="mb-2">Trên trang tính Report, tạo biểu đồ Clustered Column để hiển thị Quantity cho tất cả các tháng, với tháng làm nhãn trục ngang, đặt biểu đồ nằm dưới bảng. Kích thước và vị trí chính xác không quan trọng</p>
-    </div>
-</div>
-<div class="task-item" id="task-4-6">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 4 - Task 6</h3>
-        <p class="mb-2">Trên trang tính Demographics, trong cột "TCC", sử dụng hàm để hiển thị 2 ký tự đầu của Category từ cột B</p>
-    </div>
-
-</div>
-<div class="task-item" id="task-4-7">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 4 - Task 7</h3>
-        <p class="mb-2">Trong ô B10 của trang tính Report, trong cột Customer chèn hàm để nối Lastname với Firstnam, phân cách bởi dấu phẩy và khoảng trắng. Ví dụ: Akkers, Leah</p>
-    </div>
-</div>
-<div class="task-item" id="task-4-8">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 4 - Task 8</h3>
-        <p class="mb-2">Chèn số trang ở giữa của tiêu đề chân trang trên trang tính Demographics, sử dụng định dạng Page 1 of</p>
-    </div>
-</div>
-<div class="task-item" id="task-5-1">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 5 - Task 1</h3>
-        <a href="Excel - Project 05.xlsx" download>
-  <button>Bấm vào đây để tải file project 5 để tự thực hành</button>
-        <p class="mb-2">Trên trang tính Figure, thêm link: https://itsecondary.vercel.app/ vào hình ảnh mã QR</p>
-    </div>
-</div>
-
-<div class="task-item" id="task-5-2">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 5 - Task 2</h3>
-        <p class="mb-2">Trên trang tính Informatics đặt tên bảng là Informatics</p>
-    </div>
-</div>
-<div class="task-item" id="task-5-3">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 5 - Task 3</h3>
-        <p class="mb-2">Trên trang tính Figure, đối với biểu đồ Revenue over the year, hiển thị dữ liệu không có chú giải (data table without legend keys)</p>
-    </div>
-</div>
-<div class="task-item" id="task-5-4">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 5 - Task 4</h3>
-        <p class="mb-2">Trên trang tính Sales by Exam, hãy xóa chức năng bảng. Giữ nguyên font chữ và định dạng ô</p>
-    </div>
-</div>
-<div class="task-item" id="task-5-5">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 5 - Task 5</h3>
-        <p class="mb-2">Trên trang tính Informatics, trong cột Total, hãy nhập công thức cộng giá trị trong cột Quantity với giá trị trong cột Fee. Sử dụng tên vùng trong công thức thay vì tham chiếu ô hoặc giá trị</p>
-    </div>
-
-</div>
-<div class="task-item" id="task-5-6">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 5 - Task 6</h3>
-        <p class="mb-2">Trên trang tính Informatics, hãy định cấu hình các tùy chọn kiểu bảng để tự động tô bóng cho mỗi hàng khác nhau trong bảng</p>
-    </div>
-</div>
-<div class="task-item" id="task-5-7">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 5 - Task 7</h3>
-        <p class="mb-2">Trên trang tính Figure, gộp theo chiều ngang (merge across) của các ô K3:L3, Thực hiện tương tự cho các cô K11:L11, K19:L19</p>
-    </div>
-</div>
-<div class="task-item" id="task-5-8">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 5 - Task 8</h3>
-        <p class="mb-2">Trên bảng tính Figure, áp dụng heading 4 cho K3, K11, K19 và kiểu style Explanatory Text cho K4:L4, K12:L12, K20:L20</p>
-    </div>
-</div>
-<div class="task-item" id="task-6-1">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 6 - Task 1</h3>
-        <a href="Excel - Project 06.xlsx" download>
-  <button>Bấm vào đây để tải file project 6 để tự thực hành</button>
-        <p class="mb-2">Trên trang tính Computing Fundamentals, áp dụng màu Colorful Palette 2 cho biểu đồ</p>
-    </div>
-</div>
-<div class="task-item" id="task-6-2">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 6 - Task 2</h3>
-        <p class="mb-2">Trên trang tính Key Applications, trong ô F32, hãy sử dụng hàm để đếm số sinh viên không có kết quả Powerpoint</p>
-    </div>
-</div>
-<div class="task-item" id="task-6-3">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 6 - Task 3</h3>
-        <p class="mb-2">Sử dụng tính năng Formar Painter để sao chép định dạng từ ô A32 sang các ô A35:A37</p>
-    </div>
-</div>
-<div class="task-item" id="task-6-4">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 6 - Task 4</h3>
-        <p class="mb-2">Thêm từ "Triet-hocmosfree" vào thuộc tính Title của tài liệu</p>
-    </div>
-</div>
-<div class="task-item" id="task-6-5">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 6 - Task 5</h3>
-        <p class="mb-2">Trên trang tính Living Online, định dạng vùng dữ liệu A1:A30 dưới dạng bảng có tiêu đề. Áp dụng Orange, Table Style Medium 7</p>
-    </div>
-</div>
-<div class="task-item" id="task-6-6">
-
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 6 - Task 6</h3>
-        <p class="mb-2">Trên trang tính Computing Fundamentals, hãy sửa đổi độ rộng cột của các cột từ B đến J thành 15.22</p>
-    </div>
-</div>
-<div class="task-item" id="task-6-7">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 6 - Task 7</h3>
-        <p class="mb-2">Định dạng ô chứa nội dung Backup and Restore để tự động xuống hàng</p>
-    </div>
-</div>
-<div class="task-item" id="task-6-8">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 6 - Task 8</h3>
-        <p class="mb-2">Di chuyển biểu đồ trên trang tính Living Online sang 1 trang tính mới có tên Living Online Chart</p>
-    </div>
-</div>
-<div class="task-item" id="task-7-1">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 7 - Task 1</h3>
-        <a href="Excel - Project 07.xlsx" download>
-  <button>Bấm vào đây để tải file project 7 để tự thực hành</button>
-        <p class="mb-2">Trên trang tính Sales by Excam, hiển thị công thức thay vì giá trị</p>
-    </div>
-</div>
-<div class="task-item" id="task-7-2">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 7 - Task 2</h3>
-        <p class="mb-2">Trên trang tính Invoice, di chuyển các ô E8:F23 để căn chỉnh chính xác bằng các xóa các ô E7:F7</p>
-    </div>
-</div>
-<div class="task-item" id="task-7-3">
-
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 7 - Task 3</h3>
-        <p class="mb-2">Trên trang tính Subscribe Results, áp dụng Style 7 và màu Monchromatic Palette 6 cho biểu đồ</p>
-    </div>
-</div>
-<div class="task-item" id="task-7-4">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 7 - Task 4</h3>
-        <p class="mb-2">Xóa các thuộc tính ẩn và thông tin cá nhân ra khỏi sổ tính. Không xóa bất kỳ nội dung nào khác</p>
-    </div>
-</div>
-<div class="task-item" id="task-7-5">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 7 - Task 5</h3>
-        <p class="mb-2">Trên trang tính Next Period tạo biểu đồ Clustered Column để hiển thị tên các "Course" và dữ liệu "Average cost per student". Đặt biểu đồ nằm bên phải bảng. Kích thước vị trí chính xác không quan trọng</p>
-    </div>
-</div>
-<div class="task-item" id="task-7-6">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 7 - Task 6</h3>
-        <p class="mb-2">Trên trang tính Lecturers, chuyển vùng tính thành bảng có tiêu đề. Áp dụng kiểu Green, Table Style Light 14</p>
-    </div>
-</div>
-<div class="task-item" id="task-7-7">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 7 - Task 7</h3>
-        <p class="mb-2">Trên trang tính Excam History, trong cột Total Notice, sử dụng hàm để hiển thị "Low" nếu Total Levels nhỏ hơn 15%. Ngược lại hãy để trống</p>
-    </div>
-</div>
-<div class="task-item" id="task-7-8">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 7 - Task 8</h3>
-        <p class="mb-2">Ở trang tính Subscribe Results, đặt tên cho vùng A3:B7 thành Registration</p>
-    </div>
-</div>
-<div class="task-item" id="task-8-1">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 8 - Task 1</h3>
-        <a href="Excel - Project 08.xlsx" download>
-  <button>Bấm vào đây để tải file project 8 để tự thực hành</button>
-        <p class="mb-2">Trên bảng tính Forecast, trong cột Quater 2, hãy nhập công thức nhân giá trị trong cột Quater 1 với phạm vi được đặt tên là "Q2_Increase". Sử dụng tên dải ô trong công thức thay vì tham chiếu ô hoặc giá trị</p>
-    </div>
-</div>
-<div class="task-item" id="task-8-2">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 8 - Task 2</h3>
-        <p class="mb-2">Trên trang tính Suppliers, hãy xóa hàng của bảng chứa dữ liệu Wooden Toys. Không thay đổi bất kì nội dung nào khác</p>
-    </div>
-</div>
-<div class="task-item" id="task-8-3">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 8 - Task 3</h3>
-        <p class="mb-2">Trên trang tính First half of the year. Hãy thay đổi căn chỉnh theo chiều ngang của các tên Test site thành Left(indent). Đặt thụt lề Indent là 1</p>
-    </div>
-</div>
-<div class="task-item" id="task-8-4">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 8 - Task 4</h3>
-        <p class="mb-2">Trên trang tính First half of the year, trong các ô J4:J11, hãy chèn các biểu đồ thu nhỏ Win/Loss Sparklines để so sánh các giá trị từ Tháng 1 đến tháng 6</p>
-    </div>
-</div>
-<div class="task-item" id="task-8-5">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 8 - Task 5</h3>
-        <p class="mb-2">Trên trang tính First half of the year, hãy thêm Total Row vào hàng. Cấu hình Total Row để hiển thị số lượng new policies cho mỗi tháng và đối với tổng 6 tháng</p>
-    </div>
-</div>
-<div class="task-item" id="task-8-6">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 8 - Task 6</h3>
-        <p class="mb-2">Trong cột Inactive, hãy sử dụng hàm để đếm số tháng không có chính mới theo Test Site</p>
-    </div>
-</div>
-<div class="task-item" id="task-8-7">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 8 - Task 7</h3>
-        <p class="mb-2">Trên trang tính Top Toys Category, hãy thực hiện sắp xếp dữ liệu theo Toys (A to Z), sau đó Total Sales theo (Lớn nhất đến nhỏ nhất)</p>
-    </div>
-</div>
-<div class="task-item" id="task-8-8">
-    <div class="bg-white border rounded p-4">
-        <h3 class="font-bold mb-2">Project 8 - Task 8</h3>
-        <p class="mb-2">Trên trang tính Last half of the year, thay đổi các thành phần hiển thị trên biểu đồ bảng bằng cách thay đổi bố cục biểu đồ thành Layout 3</p>
-    </div>
-</div>
-
-
   <script>
-
     let currentProject = 1;
     let currentTask = 1;
 function prevProject() {
