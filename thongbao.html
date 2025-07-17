@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Thông báo | IT-Secondary</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+</head>
+<body class="bg-gray-100">
+
+  <!-- Header -->
+  <header class="bg-blue-700 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="ITS.png" alt="Logo" class="h-10 w-10 object-contain rounded" />
+        <span class="text-xl font-bold">IT - Secondary</span>
+      </div>
+      <button id="menuBtn" class="md:hidden text-white text-2xl focus:outline-none">☰</button>
+      <nav id="navMenu" class="hidden md:flex space-x-6 text-sm font-medium">
+        <a href="home.html" class="hover:underline">Trang chủ</a>
+        <a href="khoahoc.html" class="hover:underline">Khóa học</a>
+        <a href="AI.html" class="hover:underline">AI</a>
+        <a href="diendan.html" class="hover:underline">Diễn đàn</a>
+        <a href="phanhoi.html" class="hover:underline">Phản hồi</a>
+        <a href="lienhe.html" class="hover:underline">Liên hệ</a>
+      </nav>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden px-4 pb-3 space-y-2 bg-blue-700 text-white text-sm font-medium">
+      <a href="home.html" class="block hover:underline">Trang chủ</a>
+      <a href="khoahoc.html" class="block hover:underline">Khóa học</a>
+      <a href="AI.html" class="block hover:underline">AI</a>
+      <a href="diendan.html" class="block hover:underline">Diễn đàn</a>
+      <a href="phanhoi.html" class="block hover:underline">Phản hồi</a>
+      <a href="lienhe.html" class="block hover:underline">Liên hệ</a>
+    </div>
+  </header>
+
+  <script>
+    document.getElementById("menuBtn").addEventListener("click", () => {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    });
+  </script>
+
+  <!-- Main content -->
+  <main class="max-w-4xl mx-auto py-10 px-4">
+    <h1 class="text-3xl font-bold text-blue-700 mb-6">📢 Thông báo</h1>
+    <div id="notificationList" class="space-y-6"></div>
+  </main>
+
+  <!-- Firebase Script -->
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
+      authDomain: "it2nd-17d4b.firebaseapp.com",
+      databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com",
+      projectId: "it2nd-17d4b"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    function formatTime(ts) {
+      const d = new Date(ts);
+      return d.toLocaleString("vi-VN");
+    }
+
+    const list = document.getElementById("notificationList");
+    db.ref("notifications").once("value").then(snapshot => {
+      const data = snapshot.val();
+      if (!data) {
+        list.innerHTML = "<p class='text-gray-600'>Chưa có thông báo nào.</p>";
+        return;
+      }
+
+      const notiArray = Object.values(data).sort((a, b) => b.timestamp - a.timestamp);
+      notiArray.forEach(noti => {
+        const card = document.createElement("div");
+        card.className = "bg-white shadow rounded p-5 border-l-4 border-blue-500";
+
+        card.innerHTML = `
+          <h2 class="text-xl font-semibold text-blue-800">${noti.title || "Thông báo"}</h2>
+          <p class="text-gray-700 mt-2 whitespace-pre-line">${noti.content || ""}</p>
+          <p class="text-sm text-gray-500 mt-2">🕒 ${formatTime(noti.timestamp)}</p>
+          ${noti.fileURL ? `<a href="${noti.fileURL}" target="_blank" class="inline-block mt-3 text-blue-600 underline">📎 Tải tệp đính kèm</a>` : ""}
+        `;
+
+        list.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>

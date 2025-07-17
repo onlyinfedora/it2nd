@@ -10,8 +10,33 @@
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <link rel="icon" type="image/png" href="ITS.png"/>
-  <style> 
+  <style>
+  /* Cho biểu tượng chuông xoay */
+  .animate-spin-slow {
+    animation: spin 2s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Chấm đỏ khi có thông báo mới */
+  #notifyIcon.notify-new::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 10px;
+    height: 10px;
+    background: red;
+    border-radius: 50%;
+    border: 2px solid white;
+  }
+</style>
+ <style> 
     body { 
       background: linear-gradient(-45deg, #74ebd5, #42a5f5, #87CEFA, #1e88e5);
       background-size: 400% 400%;
@@ -159,11 +184,27 @@
     <a href="lienhe.html" class="nav-link">Liên hệ</a>
   </nav>
 </header>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        animation: {
+          'spin-slow': 'spin 4s linear infinite',
+        }
+      }
+    }
+  }
+</script>
 
 <div class="flex flex-col md:flex-row p-4">
   <aside class="w-full md:w-1/4 bg-white/90 p-4 rounded-xl shadow-lg glass">
     <ul class="space-y-4 text-gray-900 font-semibold">
       <li><a href="dashboard.html" class="flex items-center gap-2 hover:text-blue-500"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li>
+  <a href="thongbao.html" id="notifyLink" class="relative text-red-600">
+    <i id="notifyIcon" class="fas fa-bell text-xl relative text-red-600"> Thông báo</i>
+  </a>
+</li>
       <li><a href="khoahoc.html" class="flex items-center gap-2 hover:text-blue-500"><i class="fas fa-book"></i> Khóa học</a></li>
       <li><a href="diendan.html" class="flex items-center gap-2 hover:text-blue-500"><i class="fas fa-calendar-alt"></i> Diễn đàn</a></li>
       <li><a href="bt.html" class="flex items-center gap-2 hover:text-blue-500"><i class="fas fa-flask"></i> Bài tập bổ trợ</a></li>
@@ -602,7 +643,34 @@
     });
   }
 </script>
+<script>
+  const db = firebase.database();
+  const notifyIcon = document.getElementById("notifyIcon");
+  const notifyLink = document.getElementById("notifyLink");
 
+  let lastSeen = localStorage.getItem("lastSeenNotification") || 0;
+
+  db.ref("notifications").orderByChild("timestamp").limitToLast(1).on("value", (snapshot) => {
+    const data = snapshot.val();
+    if (!data) return;
+    const lastNotif = Object.values(data)[0];
+
+    if (lastNotif.timestamp > Number(lastSeen)) {
+      notifyIcon.classList.add("animate-spin-slow", "text-red-500", "notify-new");
+    }
+  });
+
+  notifyLink.addEventListener("click", () => {
+    db.ref("notifications").orderByChild("timestamp").limitToLast(1).once("value").then((snapshot) => {
+      const data = snapshot.val();
+      if (!data) return;
+      const lastNotif = Object.values(data)[0];
+
+      localStorage.setItem("lastSeenNotification", lastNotif.timestamp);
+      notifyIcon.classList.remove("animate-spin-slow", "text-red-500", "notify-new");
+    });
+  });
+</script>
 </body>
 </html>
 </body>
