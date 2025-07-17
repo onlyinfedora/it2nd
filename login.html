@@ -1,4 +1,3 @@
-<!-- ✅ ĐÃ SỬA login.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,17 +6,20 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
   <title>Sign In | ITS</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;700;900&display=swap');
+    /* Added Orbitron for a more techy/hầm hố feel */
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
     body {
-      background: linear-gradient(-45deg, #74ebd5, #42a5f5, #87CEFA, #1e88e5);
+      background: linear-gradient(135deg, #0a0a0a, #1a1a1a, #0a0a0a); /* Darker, more intense gradient */
       background-size: 400% 400%;
-      animation: gradientShift 5s ease infinite;
+      animation: gradientShift 15s ease infinite; /* Slower animation for a smoother feel */
       display: flex;
       align-items: center;
       justify-content: center;
       flex-direction: column;
       height: 100vh;
+      overflow: hidden; /* Prevent scrollbar due to animation */
+      color: #e0e0e0; /* Light text for dark background */
     }
     @keyframes gradientShift {
       0% { background-position: 0% 50%; }
@@ -25,52 +27,114 @@
       100% { background-position: 0% 50%; }
     }
     .container {
-      background-color: #fff;
-      border-radius: 30px;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
+      background-color: #2a2a2a; /* Darker base */
+      border-radius: 5px; /* Sharper corners */
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.7), /* Cyan glow */
+                  0 0 30px rgba(0, 255, 255, 0.5),
+                  0 0 45px rgba(0, 255, 255, 0.3),
+                  inset 0 0 10px rgba(0, 255, 255, 0.1); /* Inner glow for depth */
       position: relative;
       overflow: hidden;
-      width: 768px;
-      max-width: 100%;
-      min-height: 480px;
+      width: 800px; /* Slightly wider */
+      max-width: 95%; /* Adjusted for mobile responsiveness */
+      min-height: 520px; /* Slightly taller */
+      transition: all 0.7s ease-in-out; /* Slower transition */
+      border: 1px solid rgba(0, 255, 255, 0.2); /* Subtle border matching glow */
     }
+    /* New: Shift container up when keyboard is active */
+    .container.keyboard-active {
+        transform: translateY(-10%); /* Adjust this value as needed */
+    }
+
     .container form {
-      background-color: #fff;
+      background-color: #2a2a2a;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-direction: column;
-      padding: 0 40px;
+      padding: 0 50px; /* More padding */
       height: 100%;
     }
+    .container h1 {
+      color: #00FFFF; /* Electric cyan */
+      margin-bottom: 25px; /* More space */
+      text-shadow: 0 0 8px #00FFFF, 0 0 16px #00FFFF, 0 0 24px #00FFFF; /* More intense neon text glow */
+      font-family: 'Orbitron', sans-serif; /* Techy font for headings */
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
     .container input {
-      background-color: #eee;
-      border: none;
-      margin: 8px 0;
-      padding: 10px 15px;
-      font-size: 13px;
-      border-radius: 8px;
+      background-color: #1a1a1a; /* Even darker input background */
+      border: 1px solid #00FFFF; /* Cyan border */
+      margin: 10px 0; /* More margin */
+      padding: 12px 18px; /* Larger padding */
+      font-size: 14px;
+      border-radius: 3px; /* Sharper input corners */
       width: 100%;
       outline: none;
+      color: #e0e0e0;
+      box-shadow: inset 0 0 8px rgba(0, 255, 255, 0.2); /* Subtle inner shadow */
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .container input:focus {
+      border-color: #FF00FF; /* Magenta on focus */
+      box-shadow: inset 0 0 12px rgba(255, 0, 255, 0.3), 0 0 10px rgba(255, 0, 255, 0.5); /* More prominent glow on focus */
     }
     .container button {
-      background-color: #c439c4;
+      background: linear-gradient(45deg, #FF00FF, #00FFFF); /* Magenta to Cyan gradient */
       color: #fff;
-      font-size: 12px;
-      padding: 10px 45px;
-      border: 1px solid transparent;
-      border-radius: 8px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
+      font-size: 14px;
+      padding: 12px 50px;
+      border: none; /* Remove border */
+      border-radius: 5px; /* Sharper button corners */
+      font-weight: 700;
+      letter-spacing: 1px;
       text-transform: uppercase;
-      margin-top: 10px;
+      margin-top: 15px; /* More margin */
       cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 0, 255, 0.7), 0 0 30px rgba(0, 255, 255, 0.5); /* Combined neon button glow */
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden; /* For pseudo-element effects */
     }
+    .container button:hover {
+      transform: translateY(-2px); /* Slight lift */
+      box-shadow: 0 0 20px rgba(255, 0, 255, 0.9), 0 0 40px rgba(0, 255, 255, 0.7); /* Enhanced glow on hover */
+      background: linear-gradient(45deg, #e000e0, #00e0e0); /* Slightly brighter gradient on hover */
+    }
+    .container button:active {
+      transform: translateY(0); /* Press effect */
+      box-shadow: 0 0 10px rgba(255, 0, 255, 0.5), 0 0 20px rgba(0, 255, 255, 0.3);
+    }
+
+    /* Pseudo-element for button detail */
+    .container button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 300%;
+      height: 300%;
+      background: rgba(255,255,255,0.1);
+      transition: all 0.7s ease-in-out;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      z-index: 0;
+    }
+    .container button:hover::before {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0;
+    }
+    .container button span {
+      position: relative; /* Ensure text is above pseudo-element */
+      z-index: 1;
+    }
+
     .form-container {
       position: absolute;
       top: 0;
       height: 100%;
-      transition: all 0.6s ease-in-out;
+      transition: all 0.7s ease-in-out;
     }
     .sign-in { left: 0; width: 50%; z-index: 2; }
     .container.active .sign-in { transform: translateX(100%); }
@@ -84,7 +148,7 @@
       transform: translateX(100%);
       opacity: 1;
       z-index: 5;
-      animation: move 0.6s;
+      animation: move 0.7s;
     }
     @keyframes move {
       0%, 49.99% { opacity: 0; z-index: 1; }
@@ -97,23 +161,26 @@
       width: 50%;
       height: 100%;
       overflow: hidden;
-      transition: all 0.6s ease-in-out;
-      border-radius: 150px 0 0 100px;
+      transition: all 0.7s ease-in-out;
+      border-radius: 5px; /* Sharper corners */
       z-index: 1000;
+      box-shadow: 0 0 15px rgba(255, 0, 255, 0.7); /* Magenta glow */
     }
     .container.active .toggle-container {
       transform: translateX(-100%);
-      border-radius: 0 150px 100px 0;
+      border-radius: 5px; /* Sharper corners */
     }
     .toggle {
-      background: linear-gradient(to right,#FF00FF, #364cc5);
+      background: linear-gradient(to right, #000000, #2A0A5E); /* Deep purple gradient */
       color: #fff;
       position: relative;
       left: -100%;
       height: 100%;
       width: 200%;
       transform: translateX(0);
-      transition: all 0.6s ease-in-out;
+      transition: all 0.7s ease-in-out;
+      box-shadow: 0 0 20px rgba(106, 13, 173, 0.7), 0 0 40px rgba(42, 10, 94, 0.5); /* Intense purple glow */
+      border: 1px solid rgba(255, 0, 255, 0.2); /* Subtle border */
     }
     .container.active .toggle {
       transform: translateX(50%);
@@ -126,20 +193,222 @@
       align-items: center;
       justify-content: center;
       flex-direction: column;
-      padding: 0 30px;
+      padding: 0 40px; /* More padding */
       text-align: center;
       top: 0;
-      transition: all 0.6s ease-in-out;
+      transition: all 0.7s ease-in-out;
+    }
+    .toggle-panel h1 {
+        color: #00FFFF; /* Cyan glow */
+        text-shadow: 0 0 8px #00FFFF, 0 0 16px #00FFFF; /* Intense white/cyan neon glow for text */
+        font-family: 'Orbitron', sans-serif;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+    .toggle-panel p {
+        color: #b0b0b0; /* Lighter gray for readability */
+        text-shadow: 0 0 3px #00FFFF; /* Subtle cyan text shadow */
+        margin: 15px 0 25px; /* Adjusted margins */
+        font-size: 15px;
+        line-height: 1.5;
+    }
+    .toggle-panel button.hidden {
+      background-color: transparent;
+      border: 2px solid #00FFFF; /* Cyan border */
+      color: #00FFFF;
+      box-shadow: 0 0 12px rgba(0, 255, 255, 0.7), 0 0 24px rgba(0, 255, 255, 0.5); /* White/Cyan neon glow for buttons */
+      padding: 10px 40px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      border-radius: 5px; /* Sharper corners */
+    }
+    .toggle-panel button.hidden:hover {
+      background-color: rgba(0, 255, 255, 0.1); /* Subtle background on hover */
+      box-shadow: 0 0 18px rgba(0, 255, 255, 0.9), 0 0 36px rgba(0, 255, 255, 0.7); /* Enhanced glow on hover */
+      transform: scale(1.02); /* Slight scale up */
     }
     .toggle-left { transform: translateX(-200%); }
     .container.active .toggle-left { transform: translateX(0); }
     .toggle-right { right: 0; transform: translateX(0); }
     .container.active .toggle-right { transform: translateX(200%); }
     .error-message {
-      color: red;
-      font-size: 12px;
-      margin-top: 5px;
+      color: #FF6347; /* Tomato red for errors */
+      font-size: 13px;
+      margin-top: 8px;
+      text-shadow: 0 0 3px #FF6347; /* Enhanced glow for error message */
+      font-weight: 600;
     }
+    .guest-access-button {
+      display: inline-block;
+      background: linear-gradient(45deg, #00FF7F, #00BFFF); /* Green-blue gradient for guest access */
+      color: black; /* Black text for contrast */
+      padding: 14px 28px; /* Larger padding */
+      font-size: 16px;
+      border-radius: 5px; /* Sharper corners */
+      text-decoration: none;
+      transition: all 0.3s ease;
+      margin-top: 25px; /* More margin */
+      box-shadow: 0 0 12px rgba(0, 255, 127, 0.7), 0 0 24px rgba(0, 191, 255, 0.5); /* Dual color neon glow */
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .guest-access-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(0, 255, 127, 0.9), 0 0 36px rgba(0, 191, 255, 0.7); /* Enhanced glow on hover */
+      background: linear-gradient(45deg, #00e070, #00a0e0); /* Slightly brighter */
+    }
+    .disabled-feature-button {
+      background: linear-gradient(45deg, #FFD700, #FFA500); /* Gold to Orange gradient for disabled */
+      color: #333; /* Dark text for contrast */
+      border: none;
+      padding: 12px 26px; /* Adjusted padding */
+      font-size: 15px;
+      border-radius: 5px; /* Sharper corners */
+      margin-top: 15px;
+      cursor: default;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.7), 0 0 20px rgba(255, 165, 0, 0.5); /* Gold/Orange glow */
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .disabled-feature-button:hover {
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.9), 0 0 30px rgba(255, 165, 0, 0.7); /* Enhance glow on hover */
+    }
+
+    /* New styles for mobile-only toggle buttons */
+    .mobile-toggle-button {
+      display: none; /* Hidden by default, shown only on mobile */
+      background: linear-gradient(45deg, #4CAF50, #8BC34A); /* Green gradient */
+      color: #fff;
+      font-size: 14px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 20px;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(76, 175, 80, 0.7);
+      transition: all 0.3s ease;
+    }
+    .mobile-toggle-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 15px rgba(76, 175, 80, 0.9);
+    }
+    .mobile-toggle-button.secondary {
+        background: linear-gradient(45deg, #2196F3, #03A9F4); /* Blue gradient for "Switch to Login" */
+        box-shadow: 0 0 10px rgba(33, 150, 243, 0.7);
+    }
+    .mobile-toggle-button.secondary:hover {
+        box-shadow: 0 0 15px rgba(33, 150, 243, 0.9);
+    }
+
+
+    /* --- Responsive adjustments (kept similar structure, adapted new styles) --- */
+    @media (max-width: 768px) {
+      .container {
+        max-width: 98%;
+        min-height: 650px; /* More height for stacked content */
+        border-radius: 0; /* Full sharp corners on mobile */
+      }
+
+      .form-container {
+        width: 100%;
+        position: relative;
+        transition: none;
+      }
+
+      .sign-in, .sign-up {
+        width: 100%;
+        left: 0;
+        top: 0;
+        opacity: 1;
+        transform: none;
+        padding: 0 20px; /* Reduce form padding */
+      }
+      
+      .container.active .sign-in { transform: translateX(0); }
+      .container.active .sign-up { transform: translateX(0); animation: none; }
+
+      .toggle-container {
+        position: relative;
+        width: 100%;
+        left: 0;
+        height: auto;
+        border-radius: 0;
+        transform: none;
+        margin-top: 20px;
+        box-shadow: none; /* Remove toggle container shadow on mobile for cleaner look */
+        display: none; /* Hide toggle container entirely on mobile, use new buttons */
+      }
+
+      .container.active .toggle-container {
+        transform: translateX(0%);
+        border-radius: 0;
+      }
+
+      .toggle {
+        width: 100%;
+        left: 0;
+        transform: none;
+        flex-direction: column;
+        border-radius: 0;
+      }
+      .container.active .toggle { transform: translateX(0%); }
+
+      .toggle-panel {
+        width: 100%;
+        position: relative;
+        padding: 20px 20px; /* Adjust padding */
+      }
+
+      .toggle-left, .toggle-right { transform: translateX(0%); }
+      .container.active .toggle-left, .container.active .toggle-right { transform: translateX(0%); }
+
+      /* Hide one form and show the other based on active class for mobile */
+      .form-container.sign-up { display: none; }
+      .container.active .form-container.sign-up { display: flex; }
+      .container.active .form-container.sign-in { display: none; }
+      .form-container.sign-in { display: flex; }
+
+      /* Adjust text sizes for mobile */
+      .container h1 { font-size: 28px; margin-bottom: 20px;}
+      .toggle-panel h1 { font-size: 24px; }
+      .toggle-panel p { font-size: 13px; margin: 10px 0 20px; }
+      .container button { font-size: 12px; padding: 10px 35px; }
+      .guest-access-button, .disabled-feature-button { font-size: 13px; padding: 10px 20px; margin-top: 15px;}
+      .error-message { font-size: 11px; }
+
+      /* Show mobile toggle buttons on small screens */
+      .mobile-toggle-button {
+          display: block;
+      }
+    }
+    @media (max-width: 480px) {
+        .container {
+            padding: 10px;
+        }
+        .container form {
+            padding: 0 15px;
+        }
+        .container h1 { font-size: 24px; }
+        .toggle-panel h1 { font-size: 20px; }
+        .toggle-panel p { font-size: 12px; }
+        .guest-access-button, .disabled-feature-button {
+            padding: 8px 15px;
+            font-size: 12px;
+        }
+        .container button {
+            font-size: 11px;
+            padding: 9px 30px;
+        }
+        .mobile-toggle-button {
+            font-size: 12px;
+            padding: 8px 15px;
+        }
+    }
+
   </style>
 </head>
 <body>
@@ -150,8 +419,11 @@
         <input type="text" id="displayName" placeholder="Tên của bạn">
         <input type="email" id="emailSignUp" placeholder="Email">
         <input type="password" id="passwordSignUp" placeholder="Mật khẩu">
-        <button type="submit">Đăng ký</button>
+        <button type="submit"><span>Đăng ký</span></button>
         <div id="signUpError" class="error-message"></div>
+        <button type="button" class="mobile-toggle-button secondary" id="mobileSignInToggle">
+            <span>Đã có tài khoản? Đăng nhập</span>
+        </button>
       </form>
     </div>
     <div class="form-container sign-in">
@@ -159,40 +431,22 @@
         <h1>Đăng nhập</h1>
         <input type="email" id="emailSignIn" placeholder="Email">
         <input type="password" id="passwordSignIn" placeholder="Mật khẩu">
-        <button type="submit">Đăng nhập</button>
+        <button type="submit"><span>Đăng nhập</span></button>
         <div id="signInError" class="error-message"></div>
         <div style="text-align: center; margin-top: 20px;">
-          <a href="javascript:void(0)" onclick="guestAccess()" style="
-            display: inline-block;
-            background-color: #091edd;
-            color: white;
-            padding: 12px 24px;
-            font-size: 16px;
-            border-radius: 8px;
-            text-decoration: none;
-            transition: background-color 0.3s;
-          " onmouseover="this.style.backgroundColor='#218838'" onmouseout="this.style.backgroundColor='#091edd'">
+          <a href="javascript:void(0)" onclick="guestAccess()" class="guest-access-button">
             Vào web với tư cách khách <br>
           </a>
         </div>
         <button type="button" 
-          style="
-            background-color: #00ff2a;
-            color: #333;
-            border: none;
-            padding: 10px 24px;
-            font-size: 15px;
-            border-radius: 8px;
-            margin-top: 10px;
-            cursor: default;
-            transition: background-color 0.3s;
-          " 
-          onmouseover="this.style.backgroundColor='#00ff2a';" 
-          onmouseout="this.style.backgroundColor='#00ff2a7';"
+          class="disabled-feature-button"
           title="Bạn nên đăng nhập để không bị giới hạn tính năng"
           disabled
         >
           ⚠️ Bạn nên đăng nhập để không bị giới hạn tính năng
+        </button>
+        <button type="button" class="mobile-toggle-button" id="mobileSignUpToggle">
+            <span>Chưa có tài khoản? Đăng ký</span>
         </button>
       </form>
     </div>
@@ -200,19 +454,18 @@
       <div class="toggle">
         <div class="toggle-panel toggle-left">
           <h1>Chào mừng trở lại!</h1>
-          <p>Đăng nhập để tiếp tục với ITS</p>
-          <button class="hidden" id="signIn">Đăng nhập</button>
+          <p>Đăng nhập để tiếp tục với ITS và truy cập đầy đủ tính năng.</p>
+          <button class="hidden" id="signIn"><span>Đăng nhập</span></button>
         </div>
         <div class="toggle-panel toggle-right">
           <h1>Xin chào, bạn mới!</h1>
-          <p>Điền thông tin để bắt đầu hành trình</p>
-          <button class="hidden" id="signUp">Đăng ký</button>
+          <p>Điền thông tin của bạn để bắt đầu hành trình với ITS và khám phá mọi thứ.</p>
+          <button class="hidden" id="signUp"><span>Đăng ký</span></button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Firebase SDKs -->
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
@@ -229,14 +482,57 @@
   };
   firebase.initializeApp(firebaseConfig);
   const auth = firebase.auth();
-  const db   = firebase.database();
+  const db  = firebase.database();
 
   const container = document.getElementById('container');
-  const signUpButton = document.getElementById('signUp');
-  const signInButton = document.getElementById('signIn');
+  const signUpButton = document.getElementById('signUp'); // Desktop toggle button
+  const signInButton = document.getElementById('signIn'); // Desktop toggle button
 
+  // New mobile toggle buttons
+  const mobileSignUpToggle = document.getElementById('mobileSignUpToggle');
+  const mobileSignInToggle = document.getElementById('mobileSignInToggle');
+
+
+  // Desktop toggle functionality (remains unchanged)
   signUpButton.addEventListener('click', () => container.classList.add("active"));
   signInButton.addEventListener('click', () => container.classList.remove("active"));
+
+  // Mobile toggle functionality
+  mobileSignUpToggle.addEventListener('click', () => container.classList.add("active"));
+  mobileSignInToggle.addEventListener('click', () => container.classList.remove("active"));
+
+
+  // Get all input fields within the forms for keyboard handling
+  const signInInputs = document.querySelectorAll('#signInForm input');
+  const signUpInputs = document.querySelectorAll('#signUpForm input');
+
+  // Function to add the class when an input is focused
+  function handleFocus() {
+      container.classList.add('keyboard-active');
+  }
+
+  // Function to remove the class when an input loses focus
+  function handleBlur() {
+      setTimeout(() => {
+          const anyInputFocused = Array.from(signInInputs).some(input => document.activeElement === input) ||
+                                 Array.from(signUpInputs).some(input => document.activeElement === input);
+          if (!anyInputFocused) {
+              container.classList.remove('keyboard-active');
+          }
+      }, 100);
+  }
+
+  // Attach event listeners to all relevant input fields
+  signInInputs.forEach(input => {
+      input.addEventListener('focus', handleFocus);
+      input.addEventListener('blur', handleBlur);
+  });
+
+  signUpInputs.forEach(input => {
+      input.addEventListener('focus', handleFocus);
+      input.addEventListener('blur', handleBlur);
+  });
+
 
   document.getElementById('signUpForm').onsubmit = async function(e) {
     e.preventDefault();
@@ -258,7 +554,7 @@
         score: 0,
         timestamp: Date.now()
       });
-      container.classList.remove("active");
+      container.classList.remove("active"); // Switch back to sign-in after successful registration
       errorDiv.textContent = 'Đăng ký thành công! Vui lòng đăng nhập';
     } catch (err) {
       errorDiv.textContent = err.message;
@@ -318,10 +614,10 @@
       });
 
       if (isAdmin) {
-  localStorage.setItem('adminUID', uid);
-  window.location.href = "admin.html";
-}
- else {
+        localStorage.setItem('adminUID', uid);
+        window.location.href = "admin.html";
+      }
+      else {
         localStorage.setItem('playerName', userData.name || email.split('@')[0]);
         localStorage.setItem('currentUID', uid);
         window.location.href = "home.html";
