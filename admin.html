@@ -8,7 +8,6 @@
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
 </head>
 <body class="bg-gray-100 min-h-screen">
   <header class="bg-blue-700 text-white p-4 flex justify-between items-center">
@@ -24,23 +23,22 @@
   </nav>
 
   <main class="p-6">
-    <!-- Tab: Quản lý người dùng -->
     <div id="tab-users">
       <h2 class="text-2xl font-semibold mb-4">Danh sách người dùng</h2>
       <div id="stats" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-  <div class="bg-white p-4 rounded shadow text-center">
-    <p class="text-gray-500">Tổng học sinh</p>
-    <p id="totalUsers" class="text-xl font-bold text-blue-700">0</p>
-  </div>
-  <div class="bg-white p-4 rounded shadow text-center">
-    <p class="text-gray-500">Tổng tài khoản</p>
-    <p id="totalAccounts" class="text-xl font-bold text-green-600">0</p>
-  </div>
-  <div class="bg-white p-4 rounded shadow text-center">
-    <p class="text-gray-500">Tổng lượt truy cập</p>
-    <p id="totalVisits" class="text-xl font-bold text-red-600">0</p>
-  </div>
-</div>
+        <div class="bg-white p-4 rounded shadow text-center">
+          <p class="text-gray-500">Tổng học sinh</p>
+          <p id="totalUsers" class="text-xl font-bold text-blue-700">0</p>
+        </div>
+        <div class="bg-white p-4 rounded shadow text-center">
+          <p class="text-gray-500">Tổng tài khoản</p>
+          <p id="totalAccounts" class="text-xl font-bold text-green-600">0</p>
+        </div>
+        <div class="bg-white p-4 rounded shadow text-center">
+          <p class="text-gray-500">Tổng lượt đăng nhập</p>
+          <p id="totalVisits" class="text-xl font-bold text-red-600">0</p>
+        </div>
+      </div>
 
       <input type="text" id="searchInput" placeholder="Tìm kiếm theo tên..." class="px-4 py-2 border rounded w-full max-w-md mb-4" />
       <table class="min-w-full bg-white shadow rounded-lg">
@@ -49,7 +47,7 @@
             <th class="py-2 px-4">Tên</th>
             <th class="py-2 px-4">Khối</th>
             <th class="py-2 px-4">Ngày tạo</th>
-            <th class="py-2 px-4">Số lần truy cập</th>
+            <th class="py-2 px-4">Số lần đăng nhập</th>
             <th class="py-2 px-4">Lần gần nhất</th>
             <th class="py-2 px-4">Hành động</th>
           </tr>
@@ -58,7 +56,6 @@
       </table>
     </div>
 
-    <!-- Tab: Gửi thông báo -->
     <div id="tab-notifications" class="hidden">
       <h2 class="text-2xl font-semibold mb-4">Gửi thông báo</h2>
       <form id="notifyForm" class="space-y-4 mb-6">
@@ -75,13 +72,11 @@
       apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
       authDomain: "it2nd-17d4b.firebaseapp.com",
       databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com",
-      projectId: "it2nd-17d4b",
-      storageBucket: "it2nd-17d4b.appspot.com"
+      projectId: "it2nd-17d4b"
     };
     firebase.initializeApp(firebaseConfig);
     const auth = firebase.auth();
     const db = firebase.database();
-    const storage = firebase.storage();
     let allUsers = {};
 
     function showTab(tab) {
@@ -98,50 +93,46 @@
         return;
       }
 
-      // Quản lý người dùng
       function renderUsers(filter = "") {
-  const table = document.getElementById("userTable");
-  table.innerHTML = "";
+        const table = document.getElementById("userTable");
+        table.innerHTML = "";
 
-  let totalUsers = 0;
-let totalAccounts = 0;
-let totalScore = 0;
+        let totalUsers = 0;
+        let totalAccounts = 0;
+        let totalLogins = 0;
 
+        for (const uid in allUsers) {
+          const user = allUsers[uid];
+          if (user.deleted) continue;
+          if (!user.name?.toLowerCase().includes(filter.toLowerCase())) continue;
 
-  for (const uid in allUsers) {
-    const user = allUsers[uid];
-    if (user.deleted) continue;
-    if (!user.name?.toLowerCase().includes(filter.toLowerCase())) continue;
+          totalUsers++;
+          if (user.createdAt) totalAccounts++;
+          totalLogins += user.loginCount || 0;
 
-    totalUsers++;
-    if (user.createdAt) totalAccounts++;
-    totalScore += user.score || 0;
+          const created = new Date(user.createdAt || Date.now()).toLocaleString("vi-VN");
+          const last = user.timestamp ? new Date(user.timestamp).toLocaleString("vi-VN") : "Chưa rõ";
 
-    const created = new Date(user.createdAt || Date.now()).toLocaleString("vi-VN");
-    const last = user.timestamp ? new Date(user.timestamp).toLocaleString("vi-VN") : "Chưa rõ";
+          table.innerHTML += `
+            <tr>
+              <td class="border px-4 py-2">${user.name || "Khách"}</td>
+              <td class="border px-4 py-2">${user.grade ? "Khối " + user.grade : "Chưa chọn"}</td>
+              <td class="border px-4 py-2">${created}</td>
+              <td class="border px-4 py-2">${user.loginCount || 0}</td>
+              <td class="border px-4 py-2">${last}</td>
+              <td class="border px-4 py-2">
+                <button onclick="toggleUser('${uid}', ${!user.disabled})" class="bg-yellow-400 text-white px-2 py-1 rounded">
+                  ${user.disabled ? "Bỏ tạm dừng" : "Tạm dừng"}
+                </button>
+                <button onclick="deleteUser('${uid}')" class="bg-red-500 text-white px-2 py-1 rounded">Xóa</button>
+              </td>
+            </tr>`;
+        }
 
-    table.innerHTML += `
-      <tr>
-        <td class="border px-4 py-2">${user.name || "Khách"}</td>
-        <td class="border px-4 py-2">${user.grade ? "Khối " + user.grade : "Chưa chọn"}</td>
-        <td class="border px-4 py-2">${created}</td>
-        <td class="border px-4 py-2">${user.score || 0}</td>
-        <td class="border px-4 py-2">${last}</td>
-        <td class="border px-4 py-2">
-          <button onclick="toggleUser('${uid}', ${!user.disabled})" class="bg-yellow-400 text-white px-2 py-1 rounded">
-            ${user.disabled ? "Bỏ tạm dừng" : "Tạm dừng"}
-          </button>
-          <button onclick="deleteUser('${uid}')" class="bg-red-500 text-white px-2 py-1 rounded">Xóa</button>
-        </td>
-      </tr>`;
-  }
-
-  // Cập nhật thống kê
-  document.getElementById("totalUsers").textContent = totalUsers;
-  document.getElementById("totalAccounts").textContent = totalAccounts;
-  document.getElementById("totalVisits").textContent = totalScore;
-}
-
+        document.getElementById("totalUsers").textContent = totalUsers;
+        document.getElementById("totalAccounts").textContent = totalAccounts;
+        document.getElementById("totalVisits").textContent = totalLogins;
+      }
 
       db.ref("rankings").on("value", snap => {
         allUsers = snap.val() || {};
@@ -173,47 +164,34 @@ let totalScore = 0;
     const notifyForm = document.getElementById("notifyForm");
     const notifyList = document.getElementById("notifyList");
 
-   notifyForm.addEventListener("submit", async e => {
-  e.preventDefault();
-  const text = document.getElementById("notifyText").value.trim();
-  const timestamp = Date.now();
+    notifyForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const text = document.getElementById("notifyText").value.trim();
+      const timestamp = Date.now();
 
-  if (!text) {
-    alert("Vui lòng nhập nội dung.");
-    return;
-  }
+      if (!text) {
+        alert("Vui lòng nhập nội dung.");
+        return;
+      }
 
-  const notifyData = {
-    type: "text",
-    content: text,
-    timestamp
-  };
+      const notifyData = {
+        type: "text",
+        content: text,
+        timestamp
+      };
 
-  db.ref("notifications").push(notifyData);
-  notifyForm.reset();
-});
-
+      db.ref("notifications").push(notifyData);
+      notifyForm.reset();
+    });
 
     db.ref("notifications").on("value", snap => {
       notifyList.innerHTML = "";
       const data = snap.val() || {};
       Object.entries(data).reverse().forEach(([key, val]) => {
-        let contentHTML = "";
-        if (val.type === "text") {
-  contentHTML = `<p>${val.content}</p>`;
-} else if (val.type === "file") {
-  const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(val.filename);
-  if (isImage) {
-    contentHTML = `<img src="${val.content}" alt="${val.filename}" class="max-w-xs rounded border mb-2" />`;
-  } else {
-    contentHTML = `<a href="${val.content}" download="${val.filename}" class="text-blue-600 underline">${val.filename}</a>`;
-  }
-}
-
         const time = new Date(val.timestamp).toLocaleString("vi-VN");
         notifyList.innerHTML += `
           <div class="bg-white p-4 rounded shadow">
-            <div class="mb-2">${contentHTML}</div>
+            <p>${val.content}</p>
             <div class="text-sm text-gray-500 mb-1">📅 ${time}</div>
             <button onclick="deleteNotification('${key}')" class="text-red-500 hover:underline text-sm">Xóa</button>
           </div>`;

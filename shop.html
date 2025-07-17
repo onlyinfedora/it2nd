@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shop | IT-Secondary</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+  <header class="bg-blue-700 text-white shadow p-4 flex justify-between items-center">
+    <h1 class="text-xl font-bold">🎁 Cửa Hàng Avatar</h1>
+    <a href="dashboard.html" class="text-sm underline">← Quay lại</a>
+  </header>
+
+  <main class="max-w-5xl mx-auto p-6">
+    <p id="loginStatus" class="text-lg font-semibold mb-6 text-blue-700"></p>
+    <div id="shopItems" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6"></div>
+  </main>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
+      authDomain: "it2nd-17d4b.firebaseapp.com",
+      databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com",
+      projectId: "it2nd-17d4b"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.database();
+
+    const uid = localStorage.getItem("currentUID");
+    const shopItemsEl = document.getElementById("shopItems");
+    const loginStatusEl = document.getElementById("loginStatus");
+
+   const requiredLogins = [10]; // item1
+for (let i = 2; i <= 20; i++) {
+  requiredLogins.push((i - 1) * 20); 
+}
+
+    if (!uid) {
+      alert("Bạn chưa đăng nhập.");
+      window.location.href = "login.html";
+    }
+
+    db.ref("rankings/" + uid).once("value").then(snapshot => {
+      const userData = snapshot.val();
+      const loginCount = userData?.loginCount || 0;
+      const currentAvatar = userData?.avatar || "ITS.png";
+      loginStatusEl.innerText = `🔓 Lượt đăng nhập hiện tại: ${loginCount}`;
+
+      requiredLogins.forEach((required, index) => {
+        const itemNumber = index + 1;
+        const imageName = `item${itemNumber}.png`;
+        const isUnlocked = loginCount >= required;
+
+        const itemHTML = `
+          <div class="bg-white p-4 rounded shadow text-center">
+            <img src="${imageName}" alt="item${itemNumber}" class="w-24 h-24 mx-auto rounded-full border mb-3 object-cover"/>
+            <p class="text-sm font-medium">🎯 Yêu cầu: ${required} lượt</p>
+            <button
+              class="mt-2 px-3 py-1 rounded text-white text-sm ${isUnlocked ? 'bg-green-600 hover:bg-green-700' : 'bg-gray-400 cursor-not-allowed'}"
+              ${isUnlocked ? `onclick="changeAvatar('${imageName}')"` : 'disabled'}
+            >
+              ${isUnlocked ? 'Đổi ngay' : 'Chưa đủ'}
+            </button>
+          </div>
+        `;
+        shopItemsEl.innerHTML += itemHTML;
+      });
+    });
+
+    function changeAvatar(filename) {
+      if (!confirm("Bạn chắc chắn muốn đổi avatar này?")) return;
+      db.ref("rankings/" + uid).update({
+        avatar: filename
+      }).then(() => {
+        alert("🎉 Đổi avatar thành công!");
+        window.location.reload();
+      });
+    }
+  </script>
+</body>
+</html>

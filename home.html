@@ -671,7 +671,21 @@
     });
   });
 </script>
-</body>
-</html>
+<!-- Firebase Database SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script>
+  const uid = localStorage.getItem("currentUID");
+
+  if (uid) {
+    const db = firebase.database();
+    const ref = db.ref("rankings/" + uid + "/loginCount");
+
+    ref.once("value").then(snapshot => {
+      const currentCount = snapshot.val() || 0;
+      ref.set(currentCount + 1);
+    });
+  }
+</script>
+
 </body>
 </html>
