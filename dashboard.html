@@ -52,7 +52,6 @@
         <img id="avatarImage" src="ITS.png" alt="Avatar" class="w-full h-full object-cover" />
       </div>
       <h2 id="userName" class="font-semibold text-lg mt-2">Chào, ...</h2>
-      <p id="userEmailDisplay" class="text-gray-600 text-sm"></p>
     </div>
     <ul class="space-y-4">
       <li><a href="#" class="text-gray-700 hover:text-blue-700 font-medium">📘 Nhật ký học tập</a></li>
@@ -70,41 +69,6 @@
         <label class="block mb-1 font-medium">Tên của bạn:</label>
         <input type="text" id="name" class="w-full border border-gray-300 rounded px-3 py-2" />
       </div>
-      <div class="mb-4">
-  <label for="userEmail" class="block font-medium">Gmail:</label>
-  <input type="email" id="userEmail" class="w-full p-2 border rounded" placeholder="Nhập Gmail của bạn">
-</div>
-      <div>
-  <label for="userNote" class="block mb-1 font-medium">Ghi chú của bạn:</label>
-  <textarea id="userNote" rows="4" class="w-full border border-gray-300 rounded px-3 py-2" placeholder="Nhập ghi chú tại đây..."></textarea>
-  <!-- <button type="button" onclick="saveNote()" class="mt-2 bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Lưu ghi chú</button> -->
-</div>
-<script>
-  // Hiển thị ghi chú nếu có
-if (userData.note) {
-  document.getElementById('userNote').value = userData.note;
-}
-
-// Hàm lưu ghi chú vào Firebase
-function saveNote() {
-  const note = document.getElementById("userNote").value;
-  const email = document.getElementById("userEmail").value;
-  const uid = localStorage.getItem("currentUID");
-
-  if (uid) {
-    firebase.database().ref("users/" + uid).update({
-      note: note,
-      email: email
-    }).then(() => {
-      alert("Ghi chú và Gmail đã được lưu!");
-    }).catch((error) => {
-      console.error("Lỗi khi lưu dữ liệu:", error);
-    });
-  }
-}
-
-
-</script>
       <div>
         <label class="block mb-1 font-medium">Khối:</label>
         <select id="grade" class="w-full border border-gray-300 rounded px-3 py-2">
@@ -121,7 +85,6 @@ function saveNote() {
 </div>
 
 <script>
-  
   const firebaseConfig = {
     apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
     authDomain: "it2nd-17d4b.firebaseapp.com",
@@ -133,6 +96,10 @@ function saveNote() {
   const db = firebase.database();
 
   const uid = localStorage.getItem("currentUID");
+if (!uid) {
+  alert("Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại.");
+  window.location.href = "login.html";
+}
   const avatarEl = document.getElementById("avatarImage");
   const userNameEl = document.getElementById("userName");
   const nameInput = document.getElementById("name");
@@ -153,84 +120,33 @@ function saveNote() {
         };
         db.ref("rankings/" + uid).set(data);
       }
-auth.onAuthStateChanged(user => {
-  const storedUID = localStorage.getItem("currentUID");
-  if (!user || user.uid !== storedUID) {
-    // Đăng xuất nếu khác user
-    alert("Tài khoản của bạn đã thay đổi. Vui lòng đăng nhập lại.");
-    logout();
-  }
-});
 
       avatarEl.src = data.avatar || "ITS.png";
       userNameEl.innerText = "Chào, " + (data.name || "Người dùng") + "!";
-
-      firebase.database().ref("users/" + uid).once("value").then(snapshot => {
-  const userData = snapshot.val();
-  if (userData) {
-    if (userData.email) {
-      document.getElementById("userEmailDisplay").innerText = userData.email;
-    }
-  }
-});
-
       nameInput.value = data.name || "";
       gradeInput.value = data.grade || "";
-      firebase.database().ref("users/" + uid).once("value").then(snapshot => {
-    const userData = snapshot.val();
-    if (userData) {
-      if (userData.note) {
-        document.getElementById("userNote").value = userData.note;
-      }
-      if (userData.email) {
-        document.getElementById("userEmail").value = userData.email;
-      }
-    }
-  });
-//       db.ref("users/" + uid).once("value").then(userSnap => {
-//   const userData = userSnap.val();
-//   if (userData && userData.note) {
-//     document.getElementById("userNote").value = userData.note;
-//   }
-// });
-
     });
 
     document.getElementById("settingsForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const name = nameInput.value.trim();
-  const grade = gradeInput.value;
-  const email = document.getElementById("userEmail").value.trim();
-  const note = document.getElementById("userNote").value.trim();
+      e.preventDefault();
+      const name = nameInput.value.trim();
+      const grade = gradeInput.value;
 
-  if (!name) {
-    alert("Vui lòng nhập tên.");
-    return;
-  }
-  if (!grade) {
-    alert("Vui lòng chọn khối.");
-    return;
-  }
+      if (!name) {
+        alert("Vui lòng nhập tên.");
+        return;
+      }
+      if (!grade) {
+        alert("Vui lòng chọn khối.");
+        return;
+      }
 
-  // Cập nhật vào bảng rankings
-  db.ref("rankings/" + uid).update({
-    name: name,
-    grade: grade,
-    timestamp: Date.now()
-  });
-
-  // Cập nhật vào bảng users
-  db.ref("users/" + uid).update({
-    email: email,
-    note: note
-  }).then(() => {
-    alert("Đã lưu thông tin thành công!");
-  }).catch((error) => {
-    console.error("Lỗi khi lưu thông tin:", error);
-    alert("Đã xảy ra lỗi khi lưu thông tin.");
-  });
-});
-
+      db.ref("rankings/" + uid).update({
+        name: name,
+        grade: grade,
+        timestamp: Date.now()
+      }).then(() => alert("Đã lưu thông tin thành công!"));
+    });
   }
 
   function logout() {

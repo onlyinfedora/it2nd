@@ -28,9 +28,8 @@
         <thead>
           <tr class="bg-gray-200 text-gray-700">
             <th class="py-2 px-4">Tên</th>
-            <th class="py-2 px-4">Email</th>
             <th class="py-2 px-4">Khối</th>
-            <th class="py-2 px-4">Ngày khởi tạo</th>
+            <th class="py-2 px-4">Ngày tạo tài khoản</th>
             <th class="py-2 px-4">Số lần truy cập</th>
             <th class="py-2 px-4">Lần truy cập gần nhất</th>
             <th class="py-2 px-4">Hành động</th>
@@ -53,19 +52,13 @@
     const db = firebase.database();
     let allUsers = {};
 
-    auth.onAuthStateChanged(user => {
-      if (!user || user.email !== "adminits@gmail.com") {
-        window.location.href = "login.html";
-        return;
-      } else {
-        localStorage.removeItem("playerName");
-localStorage.removeItem("currentUID");
-localStorage.removeItem("email");
-
-        localStorage.setItem("adminName", "Admin🥰");
-localStorage.setItem("adminUID", user.uid);
-
-      }
+   auth.onAuthStateChanged(user => {
+  if (!user || user.email !== "adminits@gmail.com") {
+    window.location.href = "login.html";
+    return;
+  } else {
+    localStorage.setItem("adminUID", user.uid); // dùng riêng
+  }
 
       function renderUsers(filter = "") {
         const table = document.getElementById("userTable");
@@ -97,39 +90,26 @@ localStorage.setItem("adminUID", user.uid);
               })
             : "Chưa rõ";
 
-         const tr = document.createElement("tr");
-tr.innerHTML = `
-  <td class='border px-4 py-2'>${user.name || "Tài khoản khách"}</td>
-  <td class='border px-4 py-2'>${user.email || "Không có"}</td>
-  <td class='border px-4 py-2'>${user.grade ? "Khối " + user.grade : "Chưa chọn"}</td>
-  <td class='border px-4 py-2'>${formattedCreatedDate}</td>
-  <td class='border px-4 py-2'>${user.score || 0}</td>
-  <td class='border px-4 py-2'>${formattedLastVisit}</td>
-  <td class='border px-4 py-2 space-x-2'>
-    <button onclick="toggleUser('${uid}', ${user.disabled ? false : true})" class="px-2 py-1 bg-yellow-400 text-white rounded">
-      ${user.disabled ? "Bỏ tạm dừng" : "Tạm dừng"}
-    </button>
-    <button onclick="deleteUser('${uid}')" class="px-2 py-1 bg-red-500 text-white rounded">Xóa</button>
-  </td>
-`;
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td class='border px-4 py-2'>${user.name || "Tài khoản khách"}</td>
+            <td class='border px-4 py-2'>${user.grade ? "Khối " + user.grade : "Chưa chọn"}</td>
+            <td class='border px-4 py-2'>${formattedCreatedDate}</td>
+            <td class='border px-4 py-2'>${user.score || 0}</td>
+            <td class='border px-4 py-2'>${formattedLastVisit}</td>
+            <td class='border px-4 py-2 space-x-2'>
+              <button onclick="toggleUser('${uid}', ${user.disabled ? false : true})" class="px-2 py-1 bg-yellow-400 text-white rounded">
+                ${user.disabled ? "Bỏ tạm dừng" : "Tạm dừng"}
+              </button>
+              <button onclick="deleteUser('${uid}')" class="px-2 py-1 bg-red-500 text-white rounded">Xóa</button>
+            </td>
+          `;
           table.appendChild(tr);
         }
       }
 
       db.ref("rankings").on("value", snapshot => {
         allUsers = snapshot.val() || {};
-        db.ref("users").once("value").then(userSnapshot => {
-  const usersData = userSnapshot.val() || {};
-
-  for (const uid in allUsers) {
-    if (usersData[uid] && usersData[uid].email) {
-      allUsers[uid].email = usersData[uid].email;
-    }
-  }
-
-  renderUsers(); 
-});
-
         renderUsers();
       });
 

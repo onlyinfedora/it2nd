@@ -1,3 +1,4 @@
+<!-- ✅ ĐÃ SỬA login.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -237,6 +238,32 @@
   signUpButton.addEventListener('click', () => container.classList.add("active"));
   signInButton.addEventListener('click', () => container.classList.remove("active"));
 
+  document.getElementById('signUpForm').onsubmit = async function(e) {
+    e.preventDefault();
+    const email = document.getElementById('emailSignUp').value.trim();
+    const password = document.getElementById('passwordSignUp').value;
+    const name = document.getElementById('displayName').value.trim();
+    const errorDiv = document.getElementById('signUpError');
+
+    if (!email || !password || !name) {
+      errorDiv.textContent = 'Vui lòng nhập đầy đủ thông tin';
+      return;
+    }
+
+    try {
+      const cred = await auth.createUserWithEmailAndPassword(email, password);
+      const uid = cred.user.uid;
+      await db.ref('rankings/' + uid).update({
+        name,
+        score: 0,
+        timestamp: Date.now()
+      });
+      container.classList.remove("active");
+      errorDiv.textContent = 'Đăng ký thành công! Vui lòng đăng nhập';
+    } catch (err) {
+      errorDiv.textContent = err.message;
+    }
+  };
 
   document.getElementById('signInForm').onsubmit = async function(e) {
     e.preventDefault();
@@ -291,10 +318,10 @@
       });
 
       if (isAdmin) {
-        localStorage.removeItem('playerName');
-        localStorage.removeItem('currentUID');
-        window.location.href = "admin.html";
-      } else {
+  localStorage.setItem('adminUID', uid);
+  window.location.href = "admin.html";
+}
+ else {
         localStorage.setItem('playerName', userData.name || email.split('@')[0]);
         localStorage.setItem('currentUID', uid);
         window.location.href = "home.html";
