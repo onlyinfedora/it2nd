@@ -237,61 +237,6 @@
   signUpButton.addEventListener('click', () => container.classList.add("active"));
   signInButton.addEventListener('click', () => container.classList.remove("active"));
 
- document.getElementById('signInForm').onsubmit = async function(e) {
-  e.preventDefault();
-  const email = document.getElementById('emailSignIn').value.trim();
-  const password = document.getElementById('passwordSignIn').value;
-  const errorDiv = document.getElementById('signInError');
-
-  if (!email || !password) {
-    errorDiv.textContent = 'Vui lòng nhập email và mật khẩu';
-    return;
-  }
-
-  try {
-    const cred = await auth.signInWithEmailAndPassword(email, password);
-    const uid = cred.user.uid;
-
-    // Kiểm tra trong 'users' trước
-    const userSnap = await db.ref('users/' + uid).once('value');
-
-    if (userSnap.exists()) {
-      const userData = userSnap.val();
-
-      if (userData.deleted) {
-        errorDiv.textContent = "Tài khoản này đã bị xóa.";
-        await auth.signOut();
-        return;
-      }
-
-      if (userData.disabled) {
-        errorDiv.textContent = "Tài khoản của bạn đã bị tạm dừng bởi quản trị viên.";
-        await auth.signOut();
-        return;
-      }
-
-      localStorage.setItem('playerName', userData.name || email.split('@')[0]);
-      localStorage.setItem('currentUID', uid);
-      localStorage.setItem('accountType', 'user');
-      window.location.href = "home.html";
-      return;
-    }
-
-    // Nếu không phải user thì kiểm tra admin
-    const adminSnap = await db.ref('admins/' + uid).once('value');
-    if (adminSnap.exists()) {
-      localStorage.setItem('accountType', 'admin');
-      window.location.href = "admin.html";
-    } else {
-      errorDiv.textContent = "Tài khoản không tồn tại trong hệ thống.";
-      await auth.signOut();
-    }
-
-  } catch (err) {
-    errorDiv.textContent = err.message;
-  }
-};
-
 
   document.getElementById('signInForm').onsubmit = async function(e) {
     e.preventDefault();

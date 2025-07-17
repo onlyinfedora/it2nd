@@ -153,6 +153,14 @@ function saveNote() {
         };
         db.ref("rankings/" + uid).set(data);
       }
+auth.onAuthStateChanged(user => {
+  const storedUID = localStorage.getItem("currentUID");
+  if (!user || user.uid !== storedUID) {
+    // Đăng xuất nếu khác user
+    alert("Tài khoản của bạn đã thay đổi. Vui lòng đăng nhập lại.");
+    logout();
+  }
+});
 
       avatarEl.src = data.avatar || "ITS.png";
       userNameEl.innerText = "Chào, " + (data.name || "Người dùng") + "!";
