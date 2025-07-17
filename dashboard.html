@@ -95,11 +95,6 @@
   const auth = firebase.auth();
   const db = firebase.database();
 
-  const uid = localStorage.getItem("currentUID");
-if (!uid) {
-  alert("Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại.");
-  window.location.href = "login.html";
-}
   const avatarEl = document.getElementById("avatarImage");
   const userNameEl = document.getElementById("userName");
   const nameInput = document.getElementById("name");
