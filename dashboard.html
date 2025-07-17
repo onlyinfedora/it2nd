@@ -121,6 +121,23 @@ function saveNote() {
 </div>
 
 <script>
+  firebase.auth().onAuthStateChanged(user => {
+  if (!user) {
+    // Chưa đăng nhập => về trang login
+    window.location.href = "login.html";
+    return;
+  }
+
+  if (user.email === "adminits@gmail.com") {
+    // Nếu là admin nhưng đang ở trang user => logout ra
+    alert("Tài khoản Admin không được sử dụng ở trang người dùng.");
+    firebase.auth().signOut().then(() => {
+      localStorage.clear();
+      window.location.href = "login.html";
+    });
+  }
+});
+
   const firebaseConfig = {
     apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
     authDomain: "it2nd-17d4b.firebaseapp.com",

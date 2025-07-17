@@ -58,8 +58,13 @@
         window.location.href = "login.html";
         return;
       } else {
-        localStorage.setItem("playerName", "Bạn mới🥰");
-        localStorage.setItem("currentUID", user.uid);
+        localStorage.removeItem("playerName");
+localStorage.removeItem("currentUID");
+localStorage.removeItem("email");
+
+        localStorage.setItem("adminName", "Admin🥰");
+localStorage.setItem("adminUID", user.uid);
+
       }
 
       function renderUsers(filter = "") {
