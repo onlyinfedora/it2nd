@@ -209,10 +209,10 @@ document.getElementById("loginCount").innerText = "Lượt đăng nhập: " + co
   }
   // Hiển thị các vật phẩm đã mở khóa và cho phép chọn lại
 const collectionEl = document.getElementById("itemCollection");
-const unlockThresholds = [
-   10, 20, 30, 40, 50, 70, 90, 120, 150,
-  200, 300, 400, 500, 600, 700, 800, 900, 950, 1000
-]; // Item1 tương ứng 10, item20 là 1000
+const unlockThresholds = [];
+for (let i = 1; i <= 30; i++) {
+  unlockThresholds.push(i * 10);
+}
 
 function loadUnlockedItems(count, selectedItem) {
   collectionEl.innerHTML = "";
