@@ -75,7 +75,7 @@ for (let i = 2; i <= 20; i++) {
     function changeAvatar(filename) {
       if (!confirm("Bạn chắc chắn muốn đổi avatar này?")) return;
       db.ref("rankings/" + uid).update({
-        avatar: filename
+        selectedItem: filename
       }).then(() => {
         alert("🎉 Đổi avatar thành công!");
         window.location.reload();
