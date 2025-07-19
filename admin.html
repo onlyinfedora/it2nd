@@ -8,6 +8,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body class="bg-gray-100 min-h-screen">
   <header class="bg-blue-700 text-white p-4 flex justify-between items-center">
@@ -31,8 +32,8 @@
           <p id="totalUsers" class="text-xl font-bold text-blue-700">0</p>
         </div>
         <div class="bg-white p-4 rounded shadow text-center">
-          <p class="text-gray-500">Tổng tài khoản</p>
-          <p id="totalAccounts" class="text-xl font-bold text-green-600">0</p>
+          <p class="text-gray-500">Học sinh theo khối</p>
+          <canvas id="gradeChart" width="100" height="100"></canvas>
         </div>
         <div class="bg-white p-4 rounded shadow text-center">
           <p class="text-gray-500">Tổng lượt đăng nhập</p>
@@ -98,25 +99,26 @@
         table.innerHTML = "";
 
         let totalUsers = 0;
-        let totalAccounts = 0;
         let totalLogins = 0;
-
+        let countGrades = { "6": 0, "7": 0, "8": 0, "9": 0, "10": 0, "11": 0, "12": 0 };
         for (const uid in allUsers) {
           const user = allUsers[uid];
           if (user.deleted) continue;
           if (!user.name?.toLowerCase().includes(filter.toLowerCase())) continue;
 
           totalUsers++;
-          if (user.createdAt) totalAccounts++;
           totalLogins += user.loginCount || 0;
 
           const created = new Date(user.createdAt || Date.now()).toLocaleString("vi-VN");
           const last = user.timestamp ? new Date(user.timestamp).toLocaleString("vi-VN") : "Chưa rõ";
 
+          const grade = user.grade?.toString();
+          if (countGrades.hasOwnProperty(grade)) countGrades[grade]++;
+
           table.innerHTML += `
             <tr>
               <td class="border px-4 py-2">${user.name || "Khách"}</td>
-              <td class="border px-4 py-2">${user.grade ? "Khối " + user.grade : "Chưa chọn"}</td>
+              <td class="border px-4 py-2">${grade ? "Khối " + grade : "Chưa chọn"}</td>
               <td class="border px-4 py-2">${created}</td>
               <td class="border px-4 py-2">${user.loginCount || 0}</td>
               <td class="border px-4 py-2">${last}</td>
@@ -130,8 +132,9 @@
         }
 
         document.getElementById("totalUsers").textContent = totalUsers;
-        document.getElementById("totalAccounts").textContent = totalAccounts;
         document.getElementById("totalVisits").textContent = totalLogins;
+
+        requestAnimationFrame(() => renderPieChart(countGrades));
       }
 
       db.ref("rankings").on("value", snap => {
@@ -141,6 +144,58 @@
 
       document.getElementById("searchInput").addEventListener("input", e => renderUsers(e.target.value));
     });
+
+   function renderPieChart(counts) {
+  const canvas = document.getElementById("gradeChart");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+
+  if (window.gradeChart && typeof window.gradeChart.destroy === "function") {
+    window.gradeChart.destroy();
+  }
+
+  const data = [
+    counts["6"] || 0,
+    counts["7"] || 0,
+    counts["8"] || 0,
+    counts["9"] || 0,
+    counts["10"] || 0,
+    counts["11"] || 0,
+    counts["12"] || 0,
+  ];
+
+  window.gradeChart = new Chart(ctx, {
+    type: "pie",
+    data: {
+      labels: ["Khối 6", "Khối 7", "Khối 8", "Khối 9", "Khối 10", "Khối 11", "Khối 12"],
+      datasets: [{
+        label: "Số học sinh",
+        data: data,
+        backgroundColor: [
+          "#60A5FA", // xanh dương
+          "#FBBF24", // vàng
+          "#34D399", // xanh lá
+          "#F87171", // đỏ hồng
+          "#A78BFA", // tím
+          "#F472B6", // hồng
+          "#4ADE80", // xanh lục
+        ]
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: "bottom" },
+        tooltip: {
+          callbacks: {
+            label: ctx => `${ctx.label}: ${ctx.raw} học sinh`
+          }
+        }
+      }
+    }
+  });
+}
 
     function toggleUser(uid, disable) {
       db.ref("rankings/" + uid).update({ disabled: disable });
