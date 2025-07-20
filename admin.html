@@ -47,7 +47,6 @@
           <tr class="bg-gray-200 text-gray-700">
             <th class="py-2 px-4">Tên</th>
             <th class="py-2 px-4">Khối</th>
-            <th class="py-2 px-4">Ngày tạo</th>
             <th class="py-2 px-4">Số lần đăng nhập</th>
             <th class="py-2 px-4">Lần gần nhất</th>
             <th class="py-2 px-4">Hành động</th>
@@ -119,7 +118,6 @@
             <tr>
               <td class="border px-4 py-2">${user.name || "Khách"}</td>
               <td class="border px-4 py-2">${grade ? "Khối " + grade : "Chưa chọn"}</td>
-              <td class="border px-4 py-2">${created}</td>
               <td class="border px-4 py-2">${user.loginCount || 0}</td>
               <td class="border px-4 py-2">${last}</td>
               <td class="border px-4 py-2">
