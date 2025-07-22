@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | IT-Secondary</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <header class="bg-blue-700 text-white p-4 flex justify-between items-center">
+    <span class="text-xl font-bold">Admin IT-Secondary</span>
+    <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-1 rounded text-sm">
+      ↩️ Đăng xuất
+    </button>
+  </header>
+
+  <nav class="bg-white shadow p-4 flex space-x-4">
+    <button onclick="showTab('users')" class="tab-btn font-semibold text-blue-600">👤 Quản lý người dùng</button>
+    <button onclick="showTab('notifications')" class="tab-btn text-gray-700 hover:text-blue-600">🔔 Gửi thông báo</button>
+  </nav>
+
+  <main class="p-6">
+    <div id="tab-users">
+      <h2 class="text-2xl font-semibold mb-4">Danh sách người dùng</h2>
+      <div id="stats" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <div class="bg-white p-4 rounded shadow text-center">
+          <p class="text-gray-500">Tổng học sinh</p>
+          <p id="totalUsers" class="text-xl font-bold text-blue-700">0</p>
+        </div>
+        <div class="bg-white p-4 rounded shadow text-center">
+          <p class="text-gray-500">Học sinh theo khối</p>
+          <canvas id="gradeChart" width="100" height="100"></canvas>
+        </div>
+        <div class="bg-white p-4 rounded shadow text-center">
+          <p class="text-gray-500">Tổng lượt đăng nhập</p>
+          <p id="totalVisits" class="text-xl font-bold text-red-600">0</p>
+        </div>
+      </div>
+
+      <input type="text" id="searchInput" placeholder="Tìm kiếm theo tên..." class="px-4 py-2 border rounded w-full max-w-md mb-4" />
+      <table class="min-w-full bg-white shadow rounded-lg">
+        <thead>
+          <tr class="bg-gray-200 text-gray-700">
+            <th class="py-2 px-4">Tên</th>
+            <th class="py-2 px-4">Khối</th>
+            <th class="py-2 px-4">Số lần đăng nhập</th>
+            <th class="py-2 px-4">Lần gần nhất</th>
+            <th class="py-2 px-4">Hành động</th>
+          </tr>
+        </thead>
+        <tbody id="userTable"></tbody>
+      </table>
+    </div>
+
+    <div id="tab-notifications" class="hidden">
+      <h2 class="text-2xl font-semibold mb-4">Gửi thông báo</h2>
+      <form id="notifyForm" class="space-y-4 mb-6">
+        <textarea id="notifyText" placeholder="Nhập thông báo..." class="w-full p-3 border rounded"></textarea>
+        <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">Gửi</button>
+      </form>
+      <h3 class="text-xl font-semibold mb-2">Lịch sử thông báo</h3>
+      <div id="notifyList" class="space-y-4"></div>
+    </div>
+  </main>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
+      authDomain: "it2nd-17d4b.firebaseapp.com",
+      databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com",
+      projectId: "it2nd-17d4b"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.database();
+    let allUsers = {};
+
+    function showTab(tab) {
+      document.getElementById("tab-users").classList.add("hidden");
+      document.getElementById("tab-notifications").classList.add("hidden");
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("font-semibold", "text-blue-600"));
+      document.getElementById("tab-" + tab).classList.remove("hidden");
+      event.target.classList.add("font-semibold", "text-blue-600");
+    }
+
+    auth.onAuthStateChanged(user => {
+      if (!user || user.email !== "adminits@gmail.com") {
+        window.location.href = "login.html";
+        return;
+      }
+
+      function renderUsers(filter = "") {
+        const table = document.getElementById("userTable");
+        table.innerHTML = "";
+
+        let totalUsers = 0;
+        let totalLogins = 0;
+        let countGrades = { "6": 0, "7": 0, "8": 0, "9": 0, "10": 0, "11": 0, "12": 0 };
+        for (const uid in allUsers) {
+          const user = allUsers[uid];
+          if (user.deleted) continue;
+          if (!user.name?.toLowerCase().includes(filter.toLowerCase())) continue;
+
+          totalUsers++;
+          totalLogins += user.loginCount || 0;
+
+          const created = new Date(user.createdAt || Date.now()).toLocaleString("vi-VN");
+          const last = user.timestamp ? new Date(user.timestamp).toLocaleString("vi-VN") : "Chưa rõ";
+
+          const grade = user.grade?.toString();
+          if (countGrades.hasOwnProperty(grade)) countGrades[grade]++;
+
+          table.innerHTML += `
+            <tr>
+              <td class="border px-4 py-2">${user.name || "Khách"}</td>
+              <td class="border px-4 py-2">${grade ? "Khối " + grade : "Chưa chọn"}</td>
+              <td class="border px-4 py-2">${user.loginCount || 0}</td>
+              <td class="border px-4 py-2">${last}</td>
+              <td class="border px-4 py-2">
+                <button onclick="toggleUser('${uid}', ${!user.disabled})" class="bg-yellow-400 text-white px-2 py-1 rounded">
+                  ${user.disabled ? "Bỏ tạm dừng" : "Tạm dừng"}
+                </button>
+                <button onclick="deleteUser('${uid}')" class="bg-red-500 text-white px-2 py-1 rounded">Xóa</button>
+              </td>
+            </tr>`;
+        }
+
+        document.getElementById("totalUsers").textContent = totalUsers;
+        document.getElementById("totalVisits").textContent = totalLogins;
+
+        requestAnimationFrame(() => renderPieChart(countGrades));
+      }
+
+      db.ref("rankings").on("value", snap => {
+        allUsers = snap.val() || {};
+        renderUsers();
+      });
+
+      document.getElementById("searchInput").addEventListener("input", e => renderUsers(e.target.value));
+    });
+
+   function renderPieChart(counts) {
+  const canvas = document.getElementById("gradeChart");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+
+  if (window.gradeChart && typeof window.gradeChart.destroy === "function") {
+    window.gradeChart.destroy();
+  }
+
+  const data = [
+    counts["6"] || 0,
+    counts["7"] || 0,
+    counts["8"] || 0,
+    counts["9"] || 0,
+    counts["10"] || 0,
+    counts["11"] || 0,
+    counts["12"] || 0,
+  ];
+
+  window.gradeChart = new Chart(ctx, {
+    type: "pie",
+    data: {
+      labels: ["Khối 6", "Khối 7", "Khối 8", "Khối 9", "Khối 10", "Khối 11", "Khối 12"],
+      datasets: [{
+        label: "Số học sinh",
+        data: data,
+        backgroundColor: [
+          "#60A5FA", // xanh dương
+          "#FBBF24", // vàng
+          "#34D399", // xanh lá
+          "#F87171", // đỏ hồng
+          "#A78BFA", // tím
+          "#F472B6", // hồng
+          "#4ADE80", // xanh lục
+        ]
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: "bottom" },
+        tooltip: {
+          callbacks: {
+            label: ctx => `${ctx.label}: ${ctx.raw} học sinh`
+          }
+        }
+      }
+    }
+  });
+}
+
+    function toggleUser(uid, disable) {
+      db.ref("rankings/" + uid).update({ disabled: disable });
+    }
+
+    function deleteUser(uid) {
+      if (confirm("Xóa tài khoản này?")) {
+        db.ref("rankings/" + uid).update({ deleted: true });
+      }
+    }
+
+    function logout() {
+      auth.signOut().then(() => {
+        localStorage.removeItem("playerName");
+        localStorage.removeItem("currentUID");
+        window.location.href = "index.html";
+      });
+    }
+
+    // Gửi thông báo
+    const notifyForm = document.getElementById("notifyForm");
+    const notifyList = document.getElementById("notifyList");
+
+    notifyForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const text = document.getElementById("notifyText").value.trim();
+      const timestamp = Date.now();
+
+      if (!text) {
+        alert("Vui lòng nhập nội dung.");
+        return;
+      }
+
+      const notifyData = {
+        type: "text",
+        content: text,
+        timestamp
+      };
+
+      db.ref("notifications").push(notifyData);
+      notifyForm.reset();
+    });
+
+    db.ref("notifications").on("value", snap => {
+      notifyList.innerHTML = "";
+      const data = snap.val() || {};
+      Object.entries(data).reverse().forEach(([key, val]) => {
+        const time = new Date(val.timestamp).toLocaleString("vi-VN");
+        notifyList.innerHTML += `
+          <div class="bg-white p-4 rounded shadow">
+            <p>${val.content}</p>
+            <div class="text-sm text-gray-500 mb-1">📅 ${time}</div>
+            <button onclick="deleteNotification('${key}')" class="text-red-500 hover:underline text-sm">Xóa</button>
+          </div>`;
+      });
+    });
+
+    function deleteNotification(key) {
+      if (confirm("Bạn có chắc muốn xóa thông báo này?")) {
+        db.ref("notifications/" + key).remove();
+      }
+    }
+  </script>
+</body>
+</html>
