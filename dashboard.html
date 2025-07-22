@@ -9,15 +9,15 @@
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
   <style>
-  @media (max-width: 768px) {
-    .mobile-hidden {
-      display: none;
+    @media (max-width: 768px) {
+      .mobile-hidden {
+        display: none;
+      }
+      .mobile-full {
+        width: 100%;
+      }
     }
-    .mobile-full {
-      width: 100%;
-    }
-  }
-</style>
+  </style>
 
 </head>
 <body class="bg-gray-100 font-sans">
@@ -56,21 +56,21 @@
 
 <div class="flex flex-col md:flex-row min-h-screen">
 
-<div id="sidebar" class="w-full md:w-64 bg-white p-6 shadow-lg md:block hidden">
+  <div id="sidebar" class="w-full md:w-64 bg-white p-6 shadow-lg md:block hidden">
 
     <div class="text-center mb-8 flex flex-col items-center">
       <div class="w-20 h-20 rounded-full overflow-hidden border-2 border-blue-500">
         <img id="avatarImage" src="ITS.png" alt="Avatar" class="w-full h-full object-cover" />
       </div>
       <h2 id="userName" class="font-semibold text-lg mt-2">Chào, ...</h2>
-<p id="loginCount" class="text-sm text-gray-500 mt-1">Lượt đăng nhập: ...</p>
+      <p id="loginCount" class="text-sm text-gray-500 mt-1">Lượt đăng nhập: ...</p>
     </div>
     <ul class="space-y-4">
       <li>
-  <button id="toggleAvatarBtn" class="text-gray-700 hover:text-blue-700 font-medium w-full text-left">
-    🖼️ Kho avatar
-  </button>
-</li>
+        <button id="toggleAvatarBtn" class="text-gray-700 hover:text-blue-700 font-medium w-full text-left">
+          🖼️ Kho avatar
+        </button>
+      </li>
 
       <li><a href="shop.html" class="text-gray-700 hover:text-blue-700 font-medium">🎁 Cửa hàng Vật phẩm</a></li>
       <li><a href="#" class="text-blue-700 font-semibold">⚙️ Cài đặt</a></li>
@@ -79,59 +79,56 @@
     </ul>
   </div>
 
-<div class="flex-1 p-4 md:p-10">
+  <div class="flex-1 p-4 md:p-10">
 
-  
-  <div id="settingsSection">
-    <h1 class="text-2xl font-bold mb-6">Cài đặt</h1>
-    <form id="settingsForm" class="space-y-5 max-w-xl">
-      <div>
-        <label class="block mb-1 font-medium">Tên của bạn:</label>
-        <input type="text" id="name" class="w-full border border-gray-300 rounded px-3 py-2" />
-      </div>
+    <div id="settingsSection">
+      <h1 class="text-2xl font-bold mb-6">Cài đặt</h1>
+      <form id="settingsForm" class="space-y-5 max-w-xl">
+        <div>
+          <label class="block mb-1 font-medium">Tên của bạn:</label>
+          <input type="text" id="name" class="w-full border border-gray-300 rounded px-3 py-2" />
+        </div>
 
-        <label class="block mb-1 font-medium">Khối:</label>
-        <select id="grade" class="w-full border border-gray-300 rounded px-3 py-2">
-          <option value="">Chọn khối</option>
-          <option value="6">Khối 6</option>
-          <option value="7">Khối 7</option>
-          <option value="8">Khối 8</option>
-          <option value="9">Khối 9</option>
-          <option value="10">Khối 10</option>
-          <option value="11">Khối 11</option>
-          <option value="12">Khối 12</option>
-          <h2> </h2>
-        </select>
-      </div>
-<p class="text-sm text-red-600 font-medium">
-  Lưu ý: Khi bạn sử dụng trên điện thoại hãy mở kí hiệu ☰ này ra nhé
-</p>
-      <h2> </h2>
-      <button type="submit" class="mt-4 bg-blue-700 text-white px-6 py-2 rounded hover:bg-blue-800">Lưu thông tin</button>
-    </form>
-  </div>
-  <div>
-        <div id="avatarCollection" class="hidden">
-  <h2 class="text-2xl font-bold mb-6">Kho avatar của bạn</h2>
-  <div id="itemCollection" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2"> 
+        <div> <label class="block mb-1 font-medium">Khối:</label>
+          <select id="grade" class="w-full border border-gray-300 rounded px-3 py-2">
+            <option value="">Chọn khối</option>
+            <option value="6">Khối 6</option>
+            <option value="7">Khối 7</option>
+            <option value="8">Khối 8</option>
+            <option value="9">Khối 9</option>
+            <option value="10">Khối 10</option>
+            <option value="11">Khối 11</option>
+            <option value="12">Khối 12</option>
+          </select>
+        </div>
+        <p class="text-sm text-red-600 font-medium">
+          Lưu ý: Khi bạn sử dụng trên điện thoại hãy mở kí hiệu ☰ này ra nhé
+        </p>
+        <button type="submit" class="mt-4 bg-blue-700 text-white px-6 py-2 rounded hover:bg-blue-800">Lưu thông tin</button>
+      </form>
     </div>
-</div>
-</div>
+    <div>
+      <div id="avatarCollection" class="hidden">
+        <h2 class="text-2xl font-bold mb-6">Kho avatar của bạn</h2>
+        <div id="itemCollection" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2"> 
+        </div>
+      </div>
+    </div>
 
 <script>
   // Nút chuyển đổi Kho avatar
-document.getElementById("toggleAvatarBtn").addEventListener("click", () => {
-  const collection = document.getElementById("avatarCollection");
-  const settings = document.getElementById("settingsSection");
+  document.getElementById("toggleAvatarBtn").addEventListener("click", () => {
+    const collection = document.getElementById("avatarCollection");
+    const settings = document.getElementById("settingsSection");
 
-  if (collection.classList.contains("hidden")) {
-    collection.classList.remove("hidden");
-    settings.classList.add("hidden");
-  } else {
-    collection.classList.add("hidden");
-    settings.classList.remove("hidden");
-  }
-});
+    if (collection.classList.contains("hidden")) {
+      collection.classList.remove("hidden");
+      settings.classList.add("hidden");
+    } else {
+      collection.classList.add("hidden");
+      settings.classList.remove("hidden");
+    }
+  });
 
   const firebaseConfig = {
     apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
@@ -147,31 +144,43 @@ document.getElementById("toggleAvatarBtn").addEventListener("click", () => {
   const userNameEl = document.getElementById("userName");
   const nameInput = document.getElementById("name");
   const gradeInput = document.getElementById("grade");
-const uid = localStorage.getItem("currentUID");
+  const loginCountEl = document.getElementById("loginCount"); // Lấy phần tử hiển thị lượt đăng nhập
+
+  const uid = localStorage.getItem("currentUID");
 
   if (!uid) {
     userNameEl.innerText = "Chào, Khách!";
+    loginCountEl.innerText = ""; // Ẩn lượt đăng nhập cho khách
+    // Ẩn hoặc vô hiệu hóa các phần tử yêu cầu đăng nhập
+    document.getElementById("settingsSection").classList.add("hidden");
+    document.getElementById("toggleAvatarBtn").classList.add("hidden");
+    // Có thể thêm mã để ẩn/thay đổi các nút khác như 'Cửa hàng', 'Cài đặt' nếu muốn
   } else {
-    db.ref("rankings/" + uid).once("value").then(snapshot => {
+    // Lấy dữ liệu từ node 'users/' (đã sửa từ 'rankings/')
+    db.ref("users/" + uid).once("value").then(snapshot => {
       let data = snapshot.val();
 
       if (!data) {
+        // Nếu không có dữ liệu, có thể là tài khoản cũ hoặc lỗi, tạo dữ liệu mặc định
         data = {
           name: "Người dùng",
           grade: "",
           avatar: "ITS.png",
-          createdAt: Date.now()
+          createdAt: Date.now(),
+          loginCount: 0 // Đảm bảo có giá trị mặc định cho loginCount
         };
-        db.ref("rankings/" + uid).set(data);
+        db.ref("users/" + uid).set(data); // Lưu lại dữ liệu mặc định
       }
 
+      // Cập nhật hiển thị tên từ dữ liệu Firebase
+      userNameEl.innerText = "Chào, " + (data.name || "Người dùng") + "!";
+      
+      // Cập nhật lượt đăng nhập
+      const count = data.loginCount || 0;
+      loginCountEl.innerText = "Lượt đăng nhập: " + count;
+
       avatarEl.src = data.selectedItem || data.avatar || "ITS.png";
-      loadUnlockedItems(data.loginCount || 0, data.selectedItem);
-
-userNameEl.innerText = "Chào, " + (data.name || "Người dùng") + "!";
-
-const count = data.loginCount || 0;
-document.getElementById("loginCount").innerText = "Lượt đăng nhập: " + count;
+      loadUnlockedItems(data.loginCount || 0, data.selectedItem); // Sử dụng data.loginCount
 
       nameInput.value = data.name || "";
       gradeInput.value = data.grade || "";
@@ -191,7 +200,8 @@ document.getElementById("loginCount").innerText = "Lượt đăng nhập: " + co
         return;
       }
 
-      db.ref("rankings/" + uid).update({
+      // Cập nhật dữ liệu vào node 'users/' (đã sửa từ 'rankings/')
+      db.ref("users/" + uid).update({
         name: name,
         grade: grade,
         timestamp: Date.now()
@@ -203,71 +213,76 @@ document.getElementById("loginCount").innerText = "Lượt đăng nhập: " + co
     auth.signOut().then(() => {
       localStorage.removeItem("playerName");
       localStorage.removeItem("currentUID");
-      window.location.href = "index.html";
+      window.location.href = "login.html"; // Chuyển hướng về login.html sau khi đăng xuất
     });
   }
+
   // Hiển thị các vật phẩm đã mở khóa và cho phép chọn lại
-const collectionEl = document.getElementById("itemCollection");
-const unlockThresholds = [];
-for (let i = 1; i <= 30; i++) {
-  unlockThresholds.push(i * 10);
-}
+  const collectionEl = document.getElementById("itemCollection");
+  const unlockThresholds = [];
+  for (let i = 1; i <= 30; i++) {
+    unlockThresholds.push(i * 10);
+  }
 
-function loadUnlockedItems(count, selectedItem) {
-  collectionEl.innerHTML = "";
-  // Thêm ảnh mặc định vào đầu danh sách
-const defaultImg = document.createElement("img");
-defaultImg.src = "ITS.png";
-defaultImg.alt = "Mặc định";
-defaultImg.className = `cursor-pointer border-4 rounded w-20 h-20 object-cover transition duration-200 ${
-  selectedItem === defaultImg.src ? "border-green-500" : "border-transparent"
-}`;
+  function loadUnlockedItems(count, selectedItem) {
+    collectionEl.innerHTML = "";
+    // Thêm ảnh mặc định vào đầu danh sách
+    const defaultImg = document.createElement("img");
+    defaultImg.src = "ITS.png";
+    defaultImg.alt = "Mặc định";
+    defaultImg.className = `cursor-pointer border-4 rounded w-20 h-20 object-cover transition duration-200 ${
+      selectedItem === defaultImg.src || !selectedItem ? "border-green-500" : "border-transparent"
+    }`; // Nếu không có selectedItem, mặc định ITS.png là được chọn
 
-defaultImg.onclick = () => {
-  db.ref("rankings/" + uid).update({
-    selectedItem: "ITS.png"
-  }).then(() => {
-    avatarEl.src = "ITS.png";
-    alert("Đã chuyển về avatar mặc định!");
-  });
-};
-
-collectionEl.appendChild(defaultImg);
-
-
-  unlockThresholds.forEach((threshold, index) => {
-    const itemIndex = index + 1;
-    if (count >= threshold) {
-      const img = document.createElement("img");
-      img.src = `item${itemIndex}.png`;
-      img.alt = `Item ${itemIndex}`;
-      img.className = `cursor-pointer border-4 rounded w-20 h-20 object-cover transition duration-200 ${
-  selectedItem === img.src ? "border-green-500" : "border-transparent"
-}`;
+    defaultImg.onclick = () => {
+      db.ref("users/" + uid).update({ // Sửa từ 'rankings/' sang 'users/'
+        selectedItem: "ITS.png"
+      }).then(() => {
+        avatarEl.src = "ITS.png";
+        alert("Đã chuyển về avatar mặc định!");
+        // Cập nhật lại border của ảnh được chọn
+        loadUnlockedItems(count, "ITS.png"); // Gọi lại để cập nhật border
+      });
+    };
+    collectionEl.appendChild(defaultImg);
 
 
-      img.onclick = () => {
-        // Cập nhật lại avatar khi click
-        db.ref("rankings/" + uid).update({
-          selectedItem: img.src
-        }).then(() => {
-          avatarEl.src = img.src;
-          alert("Đã chọn lại avatar từ kho sưu tập!");
-        });
-      };
+    unlockThresholds.forEach((threshold, index) => {
+      const itemIndex = index + 1;
+      if (count >= threshold) {
+        const img = document.createElement("img");
+        img.src = `item${itemIndex}.png`;
+        img.alt = `Item ${itemIndex}`;
+        img.className = `cursor-pointer border-4 rounded w-20 h-20 object-cover transition duration-200 ${
+          selectedItem === img.src ? "border-green-500" : "border-transparent"
+        }`;
 
-      collectionEl.appendChild(img);
-    }
-  });
-}
+
+        img.onclick = () => {
+          // Cập nhật lại avatar khi click
+          db.ref("users/" + uid).update({ // Sửa từ 'rankings/' sang 'users/'
+            selectedItem: img.src
+          }).then(() => {
+            avatarEl.src = img.src;
+            alert("Đã chọn lại avatar từ kho sưu tập!");
+            // Cập nhật lại border của ảnh được chọn
+            loadUnlockedItems(count, img.src); // Gọi lại để cập nhật border
+          });
+        };
+
+        collectionEl.appendChild(img);
+      }
+    });
+  }
 
 </script>
-<script>
-  document.getElementById("menuBtn").addEventListener("click", () => {
-    const sidebar = document.getElementById("sidebar");
-    sidebar.classList.toggle("hidden");
-  });
-</script>
+<!-- <script>
+  // Script này bị lặp lại, hãy xóa bỏ script này và giữ lại script trên
+  // document.getElementById("menuBtn").addEventListener("click", () => {
+  //   const sidebar = document.getElementById("sidebar");
+  //   sidebar.classList.toggle("hidden");
+  // });
+</script> -->
 
 </body>
 </html>

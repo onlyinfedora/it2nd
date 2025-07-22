@@ -718,7 +718,7 @@
       // If no user data or account deleted/disabled, prevent login
       if (!userData || userData?.deleted || userData?.disabled) {
         errorDiv.textContent = "Tài khoản không tồn tại hoặc đã bị khóa/xóa.";
-        await auth.signOut();
+        await auth.signOut(); // Sign out unauthorized user
         return;
       }
 
@@ -729,8 +729,25 @@
         container.classList.remove("active"); // Ensure other forms are hidden
         document.getElementById('otpEmailDisplay').value = email; // Pre-fill email in OTP form
         document.getElementById('otpError').textContent = 'Vui lòng nhập mã OTP đã gửi đến email của bạn.'; // Guide user
-        await auth.signOut(); // Sign out unverified user to prevent partial login state
-        return;
+        
+        // Generate and send OTP here if email is not verified
+        const otp = Math.floor(100000 + Math.random() * 900000).toString();
+        const otpExpiration = Date.now() + 5 * 60 * 1000; // OTP expires in 5 minutes
+
+        await db.ref('users/' + uid).update({
+          otp: otp,
+          otpExpiration: otpExpiration
+        });
+
+        const templateParams = {
+          to_name: userData.name || email.split('@')[0],
+          to_email: email,
+          otp_code: otp,
+        };
+        await emailjs.send(emailJsServiceId, emailJsTemplateId, templateParams);
+
+        // DO NOT signOut() here. Keep the user authenticated so auth.currentUser is available.
+        return; // Prevent further execution of the sign-in success path
       }
       // --- Kết thúc thay đổi ---
 
@@ -767,8 +784,8 @@
       try {
           const user = auth.currentUser;
           if (!user) {
-              errorDiv.textContent = 'Lỗi: Không tìm thấy người dùng hiện tại. Vui lòng đăng ký lại.';
-              container.classList.remove("otp-active");
+              errorDiv.textContent = 'Lỗi: Không tìm thấy người dùng hiện tại. Vui lòng đăng nhập lại.';
+              container.classList.remove("otp-active"); // Hide OTP form
               container.classList.remove("active"); // Go back to sign-in tab
               return;
           }
@@ -793,13 +810,16 @@
           if (enteredOtp === userData.otp) {
               // OTP is correct and not expired
               await userRef.update({ emailVerified: true, otp: null, otpExpiration: null }); // Mark as verified and clear OTP
-              errorDiv.textContent = 'Xác minh thành công! Bạn có thể đăng nhập ngay bây giờ.';
+              errorDiv.textContent = 'Xác minh thành công! Đang chuyển hướng...';
               document.getElementById('otpInput').value = ''; // Clear OTP input
               document.getElementById('otpEmailDisplay').value = ''; // Clear email display
 
-              // Redirect to sign-in tab and clear OTP form
-              container.classList.remove("otp-active");
-              container.classList.remove("active"); // Ensure it's on sign-in tab (if sign-in was origin)
+              // After successful verification, log user in and redirect to home.html
+              // This part ensures seamless login after OTP, whether from signup or unverified signin
+              const verifiedUserData = (await userRef.once('value')).val(); // Re-fetch user data to ensure latest score/name
+              localStorage.setItem('playerName', verifiedUserData.name || user.email.split('@')[0]);
+              localStorage.setItem('currentUID', user.uid);
+              window.location.href = "home.html";
               
           } else {
               errorDiv.textContent = 'Mã OTP không đúng. Vui lòng thử lại.';
@@ -819,7 +839,7 @@
       try {
           const user = auth.currentUser;
           if (!user) {
-              errorDiv.textContent = 'Lỗi: Không tìm thấy người dùng. Vui lòng đăng ký lại.';
+              errorDiv.textContent = 'Lỗi: Không tìm thấy người dùng. Vui lòng đăng nhập lại.';
               container.classList.remove("otp-active");
               container.classList.remove("active");
               return;
