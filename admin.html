@@ -20,7 +20,6 @@
 
   <nav class="bg-white shadow p-4 flex space-x-4">
     <button onclick="showTab('users', event)" class="tab-btn font-semibold text-blue-600">👤 Quản lý người dùng</button>
-    <button onclick="showTab('notifications', event)" class="tab-btn text-gray-700 hover:text-blue-600">🔔 Gửi thông báo</button>
   </nav>
 
   <main class="p-6">
@@ -55,16 +54,6 @@
         <tbody id="userTable"></tbody>
       </table>
     </div>
-
-    <div id="tab-notifications" class="hidden">
-      <h2 class="text-2xl font-semibold mb-4">Gửi thông báo</h2>
-      <form id="notifyForm" class="space-y-4 mb-6">
-        <textarea id="notifyText" placeholder="Nhập thông báo..." class="w-full p-3 border rounded"></textarea>
-        <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">Gửi</button>
-      </form>
-      <h3 class="text-xl font-semibold mb-2">Lịch sử thông báo</h3>
-      <div id="notifyList" class="space-y-4"></div>
-    </div>
   </main>
 
   <script>
@@ -81,21 +70,19 @@
 
     function showTab(tab, event) {
       document.getElementById("tab-users").classList.add("hidden");
-      document.getElementById("tab-notifications").classList.add("hidden");
+      // Removed the line for hiding notifications tab
       document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("font-semibold", "text-blue-600"));
       document.getElementById("tab-" + tab).classList.remove("hidden");
-      // Kiểm tra event.target để tránh lỗi nếu hàm được gọi trực tiếp mà không phải từ click
       if (event && event.target) {
         event.target.classList.add("font-semibold", "text-blue-600");
       } else {
-        // Fallback nếu không có event (ví dụ: khi tải trang lần đầu)
         document.querySelector(`.tab-btn[onclick*="${tab}"]`).classList.add("font-semibold", "text-blue-600");
       }
     }
 
-    // Hàm để thoát các ký tự HTML đặc biệt
+    // Function to escape special HTML characters (kept for general good practice, though less critical now for notifications)
     function escapeHTML(str) {
-      if (typeof str !== 'string') return str; // Đảm bảo đầu vào là chuỗi
+      if (typeof str !== 'string') return str;
       const div = document.createElement('div');
       div.appendChild(document.createTextNode(str));
       return div.innerHTML;
@@ -107,12 +94,12 @@
         return;
       }
 
-      // Mặc định hiển thị tab người dùng khi tải trang
+      // Default to displaying the user tab when the page loads
       showTab('users'); 
 
       function renderUsers(filter = "") {
         const table = document.getElementById("userTable");
-        table.innerHTML = ""; // Xóa nội dung cũ một lần duy nhất
+        table.innerHTML = "";
 
         let totalUsers = 0;
         let totalLogins = 0;
@@ -132,24 +119,23 @@
           const grade = user.grade?.toString();
           if (countGrades.hasOwnProperty(grade)) countGrades[grade]++;
 
-          // Tạo hàng và ô riêng biệt để chèn textContent
           const row = document.createElement('tr');
 
           const nameCell = document.createElement('td');
           nameCell.className = "border px-4 py-2";
-          nameCell.textContent = user.name || "Khách"; // Sử dụng textContent
+          nameCell.textContent = user.name || "Khách";
 
           const gradeCell = document.createElement('td');
           gradeCell.className = "border px-4 py-2";
-          gradeCell.textContent = grade ? "Khối " + grade : "Chưa chọn"; // Sử dụng textContent
+          gradeCell.textContent = grade ? "Khối " + grade : "Chưa chọn";
 
           const loginCountCell = document.createElement('td');
           loginCountCell.className = "border px-4 py-2";
-          loginCountCell.textContent = user.loginCount || 0; // Sử dụng textContent
+          loginCountCell.textContent = user.loginCount || 0;
 
           const lastLoginCell = document.createElement('td');
           lastLoginCell.className = "border px-4 py-2";
-          lastLoginCell.textContent = last; // Sử dụng textContent
+          lastLoginCell.textContent = last;
 
           const actionCell = document.createElement('td');
           actionCell.className = "border px-4 py-2";
@@ -190,7 +176,7 @@
       document.getElementById("searchInput").addEventListener("input", e => renderUsers(e.target.value));
     });
 
-   function renderPieChart(counts) {
+    function renderPieChart(counts) {
       const canvas = document.getElementById("gradeChart");
       if (!canvas) return;
 
@@ -218,13 +204,13 @@
             label: "Số học sinh",
             data: data,
             backgroundColor: [
-              "#60A5FA", // xanh dương
-              "#FBBF24", // vàng
-              "#34D399", // xanh lá
-              "#F87171", // đỏ hồng
-              "#A78BFA", // tím
-              "#F472B6", // hồng
-              "#4ADE80", // xanh lục
+              "#60A5FA", // Blue
+              "#FBBF24", // Yellow
+              "#34D399", // Green
+              "#F87171", // Red-pink
+              "#A78BFA", // Purple
+              "#F472B6", // Pink
+              "#4ADE80", // Light green
             ]
           }]
         },
@@ -258,66 +244,6 @@
         localStorage.removeItem("currentUID");
         window.location.href = "index.html";
       });
-    }
-
-    // Gửi thông báo
-    const notifyForm = document.getElementById("notifyForm");
-    const notifyList = document.getElementById("notifyList");
-
-    notifyForm.addEventListener("submit", e => {
-      e.preventDefault();
-      const text = document.getElementById("notifyText").value.trim();
-      const timestamp = Date.now();
-
-      if (!text) {
-        alert("Vui lòng nhập nội dung.");
-        return;
-      }
-
-      const notifyData = {
-        type: "text",
-        content: text,
-        timestamp
-      };
-
-      db.ref("notifications").push(notifyData);
-      notifyForm.reset();
-    });
-
-    db.ref("notifications").on("value", snap => {
-      notifyList.innerHTML = ""; // Xóa nội dung cũ một lần duy nhất
-      const data = snap.val() || {};
-      Object.entries(data).reverse().forEach(([key, val]) => {
-        const time = new Date(val.timestamp).toLocaleString("vi-VN");
-
-        // Tạo phần tử div riêng biệt
-        const notificationDiv = document.createElement('div');
-        notificationDiv.className = "bg-white p-4 rounded shadow";
-
-        const contentParagraph = document.createElement('p');
-        contentParagraph.textContent = val.content; // Sử dụng textContent
-
-        const timeDiv = document.createElement('div');
-        timeDiv.className = "text-sm text-gray-500 mb-1";
-        timeDiv.textContent = `📅 ${time}`; // Sử dụng textContent
-
-        const deleteButton = document.createElement('button');
-        deleteButton.className = "text-red-500 hover:underline text-sm";
-        deleteButton.textContent = "Xóa";
-        deleteButton.onclick = () => deleteNotification(key);
-
-        notificationDiv.appendChild(contentParagraph);
-        notificationDiv.appendChild(timeDiv);
-        notificationDiv.appendChild(deleteButton);
-
-        notifyList.appendChild(notificationDiv);
-      });
-    });
-
-    function deleteNotification(key) {
-      if (confirm("Bạn có chắc muốn xóa thông báo này?")) {
-        db.ref("notifications/" + key).remove();
-      }
     }
   </script>
 </body>
