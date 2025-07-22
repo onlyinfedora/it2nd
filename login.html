@@ -305,6 +305,48 @@
     }
 
 
+    /* New styles for OTP verification form */
+    .form-container.verify-otp {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%; /* Take full width */
+      height: 100%;
+      background-color: #2a2a2a;
+      display: none; /* Hidden by default */
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 10; /* Make sure it's above other forms when active */
+      transition: opacity 0.7s ease-in-out;
+      padding: 0 50px;
+    }
+
+    .form-container.verify-otp.active {
+      display: flex; /* Show when active */
+      opacity: 1;
+    }
+
+    /* Adjust existing form-container to accommodate OTP form */
+    .form-container.sign-in,
+    .form-container.sign-up {
+        transition: transform 0.7s ease-in-out, opacity 0.7s ease-in-out, z-index 0.7s ease-in-out;
+    }
+
+    /* Ensure only one form is visible at a time */
+    .container:not(.otp-active) .form-container.verify-otp {
+        display: none;
+    }
+    .container.otp-active .form-container.verify-otp {
+        display: flex;
+    }
+    .container.otp-active .form-container.sign-in,
+    .container.otp-active .form-container.sign-up,
+    .container.otp-active .toggle-container {
+        display: none; /* Hide other elements when OTP is active */
+    }
+
+
     /* --- Responsive adjustments (kept similar structure, adapted new styles) --- */
     @media (max-width: 768px) {
       .container {
@@ -369,8 +411,7 @@
       /* Hide one form and show the other based on active class for mobile */
       .form-container.sign-up { display: none; }
       .container.active .form-container.sign-up { display: flex; }
-      .container.active .form-container.sign-in { display: none; }
-      .form-container.sign-in { display: flex; }
+      .container.active .form-container.sign-in { display: flex; } /* Ensure sign-in also flexes when active */
 
       /* Adjust text sizes for mobile */
       .container h1 { font-size: 28px; margin-bottom: 20px;}
@@ -383,6 +424,15 @@
       /* Show mobile toggle buttons on small screens */
       .mobile-toggle-button {
           display: block;
+      }
+      /* Mobile specific adjustments for OTP form */
+      .form-container.verify-otp {
+          position: relative;
+          padding: 0 20px;
+          min-height: 450px; /* Ensure enough height for content */
+      }
+      .container.otp-active .form-container.verify-otp {
+          height: 100%; /* Take full height on mobile */
       }
     }
     @media (max-width: 480px) {
@@ -450,6 +500,20 @@
         </button>
       </form>
     </div>
+
+    <div class="form-container verify-otp">
+      <form id="otpVerificationForm">
+        <h1>Xác minh Email</h1>
+        <p>Một mã OTP đã được gửi đến email của bạn. Vui lòng nhập mã để xác minh.</p>
+        <input type="email" id="otpEmailDisplay" placeholder="Email của bạn" readonly style="background-color: #3a3a3a; cursor: not-allowed;">
+        <input type="text" id="otpInput" placeholder="Nhập mã OTP (6 chữ số)">
+        <button type="submit"><span>Xác minh OTP</span></button>
+        <div id="otpError" class="error-message"></div>
+        <p style="margin-top: 15px; font-size: 13px; color: #b0b0b0;">
+          Chưa nhận được mã? <a href="#" id="resendOtp" style="color: #00FFFF; text-decoration: none;">Gửi lại</a>
+        </p>
+      </form>
+    </div>
     <div class="toggle-container">
       <div class="toggle">
         <div class="toggle-panel toggle-left">
@@ -469,6 +533,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
 
   <script>
   const firebaseConfig = {
@@ -484,6 +549,11 @@
   const auth = firebase.auth();
   const db  = firebase.database();
 
+  // EmailJS initialization
+  emailjs.init("k926p7rixcUs3_szR"); // Public Key của bạn
+  const emailJsServiceId = "itsecondary";
+  const emailJsTemplateId = "its";
+
   const container = document.getElementById('container');
   const signUpButton = document.getElementById('signUp'); // Desktop toggle button
   const signInButton = document.getElementById('signIn'); // Desktop toggle button
@@ -494,17 +564,33 @@
 
 
   // Desktop toggle functionality (remains unchanged)
-  signUpButton.addEventListener('click', () => container.classList.add("active"));
-  signInButton.addEventListener('click', () => container.classList.remove("active"));
+  signUpButton.addEventListener('click', () => {
+    container.classList.add("active");
+    container.classList.remove("otp-active"); // Ensure OTP form is hidden
+  });
+  signInButton.addEventListener('click', () => {
+    container.classList.remove("active");
+    container.classList.remove("otp-active"); // Ensure OTP form is hidden
+  });
 
   // Mobile toggle functionality
-  mobileSignUpToggle.addEventListener('click', () => container.classList.add("active"));
-  mobileSignInToggle.addEventListener('click', () => container.classList.remove("active"));
+  mobileSignUpToggle.addEventListener('click', () => {
+    container.classList.add("active");
+    container.classList.remove("otp-active"); // Ensure OTP form is hidden
+  });
+  mobileSignInToggle.addEventListener('click', () => {
+    container.classList.remove("active");
+    container.classList.remove("otp-active"); // Ensure OTP form is hidden
+  });
 
 
   // Get all input fields within the forms for keyboard handling
   const signInInputs = document.querySelectorAll('#signInForm input');
   const signUpInputs = document.querySelectorAll('#signUpForm input');
+  // Include OTP input in keyboard handling
+  const otpInput = document.getElementById('otpInput');
+  const otpEmailDisplay = document.getElementById('otpEmailDisplay');
+
 
   // Function to add the class when an input is focused
   function handleFocus() {
@@ -515,7 +601,9 @@
   function handleBlur() {
       setTimeout(() => {
           const anyInputFocused = Array.from(signInInputs).some(input => document.activeElement === input) ||
-                                 Array.from(signUpInputs).some(input => document.activeElement === input);
+                                 Array.from(signUpInputs).some(input => document.activeElement === input) ||
+                                 (otpInput && document.activeElement === otpInput) ||
+                                 (otpEmailDisplay && document.activeElement === otpEmailDisplay); // Check OTP inputs too
           if (!anyInputFocused) {
               container.classList.remove('keyboard-active');
           }
@@ -532,6 +620,16 @@
       input.addEventListener('focus', handleFocus);
       input.addEventListener('blur', handleBlur);
   });
+
+  // Attach event listeners for OTP inputs if they exist
+  if (otpInput) {
+      otpInput.addEventListener('focus', handleFocus);
+      otpInput.addEventListener('blur', handleBlur);
+  }
+  if (otpEmailDisplay) {
+      otpEmailDisplay.addEventListener('focus', handleFocus);
+      otpEmailDisplay.addEventListener('blur', handleBlur);
+  }
 
 
   document.getElementById('signUpForm').onsubmit = async function(e) {
@@ -551,18 +649,49 @@
       const user = cred.user; // Get the user object
       const uid = user.uid;
 
-      // Send email verification
-      await user.sendEmailVerification(); 
+      // --- Bắt đầu phần thay đổi cho OTP ---
+      const otp = Math.floor(100000 + Math.random() * 900000).toString(); // Generate 6-digit OTP
+      const otpExpiration = Date.now() + 5 * 60 * 1000; // OTP expires in 5 minutes (5 minutes * 60 seconds * 1000 milliseconds)
 
-      await db.ref('rankings/' + uid).update({
-        name,
+      // Save user data, OTP and expiration to Firebase Database
+      await db.ref('users/' + uid).set({ // Using .set() or .update() depending on if you want to overwrite or just update
+        name: name,
+        email: email,
         score: 0,
-        timestamp: Date.now()
+        timestamp: Date.now(),
+        otp: otp,
+        otpExpiration: otpExpiration,
+        emailVerified: false // Mark as unverified initially
       });
-      container.classList.remove("active"); // Switch back to sign-in after successful registration
-      errorDiv.textContent = 'Đăng ký thành công! Vui lòng kiểm tra email để xác minh tài khoản.'; // Inform user to verify email
+
+      // Send OTP via EmailJS
+      const templateParams = {
+        to_name: name,
+        to_email: email,
+        otp_code: otp,
+      };
+
+      await emailjs.send(emailJsServiceId, emailJsTemplateId, templateParams);
+
+      // Hide signup/signin forms and show OTP verification form
+      container.classList.add("otp-active"); // Add new class to show OTP form
+      container.classList.remove("active"); // Ensure it's not trying to switch between sign-in/up tabs
+      document.getElementById('otpEmailDisplay').value = email; // Display user's email
+
+      errorDiv.textContent = ''; // Clear previous errors
+      document.getElementById('otpError').textContent = 'Đăng ký thành công! Một mã OTP đã được gửi đến email của bạn.'; // Inform user to check email
+
+      // Clean up inputs
+      document.getElementById('emailSignUp').value = '';
+      document.getElementById('passwordSignUp').value = '';
+      document.getElementById('displayName').value = '';
+
     } catch (err) {
       errorDiv.textContent = err.message;
+      // Optionally, delete user if OTP sending fails to avoid unverified accounts
+      // if (auth.currentUser) { // Only delete if a user object was actually created
+      //     await auth.currentUser.delete();
+      // }
     }
   };
 
@@ -582,26 +711,33 @@
       const user = cred.user; // Get the user object
       const uid = user.uid;
 
-      // Check if email is verified
-      if (!user.emailVerified) {
-        errorDiv.textContent = "Vui lòng xác minh email của bạn trước khi đăng nhập.";
-        await auth.signOut(); // Sign out unverified user
-        return;
-      }
-
-      const snap = await db.ref('rankings/' + uid).once('value');
+      // Fetch user data from 'users' node
+      const snap = await db.ref('users/' + uid).once('value');
       let userData = snap.val();
 
-      // Nếu không có dữ liệu người dùng, hoặc tài khoản đã bị xóa/vô hiệu hóa, ngăn đăng nhập
+      // If no user data or account deleted/disabled, prevent login
       if (!userData || userData?.deleted || userData?.disabled) {
         errorDiv.textContent = "Tài khoản không tồn tại hoặc đã bị khóa/xóa.";
-        await auth.signOut(); // Đăng xuất để đảm bảo
+        await auth.signOut();
         return;
       }
 
-      const current = userData?.score || 0;
-      await db.ref('rankings/' + uid).update({
-        score: current + 1,
+      // --- Bắt đầu thay đổi cho kiểm tra xác minh email từ DB ---
+      if (!userData.emailVerified) {
+        errorDiv.textContent = "Vui lòng xác minh email của bạn trước khi đăng nhập. Một mã OTP đã được gửi đến email của bạn.";
+        container.classList.add("otp-active"); // Show OTP form
+        container.classList.remove("active"); // Ensure other forms are hidden
+        document.getElementById('otpEmailDisplay').value = email; // Pre-fill email in OTP form
+        document.getElementById('otpError').textContent = 'Vui lòng nhập mã OTP đã gửi đến email của bạn.'; // Guide user
+        await auth.signOut(); // Sign out unverified user to prevent partial login state
+        return;
+      }
+      // --- Kết thúc thay đổi ---
+
+      // Update score (assuming 'rankings' is now 'users' for user data)
+      const currentScore = userData?.score || 0;
+      await db.ref('users/' + uid).update({
+        score: currentScore + 1,
         timestamp: Date.now()
       });
 
@@ -613,6 +749,107 @@
       errorDiv.textContent = err.message;
     }
   };
+
+  // OTP Verification Logic
+  document.getElementById('otpVerificationForm').onsubmit = async function(e) {
+      e.preventDefault();
+      const enteredOtp = document.getElementById('otpInput').value.trim();
+      const userEmail = document.getElementById('otpEmailDisplay').value.trim(); // Get email from display
+
+      const errorDiv = document.getElementById('otpError');
+      errorDiv.textContent = ''; // Clear previous errors
+
+      if (!enteredOtp) {
+          errorDiv.textContent = 'Vui lòng nhập mã OTP.';
+          return;
+      }
+
+      try {
+          const user = auth.currentUser;
+          if (!user) {
+              errorDiv.textContent = 'Lỗi: Không tìm thấy người dùng hiện tại. Vui lòng đăng ký lại.';
+              container.classList.remove("otp-active");
+              container.classList.remove("active"); // Go back to sign-in tab
+              return;
+          }
+
+          // Fetch OTP and expiration from Firebase
+          const userRef = db.ref('users/' + user.uid);
+          const snapshot = await userRef.once('value');
+          const userData = snapshot.val();
+
+          if (!userData || !userData.otp || !userData.otpExpiration) {
+              errorDiv.textContent = 'Lỗi: Không tìm thấy mã OTP hoặc đã hết hạn. Vui lòng yêu cầu gửi lại.';
+              return;
+          }
+
+          if (Date.now() > userData.otpExpiration) {
+              errorDiv.textContent = 'Mã OTP đã hết hạn. Vui lòng yêu cầu gửi lại.';
+              // Clear OTP data in DB
+              await userRef.update({ otp: null, otpExpiration: null });
+              return;
+          }
+
+          if (enteredOtp === userData.otp) {
+              // OTP is correct and not expired
+              await userRef.update({ emailVerified: true, otp: null, otpExpiration: null }); // Mark as verified and clear OTP
+              errorDiv.textContent = 'Xác minh thành công! Bạn có thể đăng nhập ngay bây giờ.';
+              document.getElementById('otpInput').value = ''; // Clear OTP input
+              document.getElementById('otpEmailDisplay').value = ''; // Clear email display
+
+              // Redirect to sign-in tab and clear OTP form
+              container.classList.remove("otp-active");
+              container.classList.remove("active"); // Ensure it's on sign-in tab (if sign-in was origin)
+              
+          } else {
+              errorDiv.textContent = 'Mã OTP không đúng. Vui lòng thử lại.';
+          }
+      } catch (err) {
+          errorDiv.textContent = err.message;
+      }
+  };
+
+  // Resend OTP logic
+  document.getElementById('resendOtp').addEventListener('click', async function(e) {
+      e.preventDefault();
+      const userEmail = document.getElementById('otpEmailDisplay').value.trim();
+      const errorDiv = document.getElementById('otpError');
+      errorDiv.textContent = 'Đang gửi lại mã OTP...';
+
+      try {
+          const user = auth.currentUser;
+          if (!user) {
+              errorDiv.textContent = 'Lỗi: Không tìm thấy người dùng. Vui lòng đăng ký lại.';
+              container.classList.remove("otp-active");
+              container.classList.remove("active");
+              return;
+          }
+
+          const otp = Math.floor(100000 + Math.random() * 900000).toString(); // Generate new OTP
+          const otpExpiration = Date.now() + 5 * 60 * 1000; // New expiration time
+
+          // Update OTP in Firebase
+          await db.ref('users/' + user.uid).update({
+              otp: otp,
+              otpExpiration: otpExpiration
+          });
+
+          // Send new OTP via EmailJS
+          // Fetch name from DB if available, otherwise use part of email
+          const userName = (await db.ref('users/' + user.uid + '/name').once('value')).val() || userEmail.split('@')[0];
+          const templateParams = {
+              to_name: userName,
+              to_email: userEmail,
+              otp_code: otp,
+          };
+
+          await emailjs.send(emailJsServiceId, emailJsTemplateId, templateParams);
+          errorDiv.textContent = 'Mã OTP mới đã được gửi. Vui lòng kiểm tra email của bạn.';
+      } catch (err) {
+          errorDiv.textContent = 'Không thể gửi lại mã OTP: ' + err.message;
+      }
+  });
+
 
   function guestAccess() {
     const confirmGuest = confirm("Nếu bạn không đăng nhập thì sẽ không có Bài tập.\nBạn có muốn tiếp tục?");
