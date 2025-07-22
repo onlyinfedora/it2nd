@@ -97,7 +97,7 @@
       // Default to displaying the user tab when the page loads
       showTab('users'); 
 
-      function renderUsers(filter = "") {
+      async function renderUsers(filter = "") {
         const table = document.getElementById("userTable");
         table.innerHTML = "";
 
@@ -108,7 +108,16 @@
         for (const uid in allUsers) {
           const user = allUsers[uid];
           if (user.deleted) continue;
-          if (!user.name?.toLowerCase().includes(filter.toLowerCase())) continue;
+          let name = user.name;
+if (!name) {
+  // Nếu không có name trong rankings, lấy từ users
+  const userSnap = await db.ref("users/" + uid + "/name").once("value");
+  name = userSnap.val() || "Không tên";
+  // Cập nhật lại vào rankings để lần sau không cần truy vấn nữa
+  await db.ref("rankings/" + uid + "/name").set(name);
+}
+
+if (!name.toLowerCase().includes(filter.toLowerCase())) continue;
 
           totalUsers++;
           totalLogins += user.loginCount || 0;
@@ -123,7 +132,7 @@
 
           const nameCell = document.createElement('td');
           nameCell.className = "border px-4 py-2";
-          nameCell.textContent = user.name || "Khách";
+          nameCell.textContent = name;
 
           const gradeCell = document.createElement('td');
           gradeCell.className = "border px-4 py-2";

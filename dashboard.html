@@ -152,7 +152,7 @@ const uid = localStorage.getItem("currentUID");
   if (!uid) {
     userNameEl.innerText = "Chào, Khách!";
   } else {
-    db.ref("rankings/" + uid).once("value").then(snapshot => {
+    db.ref("users/" + uid).once("value").then(snapshot => {
       let data = snapshot.val();
 
       if (!data) {
@@ -166,12 +166,17 @@ const uid = localStorage.getItem("currentUID");
       }
 
       avatarEl.src = data.selectedItem || data.avatar || "ITS.png";
-      loadUnlockedItems(data.loginCount || 0, data.selectedItem);
+      userNameEl.innerText = "Chào, " + (data.name || "Người dùng") + "!";
+nameInput.value = data.name || "";
+gradeInput.value = data.grade || "";
 
-userNameEl.innerText = "Chào, " + (data.name || "Người dùng") + "!";
+// Lấy loginCount từ rankings
+db.ref("rankings/" + uid + "/loginCount").once("value").then(snap => {
+  const count = snap.val() || 0;
+  document.getElementById("loginCount").innerText = "Lượt đăng nhập: " + count;
+  loadUnlockedItems(count, data.selectedItem);
+});
 
-const count = data.loginCount || 0;
-document.getElementById("loginCount").innerText = "Lượt đăng nhập: " + count;
 
       nameInput.value = data.name || "";
       gradeInput.value = data.grade || "";
