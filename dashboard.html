@@ -152,8 +152,9 @@ const uid = localStorage.getItem("currentUID");
   if (!uid) {
     userNameEl.innerText = "Chào, Khách!";
   } else {
-    db.ref("users/" + uid).once("value").then(snapshot => {
-      let data = snapshot.val();
+    db.ref("rankings/" + uid).once("value").then(snapshot => {
+  let data = snapshot.val();
+
 
       if (!data) {
         data = {
