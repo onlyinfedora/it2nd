@@ -168,7 +168,7 @@
         requestAnimationFrame(() => renderPieChart(countGrades));
       }
 
-      db.ref("users").on("value", snap => {
+      db.ref("rankings").on("value", snap => {
         allUsers = snap.val() || {};
         renderUsers();
       });
@@ -229,14 +229,12 @@
     }
 
     function toggleUser(uid, disable) {
-      db.ref("users/" + uid).update({ disabled: disable });
-
+      db.ref("rankings/" + uid).update({ disabled: disable });
     }
 
     function deleteUser(uid) {
       if (confirm("Xóa tài khoản này?")) {
-        db.ref("users/" + uid).update({ deleted: true });
-
+        db.ref("rankings/" + uid).update({ deleted: true });
       }
     }
 
