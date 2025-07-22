@@ -10,7 +10,7 @@
     /* Added Orbitron for a more techy/hầm hố feel */
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
     body {
-      background: linear-gradient(135deg, #0a0a0a, #1a1a1a, #0a0a0a); /* Darker, more intense gradient */ 
+      background: linear-gradient(135deg, #0a0a0a, #1a1a1a, #0a0a0a); /* Darker, more intense gradient */
       background-size: 400% 400%;
       animation: gradientShift 15s ease infinite; /* Slower animation for a smoother feel */
       display: flex;
@@ -548,14 +548,19 @@
 
     try {
       const cred = await auth.createUserWithEmailAndPassword(email, password);
-      const uid = cred.user.uid;
+      const user = cred.user; // Get the user object
+      const uid = user.uid;
+
+      // Send email verification
+      await user.sendEmailVerification(); 
+
       await db.ref('rankings/' + uid).update({
         name,
         score: 0,
         timestamp: Date.now()
       });
       container.classList.remove("active"); // Switch back to sign-in after successful registration
-      errorDiv.textContent = 'Đăng ký thành công! Vui lòng đăng nhập';
+      errorDiv.textContent = 'Đăng ký thành công! Vui lòng kiểm tra email để xác minh tài khoản.'; // Inform user to verify email
     } catch (err) {
       errorDiv.textContent = err.message;
     }
@@ -574,8 +579,16 @@
 
     try {
       const cred = await auth.signInWithEmailAndPassword(email, password);
-      const uid = cred.user.uid;
-      
+      const user = cred.user; // Get the user object
+      const uid = user.uid;
+
+      // Check if email is verified
+      if (!user.emailVerified) {
+        errorDiv.textContent = "Vui lòng xác minh email của bạn trước khi đăng nhập.";
+        await auth.signOut(); // Sign out unverified user
+        return;
+      }
+
       const snap = await db.ref('rankings/' + uid).once('value');
       let userData = snap.val();
 
