@@ -66,6 +66,7 @@
 <p id="loginCount" class="text-sm text-gray-500 mt-1">Lượt đăng nhập: ...</p>
     </div>
     <ul class="space-y-4">
+      <li><a href="thongbao.html" class="text-gray-700 hover:text-blue-700 font-medium">📘 Thông báo</a></li>
       <li>
   <button id="toggleAvatarBtn" class="text-gray-700 hover:text-blue-700 font-medium w-full text-left">
     🖼️ Kho avatar
@@ -208,10 +209,10 @@ document.getElementById("loginCount").innerText = "Lượt đăng nhập: " + co
   }
   // Hiển thị các vật phẩm đã mở khóa và cho phép chọn lại
 const collectionEl = document.getElementById("itemCollection");
-const unlockThresholds = [];
-for (let i = 1; i <= 30; i++) {
-  unlockThresholds.push(i * 10);
-}
+const unlockThresholds = [
+   10, 20, 30, 40, 50, 70, 90, 120, 150,
+  200, 300, 400, 500, 600, 700, 800, 900, 950, 1000
+]; // Item1 tương ứng 10, item20 là 1000
 
 function loadUnlockedItems(count, selectedItem) {
   collectionEl.innerHTML = "";
