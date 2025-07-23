@@ -93,6 +93,22 @@
             overflow-y: auto;
             max-height: 300px;
         }
+
+        /* Custom Notification Styles */
+        #custom-notification-container {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            align-items: flex-end; /* Align notifications to the right */
+        }
+        #custom-notification-container > div {
+            min-width: 200px;
+            max-width: 300px;
+        }
     </style>
 </head>
 <body class="relative text-gray-800">
@@ -104,8 +120,8 @@
             <h1 class="text-3xl font-bold">IT - Secondary</h1>
         </div>
         <button id="mobile-menu-toggle" class="md:hidden text-white text-2xl focus:outline-none">
-    <i class="fas fa-bars"></i>
-</button>
+            <i class="fas fa-bars"></i>
+        </button>
         <nav class="hidden md:flex space-x-6 text-lg">
             <a href="home.html" class="nav-link">Trang chủ</a>
             <a href="khoahoc8.html" class="nav-link">Khóa học</a>
@@ -115,12 +131,12 @@
             <a href="lienhe.html" class="nav-link">Liên hệ</a>
         </nav>
     </header>
-<script>
-    document.getElementById("mobile-menu-toggle").addEventListener("click", function () {
-        const nav = document.querySelector("header nav");
-        nav.classList.toggle("hidden");
-    });
-</script>
+    <script>
+        document.getElementById("mobile-menu-toggle").addEventListener("click", function () {
+            const nav = document.querySelector("header nav");
+            nav.classList.toggle("hidden");
+        });
+    </script>
 
     <div class="flex flex-col md:flex-row p-4">
         <main class="w-full md:w-3/4 p-4 space-y-6" style="margin: 40px auto;">
@@ -158,6 +174,10 @@
             <path d="M0.00,49.98 C150.00,150.00 350.00,-50.00 500.00,49.98 L500.00,150.00 L0.00,150.00 Z" style="stroke: none; fill: rgba(255,255,255,0.4);"></path>
         </svg>
     </div>
+
+    <!-- Custom Notification Container -->
+    <div id="custom-notification-container" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
+
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -167,6 +187,37 @@
             databaseURL: "https://itsy-66bed-default-rtdb.firebaseio.com/",
         };
 
+        // Function to show custom notifications
+        function showCustomNotification(message, type = 'success') {
+            const container = document.getElementById('custom-notification-container');
+            const notification = document.createElement('div');
+            notification.className = `p-4 rounded-lg shadow-md text-white transition-all duration-300 ease-in-out transform translate-x-full opacity-0`;
+
+            if (type === 'success') {
+                notification.classList.add('bg-green-500');
+            } else if (type === 'error') {
+                notification.classList.add('bg-red-500');
+            } else if (type === 'info') {
+                notification.classList.add('bg-blue-500');
+            }
+
+            notification.textContent = message;
+            container.appendChild(notification);
+
+            // Animate in
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full', 'opacity-0');
+                notification.classList.add('translate-x-0', 'opacity-100');
+            }, 50);
+
+            // Animate out and remove
+            setTimeout(() => {
+                notification.classList.remove('translate-x-0', 'opacity-100');
+                notification.classList.add('translate-x-full', 'opacity-0');
+                notification.addEventListener('transitionend', () => notification.remove());
+            }, 3000);
+        }
+
         try {
             const app = initializeApp(firebaseConfig);
             const db = getDatabase(app);
@@ -174,7 +225,7 @@
 
             // Load bài viết từ Firebase
             onValue(ref(db, "forum/post"), (snap) => {
-                postList.innerHTML = "";
+                postList.innerHTML = ""; // Clear existing posts
                 const posts = snap.val();
                 if (posts) {
                     Object.entries(posts).forEach(([id, post]) => {
@@ -186,43 +237,81 @@
                 }
             }, (error) => {
                 console.error("Lỗi khi tải bài viết:", error);
-                postList.innerHTML = "<p class='text-red-600'>Đã có lỗi xảy ra khi tải bài viết. Vui lòng thử lại sau.</p>";
+                showCustomNotification("Đã có lỗi xảy ra khi tải bài viết. Vui lòng thử lại sau.", "error");
             });
 
             function createPostElement(id, post) {
                 const div = document.createElement("div");
                 div.className = "post glass p-4 rounded-xl shadow-xl";
                 div.setAttribute("data-aos", "fade-up");
-                div.innerHTML = `
-                    <div class="post-title text-lg font-semibold text-blue-800">${post.title}</div>
-                    <p class="post-content text-gray-600">${post.content}</p>
-                    <p class="post-asker text-sm text-gray-500">Người hỏi: ${post.asker}</p>
-                    <p class="post-class text-sm text-gray-500">Lớp: ${post.class}</p>
-                    <div class="post-actions mt-2">
-                        <button class="btn bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded shadow-lg transition" onclick="toggleReplies('${id}')">Xem trả lời</button>
-                    </div>
-                    <div class="reply-input hidden mt-4" id="reply-input-${id}">
-                        <input type="text" id="reply-title-${id}" placeholder="Tiêu đề trả lời" required class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white/80 mb-4"/>
-                        <textarea id="reply-content-${id}" placeholder="Nội dung trả lời" required class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white/80 mb-4"></textarea>
-                        <button class="btn bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded shadow-lg transition" onclick="addReply('${id}')">Gửi trả lời</button>
-                    </div>
-                    <div class="replies hidden mt-4" id="reply-list-${id}"></div>
+
+                const titleDiv = document.createElement("div");
+                titleDiv.className = "post-title text-lg font-semibold text-blue-800";
+                titleDiv.textContent = post.title; // Sử dụng textContent
+
+                const contentP = document.createElement("p");
+                contentP.className = "post-content text-gray-600";
+                contentP.textContent = post.content; // Sử dụng textContent
+
+                const askerP = document.createElement("p");
+                askerP.className = "post-asker text-sm text-gray-500";
+                askerP.textContent = `Người hỏi: ${post.asker}`; // Sử dụng textContent
+
+                const classP = document.createElement("p");
+                classP.className = "post-class text-sm text-gray-500";
+                classP.textContent = `Lớp: ${post.class}`; // Sử dụng textContent
+
+                const actionsDiv = document.createElement("div");
+                actionsDiv.className = "post-actions mt-2";
+                const viewRepliesBtn = document.createElement("button");
+                viewRepliesBtn.className = "btn bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded shadow-lg transition";
+                viewRepliesBtn.textContent = "Xem trả lời";
+                viewRepliesBtn.onclick = () => toggleReplies(id);
+                actionsDiv.appendChild(viewRepliesBtn);
+
+                const replyInputDiv = document.createElement("div");
+                replyInputDiv.className = "reply-input hidden mt-4";
+                replyInputDiv.id = `reply-input-${id}`;
+                // This innerHTML is for static form elements, which is generally acceptable.
+                replyInputDiv.innerHTML = `
+                    <input type="text" id="reply-title-${id}" placeholder="Tiêu đề trả lời" required class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white/80 mb-4"/>
+                    <textarea id="reply-content-${id}" placeholder="Nội dung trả lời" required class="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white/80 mb-4"></textarea>
+                    <button class="btn bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded shadow-lg transition" onclick="addReply('${id}')">Gửi trả lời</button>
                 `;
+
+                const replyListDiv = document.createElement("div");
+                replyListDiv.className = "replies hidden mt-4";
+                replyListDiv.id = `reply-list-${id}`;
+
+                div.appendChild(titleDiv);
+                div.appendChild(contentP);
+                div.appendChild(askerP);
+                div.appendChild(classP);
+                div.appendChild(actionsDiv);
+                div.appendChild(replyInputDiv);
+                div.appendChild(replyListDiv);
 
                 const repliesRef = ref(db, `forum/post/${id}/replies`);
                 onValue(repliesRef, (snap) => {
-                    const replyList = div.querySelector(`#reply-list-${id}`);
-                    replyList.innerHTML = "";
+                    const currentReplyList = div.querySelector(`#reply-list-${id}`);
+                    currentReplyList.innerHTML = ""; // Clear existing replies safely
                     const replies = snap.val();
                     if (replies) {
                         Object.values(replies).forEach((reply) => {
                             const replyDiv = document.createElement("div");
                             replyDiv.className = "reply glass p-3 rounded-xl shadow mt-2";
-                            replyDiv.innerHTML = `
-                                <div class="reply-title text-md font-semibold text-blue-800">${reply.title}</div>
-                                <div class="reply-content text-gray-600">${reply.content}</div>
-                            `;
-                            replyList.appendChild(replyDiv);
+
+                            const replyTitleDiv = document.createElement("div");
+                            replyTitleDiv.className = "reply-title text-md font-semibold text-blue-800";
+                            replyTitleDiv.textContent = reply.title; // Sử dụng textContent
+
+                            const replyContentDiv = document.createElement("div");
+                            replyContentDiv.className = "reply-content text-gray-600";
+                            replyContentDiv.textContent = reply.content; // Sử dụng textContent
+
+                            replyDiv.appendChild(replyTitleDiv);
+                            replyDiv.appendChild(replyContentDiv);
+                            currentReplyList.appendChild(replyDiv);
                         });
                     }
                 }, (error) => {
@@ -240,7 +329,7 @@
                 const content = document.getElementById("post-content").value.trim();
 
                 if (!asker || !classLevel || !title || !content) {
-                    alert("Vui lòng nhập đầy đủ thông tin!");
+                    showCustomNotification("Vui lòng nhập đầy đủ thông tin!", "error");
                     return;
                 }
 
@@ -253,10 +342,10 @@
                     timestamp: Date.now()
                 }).then(() => {
                     document.getElementById("new-post-form").reset();
-                    alert("Đăng bài thành công!");
+                    showCustomNotification("Đăng bài thành công!", "success");
                 }).catch((error) => {
                     console.error("Lỗi khi đăng bài:", error);
-                    alert("Đã có lỗi xảy ra khi đăng bài. Vui lòng thử lại.");
+                    showCustomNotification("Đã có lỗi xảy ra khi đăng bài. Vui lòng thử lại.", "error");
                 });
             });
 
@@ -275,7 +364,7 @@
                 const content = contentInput.value.trim();
 
                 if (!title || !content) {
-                    alert("Vui lòng nhập đầy đủ tiêu đề và nội dung trả lời!");
+                    showCustomNotification("Vui lòng nhập đầy đủ tiêu đề và nội dung trả lời!", "error");
                     return;
                 }
 
@@ -287,17 +376,17 @@
                 }).then(() => {
                     titleInput.value = "";
                     contentInput.value = "";
-                    alert("Gửi trả lời thành công!");
+                    showCustomNotification("Gửi trả lời thành công!", "success");
                 }).catch((error) => {
                     console.error("Lỗi khi gửi trả lời:", error);
-                    alert("Đã có lỗi xảy ra khi gửi trả lời. Vui lòng thử lại.");
+                    showCustomNotification("Đã có lỗi xảy ra khi gửi trả lời. Vui lòng thử lại.", "error");
                 });
             };
 
             AOS.init();
         } catch (error) {
             console.error("Lỗi khi khởi tạo Firebase:", error);
-            alert("Không thể kết nối với cơ sở dữ liệu. Vui lòng kiểm tra kết nối mạng hoặc cấu hình Firebase.");
+            showCustomNotification("Không thể kết nối với cơ sở dữ liệu. Vui lòng kiểm tra kết nối mạng hoặc cấu hình Firebase.", "error");
         }
     </script>
     <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.7.2/dist/vanilla-tilt.min.js"></script>
@@ -311,3 +400,4 @@
     </script>
 </body>
 </html>
+
