@@ -673,11 +673,26 @@
 
   if (uid) {
     const db = firebase.database();
-    const ref = db.ref("rankings/" + uid + "/loginCount");
-
-    ref.once("value").then(snapshot => {
-      const currentCount = snapshot.val() || 0;
-      ref.set(currentCount + 1);
+    const userRef = db.ref("rankings/" + uid); // Tham chiếu đến node của người dùng
+    userRef.transaction(currentData => {
+      if (currentData) {
+        currentData.loginCount = (currentData.loginCount || 0) + 1;
+        currentData.timestamp = firebase.database.ServerValue.TIMESTAMP; // Cập nhật timestamp hiện tại
+      } else {
+        return {
+          loginCount: 1,
+          timestamp: firebase.database.ServerValue.TIMESTAMP,
+        };
+      }
+      return currentData; // Trả về dữ liệu đã cập nhật để Firebase ghi
+    }, (error, committed, snapshot) => {
+      if (error) {
+        console.error("Lỗi cập nhật dữ liệu người dùng:", error);
+      } else if (!committed) {
+        console.warn("Giao dịch cập nhật dữ liệu người dùng không thành công (có thể do lỗi đồng thời).");
+      } else {
+        console.log("Cập nhật loginCount và timestamp thành công cho UID:", uid);
+      }
     });
   }
 </script>
