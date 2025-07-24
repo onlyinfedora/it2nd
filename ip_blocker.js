@@ -1,58 +1,11 @@
 // ip_blocker.js
 
-// Lấy đối tượng Firestore từ instance Firebase đã được khởi tạo toàn cục
-// Đảm bảo rằng home.html đã khởi tạo firebase.firestore() vào window.firebaseDbFirestore
-const db = window.firebaseDbFirestore;
-
-const BLOCKED_IPS_COLLECTION = "blocked_ips";
-const BLOCKED_IP_CACHE_KEY = "blocked_ips_cache";
-const CACHE_EXPIRATION_MS = 5 * 60 * 1000; // Cache 5 phút
+// Loại bỏ firebaseConfigForIpBlocker và initializeFirebaseForIpBlocker
+// Script này sẽ sử dụng window.firebaseDbFirestore đã được khởi tạo trong home.html
 
 /**
- * Lấy danh sách IP bị chặn từ Firestore hoặc cache.
- * IP bị chặn được lưu dưới dạng ID tài liệu trong bộ sưu tập 'blocked_ips'.
- * @returns {Promise<Set<string>>} Một Set chứa các địa chỉ IP bị chặn.
- */
-async function getBlockedIPs() {
-    console.log("IP_BLOCKER: Fetching blocked IPs from Firestore...");
-    try {
-        // Kiểm tra cache trước
-        const cachedData = sessionStorage.getItem(BLOCKED_IP_CACHE_KEY);
-        if (cachedData) {
-            const { ips, timestamp } = JSON.parse(cachedData);
-            if (Date.now() - timestamp < CACHE_EXPIRATION_MS) {
-                console.log("IP_BLOCKER: Using cached blocked IPs.");
-                return new Set(ips);
-            } else {
-                console.log("IP_BLOCKER: Blocked IPs cache expired, fetching new.");
-            }
-        }
-
-        // Nếu không có cache hoặc cache hết hạn, lấy từ Firestore
-        if (!db) {
-            console.error("IP_BLOCKER: Firestore DB instance is not available. Ensure Firebase is initialized in home.html.");
-            return new Set();
-        }
-        
-        const snapshot = await db.collection(BLOCKED_IPS_COLLECTION).get();
-        const blockedIPs = snapshot.docs.map(doc => doc.id); // Lấy ID của document làm IP
-        console.log("IP_BLOCKER: Blocked IPs fetched from Firestore:", blockedIPs);
-
-        // Cache lại danh sách IP bị chặn vào sessionStorage
-        sessionStorage.setItem(BLOCKED_IP_CACHE_KEY, JSON.stringify({
-            ips: blockedIPs,
-            timestamp: Date.now()
-        }));
-        return new Set(blockedIPs);
-    } catch (error) {
-        console.error("IP_BLOCKER: Error fetching blocked IPs:", error);
-        return new Set(); // Trả về tập hợp rỗng nếu có lỗi
-    }
-}
-
-/**
- * Lấy địa chỉ IP công khai của người dùng.
- * @returns {Promise<string|null>} Địa chỉ IP hoặc null nếu có lỗi.
+ * Gets the user's public IP address.
+ * @returns {Promise<string|null>} The IP address or null if an error occurs.
  */
 async function getIpAddress() {
     console.log('IP_BLOCKER: Fetching user IP address...');
@@ -70,45 +23,94 @@ async function getIpAddress() {
     }
 }
 
-/**
- * Kiểm tra xem IP của người dùng có bị chặn hay không và chuyển hướng nếu cần.
- * Hàm này nên được gọi càng sớm càng tốt khi trang tải.
- */
-async function checkAndBlockIp() {
-    console.log('IP_BLOCKER: Starting IP block check...');
+const BLOCKED_IPS_CACHE_KEY = 'blocked_ips_cache';
+const CACHE_DURATION_MS = 5 * 60 * 1000; // Cache for 5 minutes
 
-    // Đảm bảo Firebase DB đã sẵn sàng trước khi thực hiện các hoạt động DB
-    if (!window.firebaseDbFirestore) {
-        // Chờ một chút để Firebase có thể được khởi tạo trong home.html
-        // Đây là một cách đơn giản, trong ứng dụng lớn hơn có thể dùng Promise hoặc event listener
-        await new Promise(resolve => setTimeout(resolve, 500)); 
-        if (!window.firebaseDbFirestore) {
-             console.error("IP_BLOCKER: Firebase Firestore is still not available after waiting.");
-             return false;
+/**
+ * Fetches the list of blocked IPs from Firestore or cache.
+ * @returns {Promise<string[]>} An array of blocked IP addresses.
+ */
+async function fetchBlockedIpsFromFirestore() {
+    console.log('IP_BLOCKER: Checking session storage for blocked IPs cache...');
+    const cachedData = sessionStorage.getItem(BLOCKED_IPS_CACHE_KEY);
+    if (cachedData) {
+        try {
+            const { timestamp, ips } = JSON.parse(cachedData);
+            if (Date.now() - timestamp < CACHE_DURATION_MS) {
+                console.log('IP_BLOCKER: Blocked IPs found in valid cache.');
+                return ips;
+            } else {
+                console.log('IP_BLOCKER: Blocked IPs cache expired.');
+            }
+        } catch (e) {
+            console.error('IP_BLOCKER: Error parsing cached data, fetching from Firestore:', e);
+            sessionStorage.removeItem(BLOCKED_IPS_CACHE_KEY); // Clear invalid cache
         }
     }
 
+    console.log('IP_BLOCKER: Fetching blocked IPs from Firestore...');
+    try {
+        // Sử dụng instance Firestore đã được gán vào window bởi home.html
+        if (typeof window.firebaseDbFirestore === 'undefined' || !window.firebaseDbFirestore) {
+            console.error('IP_BLOCKER: window.firebaseDbFirestore is not available. Ensure Firebase Firestore is initialized in home.html before loading ip_blocker.js.');
+            return [];
+        }
+
+        // Import các module cần thiết từ Firebase Firestore SDK (nếu cần cho các hàm Firestore cụ thể)
+        // Lưu ý: Nếu firebase-firestore-compat.js đã được tải, các hàm này có thể có sẵn trực tiếp trên firebase.firestore()
+        // Nhưng cách an toàn hơn là vẫn import động nếu bạn không chắc chắn về môi trường module
+        const { collection, getDocs } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js");
+        
+        // Sửa lỗi: truy vấn document ID thay vì trường 'ip'
+        const querySnapshot = await getDocs(collection(window.firebaseDbFirestore, 'blocked_ips'));
+        const blockedIps = [];
+        querySnapshot.forEach(doc => {
+            // ID của tài liệu chính là IP cần chặn
+            blockedIps.push(doc.id); 
+        });
+
+        // Store in session storage
+        sessionStorage.setItem(BLOCKED_IPS_CACHE_KEY, JSON.stringify({
+            timestamp: Date.now(),
+            ips: blockedIps
+        }));
+
+        console.log('IP_BLOCKER: Blocked IPs fetched from Firestore:', blockedIps);
+        return blockedIps;
+    } catch (error) {
+        console.error('IP_BLOCKER: Error fetching blocked IPs from Firestore:', error);
+        // Fallback to an empty array if Firestore fails
+        return []; 
+    }
+}
+
+/**
+ * Checks if the user's IP is blocked and redirects if necessary.
+ * This function should be called as early as possible when the page loads.
+ */
+async function checkAndBlockIp() {
+    console.log('IP_BLOCKER: Starting IP block check...');
     const userIp = await getIpAddress();
     if (!userIp) {
         console.warn('IP_BLOCKER: Could not determine user IP, skipping block check.');
         return false;
     }
 
-    const blockedIPsSet = await getBlockedIPs();
-    console.log('IP_BLOCKER: User IP:', userIp, 'Blocked IPs:', Array.from(blockedIPsSet)); // Log Set as Array for readability
+    const blockedIPs = await fetchBlockedIpsFromFirestore();
+    console.log('IP_BLOCKER: User IP:', userIp, 'Blocked IPs:', blockedIPs);
 
-    if (blockedIPsSet.has(userIp)) {
+    if (blockedIPs.includes(userIp)) {
         console.warn(`IP_BLOCKER: Địa chỉ IP ${userIp} bị chặn. Chuyển hướng đến trang bị chặn.`);
         // Redirect to the blocked page
         window.location.href = 'blocked.html';
-        return true; // Trả về true nếu đã chuyển hướng
+        return true; // Return true if redirected
     }
     console.log('IP_BLOCKER: User IP is not blocked.');
-    return false; // Trả về false nếu không bị chặn
+    return false; // Return false if not blocked
 }
 
-// Gọi hàm kiểm tra IP ngay lập tức khi script được tải.
-// Đảm bảo script này được tải sau khi firebase-app-compat.js và firebase.initializeApp đã chạy trong home.html
+// Call the IP check and block function immediately when the script is loaded.
+// This ensures that the IP check occurs before other page content is fully rendered.
 (async () => {
     console.log('IP_BLOCKER: Script loaded and executing immediately.');
     await checkAndBlockIp();
