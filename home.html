@@ -11,56 +11,158 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <link rel="icon" type="image/png" href="ITS.png"/>
-
+  
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 
   <script>
-    // Khởi tạo Firebase ngay sau khi các SDK cần thiết đã được tải
+    // Firebase Configuration
     const firebaseConfig = {
       apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
       authDomain: "it2nd-17d4b.firebaseapp.com",
+      databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com", // Thêm databaseURL cho Realtime DB
       projectId: "it2nd-17d4b",
-      databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com" // Đảm bảo có databaseURL nếu dùng Realtime Database
+      storageBucket: "it2nd-17d4b.appspot.com",
+      messagingSenderId: "846663701463",
+      appId: "1:846663701463:web:89e03045c949650b80f192"
     };
-    // Chỉ khởi tạo một lần duy nhất
-    if (!firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig);
+
+    // Initialize Firebase
+    const firebaseApp = firebase.initializeApp(firebaseConfig);
+    // Gán các instance Firebase vào window để các script khác có thể truy cập
+    window.firebaseApp = firebaseApp;
+    window.firebaseAuth = firebase.auth(); // Gán Auth
+    window.firebaseDbFirestore = firebase.firestore(); // Gán Firestore
+    window.firebaseDbRealtime = firebase.database(); // Gán Realtime Database
+
+    // On Auth State Changed Listener
+    window.firebaseAuth.onAuthStateChanged(user => {
+      if (!user) {
+        console.log("Đang truy cập với tư cách khách");
+      } else {
+        console.log("Người dùng đã đăng nhập:", user.email);
+      }
+    });
+
+    // Logout function using window.firebaseAuth
+    function logout() {
+      window.firebaseAuth.signOut().then(() => {
+        localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("loggedInUser");
+        window.location.href = "login.html";
+      }).catch((error) => {
+        console.error("Lỗi đăng xuất:", error);
+      });
     }
-    
-    // Đặt các instance Firebase vào window để các script khác có thể dễ dàng truy cập
-    window.firebaseApp = firebase.app();
-    window.firebaseDbFirestore = firebase.firestore();
-    window.firebaseDbRealtime = firebase.database(); // Dành cho Realtime Database
+
+    // Script Realtime DB for loginCount and timestamp
+    const uid = localStorage.getItem("currentUID");
+    if (uid) {
+      const userRef = window.firebaseDbRealtime.ref("rankings/" + uid);
+      userRef.transaction(currentData => {
+        if (currentData) {
+          currentData.loginCount = (currentData.loginCount || 0) + 1;
+          currentData.timestamp = firebase.database.ServerValue.TIMESTAMP;
+        } else {
+          return {
+            loginCount: 1,
+            timestamp: firebase.database.ServerValue.TIMESTAMP,
+          };
+        }
+        return currentData;
+      }, (error, committed, snapshot) => {
+        if (error) {
+          console.error("Lỗi cập nhật dữ liệu người dùng:", error);
+        } else if (!committed) {
+          console.warn("Giao dịch cập nhật dữ liệu người dùng không thành công (có thể do lỗi đồng thời).");
+        } else {
+          console.log("Cập nhật loginCount và timestamp thành công cho UID:", uid);
+        }
+      });
+    }
+
+    // Script Realtime DB for notifications (sử dụng window.firebaseDbRealtime)
+    document.addEventListener('DOMContentLoaded', () => { // Đảm bảo DOM đã tải
+      const notifyIcon = document.getElementById("notifyIcon");
+      const notifyLink = document.getElementById("notifyLink");
+
+      // Kiểm tra sự tồn tại của các phần tử
+      if (notifyIcon && notifyLink) {
+        let lastSeen = localStorage.getItem("lastSeenNotification") || 0;
+
+        window.firebaseDbRealtime.ref("notifications").orderByChild("timestamp").limitToLast(1).on("value", (snapshot) => {
+          const data = snapshot.val();
+          if (!data) return;
+          const lastNotif = Object.values(data)[0];
+
+          if (lastNotif.timestamp > Number(lastSeen)) {
+            notifyIcon.classList.add("animate-spin-slow", "text-red-500", "notify-new");
+          }
+        });
+
+        notifyLink.addEventListener("click", () => {
+          window.firebaseDbRealtime.ref("notifications").orderByChild("timestamp").limitToLast(1).once("value").then((snapshot) => {
+            const data = snapshot.val();
+            if (!data) return;
+            const lastNotif = Object.values(data)[0];
+
+            localStorage.setItem("lastSeenNotification", lastNotif.timestamp);
+            notifyIcon.classList.remove("animate-spin-slow", "text-red-500", "notify-new");
+          });
+        });
+      } else {
+        console.warn("IP_BLOCKER: notifyIcon hoặc notifyLink không tìm thấy. Có thể không cần cho trang này.");
+      }
+    });
+
+    // Script Firestore for visitor_logs (sử dụng window.firebaseDbFirestore)
+    fetch("https://api.ipify.org?format=json")
+      .then(response => response.json())
+      .then(data => {
+        const ip = data.ip;
+        window.firebaseDbFirestore.collection("visitor_logs").add({
+          ip: ip,
+          url: window.location.href,
+          userAgent: navigator.userAgent,
+          time: firebase.firestore.FieldValue.serverTimestamp()
+        }).then(() => {
+          console.log("LOG_IP: IP đã được ghi:", ip);
+        }).catch((error) => {
+          console.error("LOG_IP: Lỗi ghi vào Firestore:", error);
+        });
+      })
+      .catch(error => {
+        console.error("LOG_IP: Lỗi lấy IP:", error);
+      });
   </script>
 
   <script src="ip_blocker.js"></script>
   <style>
-  /* Cho biểu tượng chuông xoay */
-  .animate-spin-slow {
-    animation: spin 2s linear infinite;
-  }
+    /* Cho biểu tượng chuông xoay */
+    .animate-spin-slow {
+      animation: spin 2s linear infinite;
+    }
 
-  @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-  }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
 
-  /* Chấm đỏ khi có thông báo mới */
-  #notifyIcon.notify-new::after {
-    content: '';
-    position: absolute;
-    top: -4px;
-    right: -4px;
-    width: 10px;
-    height: 10px;
-    background: red;
-    border-radius: 50%;
-    border: 2px solid white;
-  }
-</style>
+    /* Chấm đỏ khi có thông báo mới */
+    #notifyIcon.notify-new::after {
+      content: '';
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 10px;
+      height: 10px;
+      background: red;
+      border-radius: 50%;
+      border: 2px solid white;
+    }
+  </style>
  <style> 
     body { 
       background: linear-gradient(-45deg, #74ebd5, #42a5f5, #87CEFA, #1e88e5);
@@ -235,13 +337,6 @@
       <li><a href="AI.html" class="flex items-center gap-2 hover:text-blue-500"><i class="fas fa-comments"></i> Chatbot</a></li>
       <li><a href="tailieu.html" class="flex items-center gap-2 hover:text-blue-500"><i class="fas fa-file-alt"></i> Tài Liệu</a></li>
       <li><a href="#" onclick="logout()" class="flex items-center gap-2 hover:text-red-500"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a></li>
-      <script>
-        function logout() {
-          localStorage.removeItem("isLoggedIn");
-          localStorage.removeItem("loggedInUser");
-          window.location.href = "login.html"; 
-        }
-      </script>
     </ul>
   </aside>
 
@@ -631,104 +726,6 @@
     glare: true,
     "max-glare": 0.2
   });
-</script>
-<script>
-  // Auth state change listener
-  firebase.auth().onAuthStateChanged(user => {
-    if (!user) {
-      console.log("Đang truy cập với tư cách khách");
-    } else {
-      console.log("Người dùng đã đăng nhập:", user.email);
-    }
-  });
-
-  function logout() {
-    firebase.auth().signOut().then(() => {
-      window.location.href = "index.html";
-    });
-  }
-</script>
-<script>
-  // Sử dụng window.firebaseDbRealtime được thiết lập ở đầu file
-  const dbRealtime = window.firebaseDbRealtime;
-  const notifyIcon = document.getElementById("notifyIcon");
-  const notifyLink = document.getElementById("notifyLink");
-
-  let lastSeen = localStorage.getItem("lastSeenNotification") || 0;
-
-  dbRealtime.ref("notifications").orderByChild("timestamp").limitToLast(1).on("value", (snapshot) => {
-    const data = snapshot.val();
-    if (!data) return;
-    const lastNotif = Object.values(data)[0];
-
-    if (lastNotif.timestamp > Number(lastSeen)) {
-      notifyIcon.classList.add("animate-spin-slow", "text-red-500", "notify-new");
-    }
-  });
-
-  notifyLink.addEventListener("click", () => {
-    dbRealtime.ref("notifications").orderByChild("timestamp").limitToLast(1).once("value").then((snapshot) => {
-      const data = snapshot.val();
-      if (!data) return;
-      const lastNotif = Object.values(data)[0];
-
-      localStorage.setItem("lastSeenNotification", lastNotif.timestamp);
-      notifyIcon.classList.remove("animate-spin-slow", "text-red-500", "notify-new");
-    });
-  });
-</script>
-<script>
-  const uid = localStorage.getItem("currentUID");
-
-  if (uid) {
-    // Sử dụng window.firebaseDbRealtime được thiết lập ở đầu file
-    const dbRealtime = window.firebaseDbRealtime;
-    const userRef = dbRealtime.ref("rankings/" + uid); // Tham chiếu đến node của người dùng
-    userRef.transaction(currentData => {
-      if (currentData) {
-        currentData.loginCount = (currentData.loginCount || 0) + 1;
-        currentData.timestamp = firebase.database.ServerValue.TIMESTAMP; // Cập nhật timestamp hiện tại
-      } else {
-        return {
-          loginCount: 1,
-          timestamp: firebase.database.ServerValue.TIMESTAMP,
-        };
-      }
-      return currentData; // Trả về dữ liệu đã cập nhật để Firebase ghi
-    }, (error, committed, snapshot) => {
-      if (error) {
-        console.error("Lỗi cập nhật dữ liệu người dùng:", error);
-      } else if (!committed) {
-        console.warn("Giao dịch cập nhật dữ liệu người dùng không thành công (có thể do lỗi đồng thời).");
-      } else {
-        console.log("Cập nhật loginCount và timestamp thành công cho UID:", uid);
-      }
-    });
-  }
-</script>
-<script>
-  // Chỉ ghi log nếu là trang chính, tránh log ở file không cần
-  fetch("https://api.ipify.org?format=json")
-    .then(response => response.json())
-    .then(data => {
-      const ip = data.ip;
-      // Sử dụng window.firebaseDbFirestore được thiết lập ở đầu file
-      const dbFirestore = window.firebaseDbFirestore;
-
-      dbFirestore.collection("visitor_logs").add({
-        ip: ip,
-        url: window.location.href,
-        userAgent: navigator.userAgent,
-        time: firebase.firestore.FieldValue.serverTimestamp()
-      }).then(() => {
-        console.log("LOG_IP: IP đã được ghi:", ip);
-      }).catch((error) => {
-        console.error("LOG_IP: Lỗi ghi vào Firestore:", error);
-      });
-    })
-    .catch(error => {
-      console.error("LOG_IP: Lỗi lấy IP:", error);
-    });
 </script>
 
 </body>
