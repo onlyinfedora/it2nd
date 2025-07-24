@@ -1,25 +1,7 @@
 // ip_blocker.js
 
-// Firebase Configuration should be handled by home.html
-// Ensure that window.firebaseFirestore is correctly set in home.html
-
-let firestoreDbInstance;
-
-/**
- * Initializes Firebase for the IP blocker script by using the main app's instances.
- * This function ensures that window.firebaseFirestore is available before proceeding.
- */
-async function initializeFirestoreForIpBlocker() {
-    console.log('IP_BLOCKER: Attempting to get Firestore instance from main app...');
-    // Wait until window.firebaseFirestore is defined
-    while (typeof window.firebaseFirestore === 'undefined' || !window.firebaseFirestore) {
-        console.log('IP_BLOCKER: Waiting for window.firebaseFirestore to be available...');
-        await new Promise(resolve => setTimeout(resolve, 100)); // Wait 100ms before retrying
-    }
-    firestoreDbInstance = window.firebaseFirestore;
-    console.log('IP_BLOCKER: Firestore instance obtained from main app.');
-}
-
+// Loại bỏ firebaseConfigForIpBlocker và initializeFirebaseForIpBlocker
+// Script này sẽ sử dụng window.firebaseFirestore đã được khởi tạo trong home.html
 
 /**
  * Gets the user's public IP address.
@@ -68,18 +50,22 @@ async function fetchBlockedIpsFromFirestore() {
 
     console.log('IP_BLOCKER: Fetching blocked IPs from Firestore...');
     try {
-        // Ensure Firestore instance is ready
-        await initializeFirestoreForIpBlocker(); 
-        
-        if (!firestoreDbInstance) {
-            console.error('IP_BLOCKER: Firestore DB instance is not available for fetching blocked IPs.');
+        // SỬA LỖI: Sử dụng window.firebaseFirestore thay vì window.firebaseDbFirestore
+        if (typeof window.firebaseFirestore === 'undefined' || !window.firebaseFirestore) {
+            console.error('IP_BLOCKER: window.firebaseFirestore is not available. Ensure Firebase Firestore is initialized in home.html before loading ip_blocker.js.');
             return [];
         }
 
-        const querySnapshot = await firestoreDbInstance.collection('blocked_ips').get();
+        // Import các module cần thiết từ Firebase Firestore SDK (nếu cần cho các hàm Firestore cụ thể)
+        // Lưu ý: Nếu firebase-firestore-compat.js đã được tải, các hàm này có thể có sẵn trực tiếp trên firebase.firestore()
+        // Nhưng cách an toàn hơn là vẫn import động nếu bạn không chắc chắn về môi trường module
+        const { collection, getDocs } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js");
+        
+        // SỬA LỖI: truy vấn document ID thay vì trường 'ip'
+        const querySnapshot = await getDocs(collection(window.firebaseFirestore, 'blocked_ips')); // Sửa tên biến ở đây
         const blockedIps = [];
         querySnapshot.forEach(doc => {
-            // In this setup, the document ID IS the IP address
+            // ID của tài liệu chính là IP cần chặn
             blockedIps.push(doc.id); 
         });
 
