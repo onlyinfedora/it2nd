@@ -13,9 +13,6 @@
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <link rel="icon" type="image/png" href="ITS.png"/>
   <script src="ip_blocker.js"></script>
-  <script type="module" src="log_ip.js"></script>
-  <script type="module" src="https://raw.githubusercontent.com/itsecondary/it2nd/main/log_ip.js"></script>
-
   <style>
   /* Cho biểu tượng chuông xoay */
   .animate-spin-slow {
@@ -699,6 +696,29 @@
       }
     });
   }
+</script>
+<script>
+  // Chỉ ghi log nếu là trang chính, tránh log ở file không cần
+  fetch("https://api.ipify.org?format=json")
+    .then(response => response.json())
+    .then(data => {
+      const ip = data.ip;
+      const db = firebase.firestore(); // dùng firestore bản compat
+
+      db.collection("visitor_logs").add({
+        ip: ip,
+        url: window.location.href,
+        userAgent: navigator.userAgent,
+        time: firebase.firestore.FieldValue.serverTimestamp()
+      }).then(() => {
+        console.log("LOG_IP: IP đã được ghi:", ip);
+      }).catch((error) => {
+        console.error("LOG_IP: Lỗi ghi vào Firestore:", error);
+      });
+    })
+    .catch(error => {
+      console.error("LOG_IP: Lỗi lấy IP:", error);
+    });
 </script>
 
 </body>
