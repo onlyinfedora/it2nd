@@ -628,7 +628,7 @@
   });
 </script>
 <script>
-  // Mã Firebase Auth
+  // Đoạn mã này giờ sẽ chạy sau khi firebase.initializeApp được gọi
   firebase.auth().onAuthStateChanged(user => {
   if (!user) {
     // Cho phép vào với tư cách khách → không redirect
@@ -648,8 +648,8 @@
   }
 </script>
 <script>
-  // Mã Firebase Realtime Database
-  const db = firebase.database(); // Sử dụng biến 'db' cho Realtime Database
+  // Đoạn mã này giờ sẽ chạy sau khi firebase.initializeApp được gọi
+  const db = firebase.database();
   const notifyIcon = document.getElementById("notifyIcon");
   const notifyLink = document.getElementById("notifyLink");
 
@@ -677,12 +677,12 @@
   });
 </script>
 <script>
-  // Mã Firebase Realtime Database để cập nhật loginCount
+  // Đoạn mã này giờ sẽ chạy sau khi firebase.initializeApp được gọi
   const uid = localStorage.getItem("currentUID");
 
   if (uid) {
-    const dbRealtimeForLogin = firebase.database(); // Sử dụng biến mới để rõ ràng hơn
-    const userRef = dbRealtimeForLogin.ref("rankings/" + uid); // Tham chiếu đến node của người dùng
+    const db = firebase.database();
+    const userRef = db.ref("rankings/" + uid); // Tham chiếu đến node của người dùng
     userRef.transaction(currentData => {
       if (currentData) {
         currentData.loginCount = (currentData.loginCount || 0) + 1;
@@ -706,15 +706,15 @@
   }
 </script>
 <script>
-  // Mã Firebase Firestore (để ghi nhật ký IP)
-  // Đây là phần đã được bạn hỏi để sửa lỗi, nó sẽ hoạt động sau khi firebase.initializeApp được gọi đúng cách.
+  // Đoạn mã này giờ sẽ chạy sau khi firebase.initializeApp được gọi
+  // Chỉ ghi log nếu là trang chính, tránh log ở file không cần
   fetch("https://api.ipify.org?format=json")
     .then(response => response.json())
     .then(data => {
       const ip = data.ip;
-      const dbFirestore = firebase.firestore(); // Đảm bảo rằng bạn đang gọi firestore() từ đối tượng firebase đã khởi tạo
+      const db = firebase.firestore(); // dùng firestore bản compat
 
-      dbFirestore.collection("visitor_logs").add({
+      db.collection("visitor_logs").add({
         ip: ip,
         url: window.location.href,
         userAgent: navigator.userAgent,
