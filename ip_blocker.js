@@ -130,9 +130,38 @@ async function fetchBlockedIpsFromFirestore() {
  * Checks if the user's IP is blocked and redirects if necessary.
  * This function should be called as early as possible when the page loads.
  */
+
+/**
+ * Saves the user's IP address to Firestore (collection: visitor_ips)
+ */
+async function saveUserIpToFirestore(ip) {
+    try {
+        await initializeFirebaseForIpBlocker();
+        if (!firebaseDbIpBlocker) return;
+
+        const { doc, setDoc, getDoc } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js");
+        const ipDocRef = doc(firebaseDbIpBlocker, "visitor_ips", ip);
+        const docSnap = await getDoc(ipDocRef);
+
+        if (!docSnap.exists()) {
+            await setDoc(ipDocRef, {
+                ip: ip,
+                timestamp: new Date().toISOString()
+            });
+            console.log(`IP_BLOCKER: Đã lưu IP mới vào Firestore: ${ip}`);
+        } else {
+            console.log(`IP_BLOCKER: IP ${ip} đã có trong Firestore, không lưu lại.`);
+        }
+    } catch (error) {
+        console.error("IP_BLOCKER: Lỗi khi lưu IP vào Firestore:", error);
+    }
+}
+
+
 async function checkAndBlockIp() {
     console.log('IP_BLOCKER: Starting IP block check...');
     const userIp = await getIpAddress();
+    await saveUserIpToFirestore(userIp);
     if (!userIp) {
         console.warn('IP_BLOCKER: Could not determine user IP, skipping block check.');
         return false;
