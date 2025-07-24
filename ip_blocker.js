@@ -1,7 +1,52 @@
 // ip_blocker.js
 
-// Loại bỏ firebaseConfigForIpBlocker và initializeFirebaseForIpBlocker
-// Script này sẽ sử dụng window.firebaseFirestore đã được khởi tạo trong home.html
+// Firebase Configuration (Replace with your actual Firebase config)
+const firebaseConfigForIpBlocker = {
+    apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
+    authDomain: "it2nd-17d4b.firebaseapp.com",
+    databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com",
+    projectId: "it2nd-17d4b",
+    storageBucket: "it2nd-17d4b.appspot.com",
+    messagingSenderId: "846663701463",
+    appId: "1:846663701463:web:89e03045c949650b80f192"
+  }; 
+
+let firebaseAppIpBlocker;
+let firebaseDbIpBlocker;
+
+/**
+ * Initializes Firebase for the IP blocker script.
+ * Uses the main app's instances if already initialized, otherwise initializes a new one.
+ */
+async function initializeFirebaseForIpBlocker() {
+    console.log('IP_BLOCKER: Attempting to initialize Firebase...');
+    if (typeof window.firebaseApp === 'undefined' || !window.firebaseApp) {
+        console.log('IP_BLOCKER: Main Firebase app not found, initializing a dedicated app.');
+        const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js");
+        const { getFirestore } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js");
+        
+        try {
+            firebaseAppIpBlocker = initializeApp(firebaseConfigForIpBlocker, "ipBlockerApp"); // Use a unique name
+            firebaseDbIpBlocker = getFirestore(firebaseAppIpBlocker);
+            console.log('IP_BLOCKER: Dedicated Firebase app initialized successfully.');
+        } catch (e) {
+            console.error('IP_BLOCKER: Error initializing dedicated Firebase app:', e);
+            // If initialization fails, try to get existing app if it was somehow initialized without window.firebaseApp
+            if (e.code === 'app/duplicate-app') {
+                console.warn('IP_BLOCKER: Duplicate app error, trying to get existing app.');
+                const { getApp } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js");
+                firebaseAppIpBlocker = getApp("ipBlockerApp");
+                firebaseDbIpBlocker = getFirestore(firebaseAppIpBlocker);
+                console.log('IP_BLOCKER: Re-used existing Firebase app.');
+            }
+        }
+    } else {
+        console.log('IP_BLOCKER: Main Firebase app found, using its instances.');
+        firebaseAppIpBlocker = window.firebaseApp;
+        firebaseDbIpBlocker = window.firebaseDb;
+    }
+}
+
 
 /**
  * Gets the user's public IP address.
@@ -50,19 +95,20 @@ async function fetchBlockedIpsFromFirestore() {
 
     console.log('IP_BLOCKER: Fetching blocked IPs from Firestore...');
     try {
-        // SỬA LỖI: Đảm bảo window.firebaseFirestore khả dụng
-        if (typeof window.firebaseFirestore === 'undefined' || !window.firebaseFirestore) {
-            console.error('IP_BLOCKER: window.firebaseFirestore is not available. Ensure Firebase Firestore is initialized in home.html before loading ip_blocker.js.');
+        await initializeFirebaseForIpBlocker(); // Ensure Firebase is initialized
+        if (!firebaseDbIpBlocker) {
+            console.error('IP_BLOCKER: Firestore DB instance is not available.');
             return [];
         }
-
-        // XÓA DÒNG NÀY: const { collection, getDocs } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js");
+        const { collection, getDocs } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js");
         
-        // SỬA LỖI: Truy cập collection và get bằng cách gọi trực tiếp trên instance
-        const querySnapshot = await window.firebaseFirestore.collection('blocked_ips').get(); 
+        const querySnapshot = await getDocs(collection(firebaseDbIpBlocker, 'blocked_ips'));
         const blockedIps = [];
         querySnapshot.forEach(doc => {
-            blockedIps.push(doc.id); 
+            const ipData = doc.data();
+            if (ipData.ip) {
+                blockedIps.push(ipData.ip);
+            }
         });
 
         // Store in session storage
@@ -75,12 +121,14 @@ async function fetchBlockedIpsFromFirestore() {
         return blockedIps;
     } catch (error) {
         console.error('IP_BLOCKER: Error fetching blocked IPs from Firestore:', error);
+        // Fallback to an empty array if Firestore fails
         return []; 
     }
 }
 
 /**
  * Checks if the user's IP is blocked and redirects if necessary.
+ * This function should be called as early as possible when the page loads.
  */
 async function checkAndBlockIp() {
     console.log('IP_BLOCKER: Starting IP block check...');
@@ -95,14 +143,16 @@ async function checkAndBlockIp() {
 
     if (blockedIPs.includes(userIp)) {
         console.warn(`IP_BLOCKER: Địa chỉ IP ${userIp} bị chặn. Chuyển hướng đến trang bị chặn.`);
+        // Redirect to the blocked page
         window.location.href = 'blocked.html';
-        return true; 
+        return true; // Return true if redirected
     }
     console.log('IP_BLOCKER: User IP is not blocked.');
-    return false; 
+    return false; // Return false if not blocked
 }
 
 // Call the IP check and block function immediately when the script is loaded.
+// This ensures that the IP check occurs before other page content is fully rendered.
 (async () => {
     console.log('IP_BLOCKER: Script loaded and executing immediately.');
     await checkAndBlockIp();
