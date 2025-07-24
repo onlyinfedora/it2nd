@@ -50,22 +50,18 @@ async function fetchBlockedIpsFromFirestore() {
 
     console.log('IP_BLOCKER: Fetching blocked IPs from Firestore...');
     try {
-        // SỬA LỖI: Sử dụng window.firebaseFirestore thay vì window.firebaseDbFirestore
+        // SỬA LỖI: Đảm bảo window.firebaseFirestore khả dụng
         if (typeof window.firebaseFirestore === 'undefined' || !window.firebaseFirestore) {
             console.error('IP_BLOCKER: window.firebaseFirestore is not available. Ensure Firebase Firestore is initialized in home.html before loading ip_blocker.js.');
             return [];
         }
 
-        // Import các module cần thiết từ Firebase Firestore SDK (nếu cần cho các hàm Firestore cụ thể)
-        // Lưu ý: Nếu firebase-firestore-compat.js đã được tải, các hàm này có thể có sẵn trực tiếp trên firebase.firestore()
-        // Nhưng cách an toàn hơn là vẫn import động nếu bạn không chắc chắn về môi trường module
-        const { collection, getDocs } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js");
+        // XÓA DÒNG NÀY: const { collection, getDocs } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js");
         
-        // SỬA LỖI: truy vấn document ID thay vì trường 'ip'
-        const querySnapshot = await getDocs(collection(window.firebaseFirestore, 'blocked_ips')); // Sửa tên biến ở đây
+        // SỬA LỖI: Truy cập collection và get bằng cách gọi trực tiếp trên instance
+        const querySnapshot = await window.firebaseFirestore.collection('blocked_ips').get(); 
         const blockedIps = [];
         querySnapshot.forEach(doc => {
-            // ID của tài liệu chính là IP cần chặn
             blockedIps.push(doc.id); 
         });
 
@@ -79,14 +75,12 @@ async function fetchBlockedIpsFromFirestore() {
         return blockedIps;
     } catch (error) {
         console.error('IP_BLOCKER: Error fetching blocked IPs from Firestore:', error);
-        // Fallback to an empty array if Firestore fails
         return []; 
     }
 }
 
 /**
  * Checks if the user's IP is blocked and redirects if necessary.
- * This function should be called as early as possible when the page loads.
  */
 async function checkAndBlockIp() {
     console.log('IP_BLOCKER: Starting IP block check...');
@@ -101,16 +95,14 @@ async function checkAndBlockIp() {
 
     if (blockedIPs.includes(userIp)) {
         console.warn(`IP_BLOCKER: Địa chỉ IP ${userIp} bị chặn. Chuyển hướng đến trang bị chặn.`);
-        // Redirect to the blocked page
         window.location.href = 'blocked.html';
-        return true; // Return true if redirected
+        return true; 
     }
     console.log('IP_BLOCKER: User IP is not blocked.');
-    return false; // Return false if not blocked
+    return false; 
 }
 
 // Call the IP check and block function immediately when the script is loaded.
-// This ensures that the IP check occurs before other page content is fully rendered.
 (async () => {
     console.log('IP_BLOCKER: Script loaded and executing immediately.');
     await checkAndBlockIp();
