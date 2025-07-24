@@ -10,97 +10,9 @@
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <link rel="icon" type="image/png" href="ITS.png"/>
-  
-  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-
- <script>
-    // Firebase Configuration - CHỈ CẦN KHỞI TẠO MỘT LẦN DUY NHẤT Ở ĐÂY
-    const firebaseConfig = {
-      apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
-      authDomain: "it2nd-17d4b.firebaseapp.com",
-      databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com", 
-      projectId: "it2nd-17d4b",
-      storageBucket: "it2nd-17d4b.appspot.com",
-      messagingSenderId: "846663701463",
-      appId: "1:846663701463:web:89e03045c949650b80f192"
-    };
-
-    // Initialize Firebase once
-    const firebaseApp = firebase.initializeApp(firebaseConfig);
-    
-    // Assign Firebase instances to window for global access
-    // Đảm bảo các biến global này được thiết lập trước khi các script khác cần dùng
-    window.firebaseApp = firebaseApp;
-    window.firebaseAuth = firebase.auth();
-    window.firebaseFirestore = firebase.firestore(); // RẤT QUAN TRỌNG CHO IP_BLOCKER
-    window.firebaseRealtimeDB = firebase.database(); // Cho các phần Realtime DB
-
-    // Hàm để thêm IP vào danh sách chặn
-    async function addIpToBlockedList(ipToBlock) {
-        try {
-            // Sử dụng set với ID tài liệu là IP để dễ dàng truy vấn và tránh trùng lặp
-            await window.firebaseFirestore.collection("blocked_ips").doc(ipToBlock).set({
-                blockedAt: firebase.firestore.FieldValue.serverTimestamp(),
-                reason: "Automated block: High request frequency" // Lý do chặn
-            });
-            console.log(`BLOCK_AUTO: IP ${ipToBlock} đã được thêm vào danh sách chặn.`);
-        } catch (error) {
-            console.error("BLOCK_AUTO: Lỗi khi thêm IP vào danh sách chặn:", error);
-        }
-    }
-
-    // Script Firestore for visitor_logs and auto-blocking (sử dụng window.firebaseFirestore)
-    fetch("https://api.ipify.org?format=json")
-      .then(response => response.json())
-      .then(async data => { // Thêm async ở đây
-        const ip = data.ip;
-        const now = new Date();
-        const thirtyMinutesAgo = new Date(now.getTime() - 30 * 60 * 1000); // 30 phút trước
-
-        // Ghi IP vào visitor_logs (như cũ)
-        await window.firebaseFirestore.collection("visitor_logs").add({ // Sử dụng await
-          ip: ip,
-          url: window.location.href,
-          userAgent: navigator.userAgent,
-          time: firebase.firestore.FieldValue.serverTimestamp()
-        }).then(() => {
-          console.log("LOG_IP: IP đã được ghi:", ip);
-        }).catch((error) => {
-          console.error("LOG_IP: Lỗi ghi vào Firestore:", error);
-        });
-
-        // --- Logic chặn tự động dựa trên tần suất truy cập ---
-        try {
-            // Lấy các bản ghi của IP này trong 30 phút gần nhất
-            const querySnapshot = await window.firebaseFirestore.collection("visitor_logs")
-                .where("ip", "==", ip)
-                .where("time", ">=", thirtyMinutesAgo)
-                .get();
-            
-            const visitCount = querySnapshot.size;
-            console.log(`LOG_IP: IP ${ip} đã truy cập ${visitCount} lần trong 30 phút gần nhất.`);
-
-            // Đặt ngưỡng chặn (ví dụ: hơn 10 lần truy cập trong 30 phút)
-            const THRESHOLD = 10; 
-
-            if (visitCount > THRESHOLD) {
-                console.warn(`BLOCK_AUTO: IP ${ip} vượt quá ngưỡng truy cập (${visitCount} lần). Tiến hành chặn tự động.`);
-                await addIpToBlockedList(ip);
-            }
-        } catch (error) {
-            console.error("BLOCK_AUTO: Lỗi trong quá trình kiểm tra và chặn tự động IP:", error);
-        }
-      })
-      .catch(error => {
-        console.error("LOG_IP: Lỗi lấy IP:", error);
-      });
-  </script>
-
-  <script src="ip_blocker.js"></script> 
+  <link rel="icon" type="image/png" href="ITS.png"/>
+  <script src="ip_blocker.js"></script>
   <style>
   /* Cho biểu tượng chuông xoay */
   .animate-spin-slow {
@@ -299,6 +211,13 @@
       <li><a href="AI.html" class="flex items-center gap-2 hover:text-blue-500"><i class="fas fa-comments"></i> Chatbot</a></li>
       <li><a href="tailieu.html" class="flex items-center gap-2 hover:text-blue-500"><i class="fas fa-file-alt"></i> Tài Liệu</a></li>
       <li><a href="#" onclick="logout()" class="flex items-center gap-2 hover:text-red-500"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a></li>
+      <script>
+        function logout() {
+          localStorage.removeItem("isLoggedIn");
+          localStorage.removeItem("loggedInUser");
+          window.location.href = "login.html"; 
+        }
+      </script>
     </ul>
   </aside>
 
@@ -317,6 +236,7 @@
       </div>
     </section>
 
+    <!-- Modal for full introduction -->
     <div id="intro-modal" class="modal">
       <div class="modal-content glass">
         <span class="modal-close">&times;</span>
@@ -687,6 +607,103 @@
     speed: 400,
     glare: true,
     "max-glare": 0.2
+  });
+</script>
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
+    authDomain: "it2nd-17d4b.firebaseapp.com",
+    projectId: "it2nd-17d4b"
+  };
+  firebase.initializeApp(firebaseConfig);
+
+  firebase.auth().onAuthStateChanged(user => {
+  if (!user) {
+    // Cho phép vào với tư cách khách → không redirect
+    console.log("Đang truy cập với tư cách khách");
+    // Bạn có thể set tên mặc định ở đây nếu muốn:
+    // document.getElementById("userName").innerText = "Khách";
+  } else {
+    console.log("Người dùng đã đăng nhập:", user.email);
+  }
+});
+
+
+  function logout() {
+    firebase.auth().signOut().then(() => {
+      window.location.href = "index.html";
+    });
+  }
+</script>
+<script>
+  const db = firebase.database();
+  const notifyIcon = document.getElementById("notifyIcon");
+  const notifyLink = document.getElementById("notifyLink");
+
+  let lastSeen = localStorage.getItem("lastSeenNotification") || 0;
+
+  db.ref("notifications").orderByChild("timestamp").limitToLast(1).on("value", (snapshot) => {
+    const data = snapshot.val();
+    if (!data) return;
+    const lastNotif = Object.values(data)[0];
+
+    if (lastNotif.timestamp > Number(lastSeen)) {
+      notifyIcon.classList.add("animate-spin-slow", "text-red-500", "notify-new");
+    }
+  });
+
+  notifyLink.addEventListener("click", () => {
+    db.ref("notifications").orderByChild("timestamp").limitToLast(1).once("value").then((snapshot) => {
+      const data = snapshot.val();
+      if (!data) return;
+      const lastNotif = Object.values(data)[0];
+
+      localStorage.setItem("lastSeenNotification", lastNotif.timestamp);
+      notifyIcon.classList.remove("animate-spin-slow", "text-red-500", "notify-new");
+    });
+  });
+</script>
+<!-- Firebase Database SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script>
+  const uid = localStorage.getItem("currentUID");
+
+  if (uid) {
+    const db = firebase.database();
+    const userRef = db.ref("rankings/" + uid); // Tham chiếu đến node của người dùng
+    userRef.transaction(currentData => {
+      if (currentData) {
+        currentData.loginCount = (currentData.loginCount || 0) + 1;
+        currentData.timestamp = firebase.database.ServerValue.TIMESTAMP; // Cập nhật timestamp hiện tại
+      } else {
+        return {
+          loginCount: 1,
+          timestamp: firebase.database.ServerValue.TIMESTAMP,
+        };
+      }
+      return currentData; // Trả về dữ liệu đã cập nhật để Firebase ghi
+    }, (error, committed, snapshot) => {
+      if (error) {
+        console.error("Lỗi cập nhật dữ liệu người dùng:", error);
+      } else if (!committed) {
+        console.warn("Giao dịch cập nhật dữ liệu người dùng không thành công (có thể do lỗi đồng thời).");
+      } else {
+        console.log("Cập nhật loginCount và timestamp thành công cho UID:", uid);
+      }
+    });
+  }
+</script>
+<script>
+  firebase.initializeApp(firebaseConfig);
+
+  firebase.auth().onAuthStateChanged(user => {
+    if (user) {
+      window.location.href = "home.html"; // Nếu đã login thì chuyển luôn
+    }
   });
 </script>
 
