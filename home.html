@@ -17,7 +17,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 
-  <script>
+ <script>
     // Firebase Configuration - CHỈ CẦN KHỞI TẠO MỘT LẦN DUY NHẤT Ở ĐÂY
     const firebaseConfig = {
       apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
@@ -39,93 +39,30 @@
     window.firebaseFirestore = firebase.firestore(); // RẤT QUAN TRỌNG CHO IP_BLOCKER
     window.firebaseRealtimeDB = firebase.database(); // Cho các phần Realtime DB
 
-    // --- Bắt đầu các script phụ thuộc vào Firebase instances ---
-
-    // On Auth State Changed Listener
-    window.firebaseAuth.onAuthStateChanged(user => {
-      if (!user) {
-        console.log("Đang truy cập với tư cách khách");
-      } else {
-        console.log("Người dùng đã đăng nhập:", user.email);
-      }
-    });
-
-    // Logout function (sử dụng window.firebaseAuth)
-    function logout() {
-      window.firebaseAuth.signOut().then(() => {
-        localStorage.removeItem("isLoggedIn");
-        localStorage.removeItem("loggedInUser");
-        window.location.href = "login.html";
-      }).catch((error) => {
-        console.error("Lỗi đăng xuất:", error);
-      });
+    // Hàm để thêm IP vào danh sách chặn
+    async function addIpToBlockedList(ipToBlock) {
+        try {
+            // Sử dụng set với ID tài liệu là IP để dễ dàng truy vấn và tránh trùng lặp
+            await window.firebaseFirestore.collection("blocked_ips").doc(ipToBlock).set({
+                blockedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                reason: "Automated block: High request frequency" // Lý do chặn
+            });
+            console.log(`BLOCK_AUTO: IP ${ipToBlock} đã được thêm vào danh sách chặn.`);
+        } catch (error) {
+            console.error("BLOCK_AUTO: Lỗi khi thêm IP vào danh sách chặn:", error);
+        }
     }
 
-    // Script Realtime DB for loginCount and timestamp (sử dụng window.firebaseRealtimeDB)
-    const uid = localStorage.getItem("currentUID");
-    if (uid) {
-      const userRef = window.firebaseRealtimeDB.ref("rankings/" + uid);
-      userRef.transaction(currentData => {
-        if (currentData) {
-          currentData.loginCount = (currentData.loginCount || 0) + 1;
-          currentData.timestamp = firebase.database.ServerValue.TIMESTAMP;
-        } else {
-          return {
-            loginCount: 1,
-            timestamp: firebase.database.ServerValue.TIMESTAMP,
-          };
-        }
-        return currentData;
-      }, (error, committed, snapshot) => {
-        if (error) {
-          console.error("Lỗi cập nhật dữ liệu người dùng:", error);
-        } else if (!committed) {
-          console.warn("Giao dịch cập nhật dữ liệu người dùng không thành công (có thể do lỗi đồng thời).");
-        } else {
-          console.log("Cập nhật loginCount và timestamp thành công cho UID:", uid);
-        }
-      });
-    }
-
-    // Script Realtime DB for notifications (sử dụng window.firebaseRealtimeDB)
-    document.addEventListener('DOMContentLoaded', () => {
-      const notifyIcon = document.getElementById("notifyIcon");
-      const notifyLink = document.getElementById("notifyLink");
-
-      if (notifyIcon && notifyLink) { 
-        let lastSeen = localStorage.getItem("lastSeenNotification") || 0;
-
-        window.firebaseRealtimeDB.ref("notifications").orderByChild("timestamp").limitToLast(1).on("value", (snapshot) => {
-          const data = snapshot.val();
-          if (!data) return;
-          const lastNotif = Object.values(data)[0];
-
-          if (lastNotif.timestamp > Number(lastSeen)) {
-            notifyIcon.classList.add("animate-spin-slow", "text-red-500", "notify-new");
-          }
-        });
-
-        notifyLink.addEventListener("click", () => {
-          window.firebaseRealtimeDB.ref("notifications").orderByChild("timestamp").limitToLast(1).once("value").then((snapshot) => {
-            const data = snapshot.val();
-            if (!data) return;
-            const lastNotif = Object.values(data)[0];
-
-            localStorage.setItem("lastSeenNotification", lastNotif.timestamp);
-            notifyIcon.classList.remove("animate-spin-slow", "text-red-500", "notify-new");
-          });
-        });
-      } else {
-        console.warn("Home: notifyIcon hoặc notifyLink không tìm thấy. Có thể không cần cho trang này.");
-      }
-    });
-
-    // Script Firestore for visitor_logs (sử dụng window.firebaseFirestore)
+    // Script Firestore for visitor_logs and auto-blocking (sử dụng window.firebaseFirestore)
     fetch("https://api.ipify.org?format=json")
       .then(response => response.json())
-      .then(data => {
+      .then(async data => { // Thêm async ở đây
         const ip = data.ip;
-        window.firebaseFirestore.collection("visitor_logs").add({ // Sử dụng window.firebaseFirestore
+        const now = new Date();
+        const thirtyMinutesAgo = new Date(now.getTime() - 30 * 60 * 1000); // 30 phút trước
+
+        // Ghi IP vào visitor_logs (như cũ)
+        await window.firebaseFirestore.collection("visitor_logs").add({ // Sử dụng await
           ip: ip,
           url: window.location.href,
           userAgent: navigator.userAgent,
@@ -135,6 +72,28 @@
         }).catch((error) => {
           console.error("LOG_IP: Lỗi ghi vào Firestore:", error);
         });
+
+        // --- Logic chặn tự động dựa trên tần suất truy cập ---
+        try {
+            // Lấy các bản ghi của IP này trong 30 phút gần nhất
+            const querySnapshot = await window.firebaseFirestore.collection("visitor_logs")
+                .where("ip", "==", ip)
+                .where("time", ">=", thirtyMinutesAgo)
+                .get();
+            
+            const visitCount = querySnapshot.size;
+            console.log(`LOG_IP: IP ${ip} đã truy cập ${visitCount} lần trong 30 phút gần nhất.`);
+
+            // Đặt ngưỡng chặn (ví dụ: hơn 10 lần truy cập trong 30 phút)
+            const THRESHOLD = 10; 
+
+            if (visitCount > THRESHOLD) {
+                console.warn(`BLOCK_AUTO: IP ${ip} vượt quá ngưỡng truy cập (${visitCount} lần). Tiến hành chặn tự động.`);
+                await addIpToBlockedList(ip);
+            }
+        } catch (error) {
+            console.error("BLOCK_AUTO: Lỗi trong quá trình kiểm tra và chặn tự động IP:", error);
+        }
       })
       .catch(error => {
         console.error("LOG_IP: Lỗi lấy IP:", error);
