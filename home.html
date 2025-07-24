@@ -10,11 +10,28 @@
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <link rel="icon" type="image/png" href="ITS.png"/>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-  <link rel="icon" type="image/png" href="ITS.png"/>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+  <script>
+    // Khởi tạo ứng dụng Firebase ngay lập tức sau khi tải SDK cốt lõi.
+    // Điều này đảm bảo rằng firebase.firestore() và firebase.database()
+    // sẽ được định nghĩa khi các script khác cố gắng sử dụng chúng.
+    const firebaseConfig = {
+      apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
+      authDomain: "it2nd-17d4b.firebaseapp.com",
+      projectId: "it2nd-17d4b"
+    };
+    firebase.initializeApp(firebaseConfig);
+  </script>
+
   <script src="ip_blocker.js"></script>
   <script type="module" src="log_ip.js"></script>
+
   <style>
   /* Cho biểu tượng chuông xoay */
   .animate-spin-slow {
@@ -39,8 +56,8 @@
     border: 2px solid white;
   }
 </style>
- <style> 
-    body { 
+ <style>
+    body {
       background: linear-gradient(-45deg, #74ebd5, #42a5f5, #87CEFA, #1e88e5);
       background-size: 400% 400%;
       animation: gradientShift 5s ease infinite;
@@ -217,7 +234,7 @@
         function logout() {
           localStorage.removeItem("isLoggedIn");
           localStorage.removeItem("loggedInUser");
-          window.location.href = "login.html"; 
+          window.location.href = "login.html";
         }
       </script>
     </ul>
@@ -238,7 +255,6 @@
       </div>
     </section>
 
-    <!-- Modal for full introduction -->
     <div id="intro-modal" class="modal">
       <div class="modal-content glass">
         <span class="modal-close">&times;</span>
@@ -288,7 +304,7 @@
         </div>
       </div>
     </section>
-  
+
     <section class="glass p-6 rounded-xl shadow-xl" data-aos="fade-up">
       <h2 class="text-2xl font-bold text-center text-blue-800 mb-6">Người dùng tiêu biểu khối 8</h2>
       <div class="swiper mySwiper">
@@ -611,18 +627,8 @@
     "max-glare": 0.2
   });
 </script>
-<!-- Firebase SDK -->
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
-
 <script>
-  const firebaseConfig = {
-    apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
-    authDomain: "it2nd-17d4b.firebaseapp.com",
-    projectId: "it2nd-17d4b"
-  };
-  firebase.initializeApp(firebaseConfig);
-
+  // Mã Firebase Auth
   firebase.auth().onAuthStateChanged(user => {
   if (!user) {
     // Cho phép vào với tư cách khách → không redirect
@@ -642,7 +648,8 @@
   }
 </script>
 <script>
-  const db = firebase.database();
+  // Mã Firebase Realtime Database
+  const db = firebase.database(); // Sử dụng biến 'db' cho Realtime Database
   const notifyIcon = document.getElementById("notifyIcon");
   const notifyLink = document.getElementById("notifyLink");
 
@@ -669,14 +676,13 @@
     });
   });
 </script>
-<!-- Firebase Database SDK -->
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <script>
+  // Mã Firebase Realtime Database để cập nhật loginCount
   const uid = localStorage.getItem("currentUID");
 
   if (uid) {
-    const db = firebase.database();
-    const userRef = db.ref("rankings/" + uid); // Tham chiếu đến node của người dùng
+    const dbRealtimeForLogin = firebase.database(); // Sử dụng biến mới để rõ ràng hơn
+    const userRef = dbRealtimeForLogin.ref("rankings/" + uid); // Tham chiếu đến node của người dùng
     userRef.transaction(currentData => {
       if (currentData) {
         currentData.loginCount = (currentData.loginCount || 0) + 1;
@@ -700,14 +706,15 @@
   }
 </script>
 <script>
-  // Chỉ ghi log nếu là trang chính, tránh log ở file không cần
+  // Mã Firebase Firestore (để ghi nhật ký IP)
+  // Đây là phần đã được bạn hỏi để sửa lỗi, nó sẽ hoạt động sau khi firebase.initializeApp được gọi đúng cách.
   fetch("https://api.ipify.org?format=json")
     .then(response => response.json())
     .then(data => {
       const ip = data.ip;
-      const db = firebase.firestore(); // dùng firestore bản compat
+      const dbFirestore = firebase.firestore(); // Đảm bảo rằng bạn đang gọi firestore() từ đối tượng firebase đã khởi tạo
 
-      db.collection("visitor_logs").add({
+      dbFirestore.collection("visitor_logs").add({
         ip: ip,
         url: window.location.href,
         userAgent: navigator.userAgent,
