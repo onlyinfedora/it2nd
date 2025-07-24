@@ -1,0 +1,31 @@
+// log_ip.js
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
+  authDomain: "it2nd-17d4b.firebaseapp.com",
+  projectId: "it2nd-17d4b"
+};
+
+(async () => {
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js");
+  const { getFirestore, collection, addDoc, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js");
+
+  const app = initializeApp(firebaseConfig, "logApp");
+  const db = getFirestore(app);
+
+  try {
+    const res = await fetch("https://api.ipify.org?format=json");
+    const ip = (await res.json()).ip;
+
+    await addDoc(collection(db, "visitor_logs"), {
+      ip: ip,
+      url: window.location.href,
+      userAgent: navigator.userAgent,
+      time: serverTimestamp()
+    });
+
+    console.log("LOG_IP: IP đã được ghi:", ip);
+  } catch (e) {
+    console.error("LOG_IP: Lỗi ghi IP:", e);
+  }
+})();
