@@ -15,7 +15,7 @@ const firebaseConfig = {
 
   try {
     const res = await fetch("https://api.ipify.org?format=json");
-    const ip = (await res.json()).ip;
+    const ip = (await res.json()).ip; 
 
     await addDoc(collection(db, "visitor_logs"), {
       ip: ip,
