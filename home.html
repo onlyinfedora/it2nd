@@ -18,24 +18,28 @@
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 
   <script>
-    // Firebase Configuration
+    // Firebase Configuration - CHỈ CẦN KHỞI TẠO MỘT LẦN DUY NHẤT Ở ĐÂY
     const firebaseConfig = {
       apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
       authDomain: "it2nd-17d4b.firebaseapp.com",
-      databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com", // Thêm databaseURL cho Realtime DB
+      databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com", 
       projectId: "it2nd-17d4b",
       storageBucket: "it2nd-17d4b.appspot.com",
       messagingSenderId: "846663701463",
       appId: "1:846663701463:web:89e03045c949650b80f192"
     };
 
-    // Initialize Firebase
+    // Initialize Firebase once
     const firebaseApp = firebase.initializeApp(firebaseConfig);
-    // Gán các instance Firebase vào window để các script khác có thể truy cập
+    
+    // Assign Firebase instances to window for global access
+    // Đảm bảo các biến global này được thiết lập trước khi các script khác cần dùng
     window.firebaseApp = firebaseApp;
-    window.firebaseAuth = firebase.auth(); // Gán Auth
-    window.firebaseDbFirestore = firebase.firestore(); // Gán Firestore
-    window.firebaseDbRealtime = firebase.database(); // Gán Realtime Database
+    window.firebaseAuth = firebase.auth();
+    window.firebaseFirestore = firebase.firestore(); // RẤT QUAN TRỌNG CHO IP_BLOCKER
+    window.firebaseRealtimeDB = firebase.database(); // Cho các phần Realtime DB
+
+    // --- Bắt đầu các script phụ thuộc vào Firebase instances ---
 
     // On Auth State Changed Listener
     window.firebaseAuth.onAuthStateChanged(user => {
@@ -46,7 +50,7 @@
       }
     });
 
-    // Logout function using window.firebaseAuth
+    // Logout function (sử dụng window.firebaseAuth)
     function logout() {
       window.firebaseAuth.signOut().then(() => {
         localStorage.removeItem("isLoggedIn");
@@ -57,10 +61,10 @@
       });
     }
 
-    // Script Realtime DB for loginCount and timestamp
+    // Script Realtime DB for loginCount and timestamp (sử dụng window.firebaseRealtimeDB)
     const uid = localStorage.getItem("currentUID");
     if (uid) {
-      const userRef = window.firebaseDbRealtime.ref("rankings/" + uid);
+      const userRef = window.firebaseRealtimeDB.ref("rankings/" + uid);
       userRef.transaction(currentData => {
         if (currentData) {
           currentData.loginCount = (currentData.loginCount || 0) + 1;
@@ -83,16 +87,15 @@
       });
     }
 
-    // Script Realtime DB for notifications (sử dụng window.firebaseDbRealtime)
-    document.addEventListener('DOMContentLoaded', () => { // Đảm bảo DOM đã tải
+    // Script Realtime DB for notifications (sử dụng window.firebaseRealtimeDB)
+    document.addEventListener('DOMContentLoaded', () => {
       const notifyIcon = document.getElementById("notifyIcon");
       const notifyLink = document.getElementById("notifyLink");
 
-      // Kiểm tra sự tồn tại của các phần tử
-      if (notifyIcon && notifyLink) {
+      if (notifyIcon && notifyLink) { 
         let lastSeen = localStorage.getItem("lastSeenNotification") || 0;
 
-        window.firebaseDbRealtime.ref("notifications").orderByChild("timestamp").limitToLast(1).on("value", (snapshot) => {
+        window.firebaseRealtimeDB.ref("notifications").orderByChild("timestamp").limitToLast(1).on("value", (snapshot) => {
           const data = snapshot.val();
           if (!data) return;
           const lastNotif = Object.values(data)[0];
@@ -103,7 +106,7 @@
         });
 
         notifyLink.addEventListener("click", () => {
-          window.firebaseDbRealtime.ref("notifications").orderByChild("timestamp").limitToLast(1).once("value").then((snapshot) => {
+          window.firebaseRealtimeDB.ref("notifications").orderByChild("timestamp").limitToLast(1).once("value").then((snapshot) => {
             const data = snapshot.val();
             if (!data) return;
             const lastNotif = Object.values(data)[0];
@@ -113,16 +116,16 @@
           });
         });
       } else {
-        console.warn("IP_BLOCKER: notifyIcon hoặc notifyLink không tìm thấy. Có thể không cần cho trang này.");
+        console.warn("Home: notifyIcon hoặc notifyLink không tìm thấy. Có thể không cần cho trang này.");
       }
     });
 
-    // Script Firestore for visitor_logs (sử dụng window.firebaseDbFirestore)
+    // Script Firestore for visitor_logs (sử dụng window.firebaseFirestore)
     fetch("https://api.ipify.org?format=json")
       .then(response => response.json())
       .then(data => {
         const ip = data.ip;
-        window.firebaseDbFirestore.collection("visitor_logs").add({
+        window.firebaseFirestore.collection("visitor_logs").add({ // Sử dụng window.firebaseFirestore
           ip: ip,
           url: window.location.href,
           userAgent: navigator.userAgent,
@@ -138,31 +141,31 @@
       });
   </script>
 
-  <script src="ip_blocker.js"></script>
+  <script src="ip_blocker.js"></script> 
   <style>
-    /* Cho biểu tượng chuông xoay */
-    .animate-spin-slow {
-      animation: spin 2s linear infinite;
-    }
+  /* Cho biểu tượng chuông xoay */
+  .animate-spin-slow {
+    animation: spin 2s linear infinite;
+  }
 
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
 
-    /* Chấm đỏ khi có thông báo mới */
-    #notifyIcon.notify-new::after {
-      content: '';
-      position: absolute;
-      top: -4px;
-      right: -4px;
-      width: 10px;
-      height: 10px;
-      background: red;
-      border-radius: 50%;
-      border: 2px solid white;
-    }
-  </style>
+  /* Chấm đỏ khi có thông báo mới */
+  #notifyIcon.notify-new::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 10px;
+    height: 10px;
+    background: red;
+    border-radius: 50%;
+    border: 2px solid white;
+  }
+</style>
  <style> 
     body { 
       background: linear-gradient(-45deg, #74ebd5, #42a5f5, #87CEFA, #1e88e5);
