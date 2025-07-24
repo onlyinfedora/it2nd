@@ -18,20 +18,25 @@
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 
   <script>
-    // Khởi tạo ứng dụng Firebase ngay lập tức sau khi tải SDK cốt lõi.
-    // Điều này đảm bảo rằng firebase.firestore() và firebase.database()
-    // sẽ được định nghĩa khi các script khác cố gắng sử dụng chúng.
+    // Khởi tạo Firebase ngay sau khi các SDK cần thiết đã được tải
     const firebaseConfig = {
       apiKey: "AIzaSyBqIdghVJLR_kU2jewT6GTJ1c9Ttpp-4DU",
       authDomain: "it2nd-17d4b.firebaseapp.com",
-      projectId: "it2nd-17d4b"
+      projectId: "it2nd-17d4b",
+      databaseURL: "https://it2nd-17d4b-default-rtdb.firebaseio.com" // Đảm bảo có databaseURL nếu dùng Realtime Database
     };
-    firebase.initializeApp(firebaseConfig);
+    // Chỉ khởi tạo một lần duy nhất
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    
+    // Đặt các instance Firebase vào window để các script khác có thể dễ dàng truy cập
+    window.firebaseApp = firebase.app();
+    window.firebaseDbFirestore = firebase.firestore();
+    window.firebaseDbRealtime = firebase.database(); // Dành cho Realtime Database
   </script>
 
   <script src="ip_blocker.js"></script>
-  <script type="module" src="log_ip.js"></script>
-
   <style>
   /* Cho biểu tượng chuông xoay */
   .animate-spin-slow {
@@ -56,8 +61,8 @@
     border: 2px solid white;
   }
 </style>
- <style>
-    body {
+ <style> 
+    body { 
       background: linear-gradient(-45deg, #74ebd5, #42a5f5, #87CEFA, #1e88e5);
       background-size: 400% 400%;
       animation: gradientShift 5s ease infinite;
@@ -234,7 +239,7 @@
         function logout() {
           localStorage.removeItem("isLoggedIn");
           localStorage.removeItem("loggedInUser");
-          window.location.href = "login.html";
+          window.location.href = "login.html"; 
         }
       </script>
     </ul>
@@ -304,7 +309,7 @@
         </div>
       </div>
     </section>
-
+  
     <section class="glass p-6 rounded-xl shadow-xl" data-aos="fade-up">
       <h2 class="text-2xl font-bold text-center text-blue-800 mb-6">Người dùng tiêu biểu khối 8</h2>
       <div class="swiper mySwiper">
@@ -628,18 +633,14 @@
   });
 </script>
 <script>
-  // Đoạn mã này giờ sẽ chạy sau khi firebase.initializeApp được gọi
+  // Auth state change listener
   firebase.auth().onAuthStateChanged(user => {
-  if (!user) {
-    // Cho phép vào với tư cách khách → không redirect
-    console.log("Đang truy cập với tư cách khách");
-    // Bạn có thể set tên mặc định ở đây nếu muốn:
-    // document.getElementById("userName").innerText = "Khách";
-  } else {
-    console.log("Người dùng đã đăng nhập:", user.email);
-  }
-});
-
+    if (!user) {
+      console.log("Đang truy cập với tư cách khách");
+    } else {
+      console.log("Người dùng đã đăng nhập:", user.email);
+    }
+  });
 
   function logout() {
     firebase.auth().signOut().then(() => {
@@ -648,14 +649,14 @@
   }
 </script>
 <script>
-  // Đoạn mã này giờ sẽ chạy sau khi firebase.initializeApp được gọi
-  const db = firebase.database();
+  // Sử dụng window.firebaseDbRealtime được thiết lập ở đầu file
+  const dbRealtime = window.firebaseDbRealtime;
   const notifyIcon = document.getElementById("notifyIcon");
   const notifyLink = document.getElementById("notifyLink");
 
   let lastSeen = localStorage.getItem("lastSeenNotification") || 0;
 
-  db.ref("notifications").orderByChild("timestamp").limitToLast(1).on("value", (snapshot) => {
+  dbRealtime.ref("notifications").orderByChild("timestamp").limitToLast(1).on("value", (snapshot) => {
     const data = snapshot.val();
     if (!data) return;
     const lastNotif = Object.values(data)[0];
@@ -666,7 +667,7 @@
   });
 
   notifyLink.addEventListener("click", () => {
-    db.ref("notifications").orderByChild("timestamp").limitToLast(1).once("value").then((snapshot) => {
+    dbRealtime.ref("notifications").orderByChild("timestamp").limitToLast(1).once("value").then((snapshot) => {
       const data = snapshot.val();
       if (!data) return;
       const lastNotif = Object.values(data)[0];
@@ -677,12 +678,12 @@
   });
 </script>
 <script>
-  // Đoạn mã này giờ sẽ chạy sau khi firebase.initializeApp được gọi
   const uid = localStorage.getItem("currentUID");
 
   if (uid) {
-    const db = firebase.database();
-    const userRef = db.ref("rankings/" + uid); // Tham chiếu đến node của người dùng
+    // Sử dụng window.firebaseDbRealtime được thiết lập ở đầu file
+    const dbRealtime = window.firebaseDbRealtime;
+    const userRef = dbRealtime.ref("rankings/" + uid); // Tham chiếu đến node của người dùng
     userRef.transaction(currentData => {
       if (currentData) {
         currentData.loginCount = (currentData.loginCount || 0) + 1;
@@ -706,15 +707,15 @@
   }
 </script>
 <script>
-  // Đoạn mã này giờ sẽ chạy sau khi firebase.initializeApp được gọi
   // Chỉ ghi log nếu là trang chính, tránh log ở file không cần
   fetch("https://api.ipify.org?format=json")
     .then(response => response.json())
     .then(data => {
       const ip = data.ip;
-      const db = firebase.firestore(); // dùng firestore bản compat
+      // Sử dụng window.firebaseDbFirestore được thiết lập ở đầu file
+      const dbFirestore = window.firebaseDbFirestore;
 
-      db.collection("visitor_logs").add({
+      dbFirestore.collection("visitor_logs").add({
         ip: ip,
         url: window.location.href,
         userAgent: navigator.userAgent,
